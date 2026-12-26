@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mahima &amp; Hardik — Shubh Vivah | Surti Family</title>
+  <meta name="description" content="Surti Family cordially invites you to the wedding of Chi. Mahima &amp; Chi. Hardik on Tuesday, 02 February 2027 in Surat." />
+  <meta property="og:title" content="Mahima &amp; Hardik — Shubh Vivah" />
+  <meta property="og:description" content="Heartfelt invitation from the Surti Parivar. Join us on Tuesday, 02 February 2027 at Universal Farm, Surat." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#6E1D27" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236B1A24' stroke='%23BE9341' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Georgia,serif' font-size='21' font-weight='700' fill='%23EFE3C8'%3EM%26amp%3BH%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F9F5EE;
+      --bg-warm: #F3ECE0;
+      --surface: #FFFDF9;
+      --surface-soft: #FBF8F3;
+      --maroon: #6B1A24;
+      --maroon-mid: #7E2430;
+      --maroon-dark: #450E15;
+      --gold: #BE9341;
+      --gold-soft: #D9BD82;
+      --gold-pale: #EFE3C8;
+      --ink: #241E1C;
+      --ink-soft: #4B413D;
+      --muted: #70645E;
+      --hairline: rgba(190, 147, 65, 0.28);
+      --hairline-strong: rgba(190, 147, 65, 0.5);
+      --shadow-sm: 0 4px 16px rgba(69, 14, 21, 0.04);
+      --shadow-md: 0 18px 46px rgba(69, 14, 21, 0.075);
+      --shadow-lg: 0 26px 64px rgba(34, 8, 12, 0.28);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', 'Noto Serif Gujarati', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-image:
+        radial-gradient(ellipse 68% 48% at 10% 6%, rgba(190, 147, 65, 0.09), transparent 70%),
+        radial-gradient(ellipse 62% 52% at 92% 76%, rgba(107, 26, 36, 0.055), transparent 72%),
+        linear-gradient(180deg, #FBF8F3 0%, #F7F1E7 100%);
+    }
+
+    body.locked { overflow: hidden; }
+
+    /* Extra vertical breathing room for Gujarati matras */
+    html[lang="gu"] body {
+      line-height: 1.8;
+    }
+    html[lang="gu"] h1.couple {
+      line-height: 1.38;
+      font-size: clamp(1.9rem, 6vw, 2.85rem);
+    }
+    html[lang="gu"] .subtitle,
+    html[lang="gu"] .cd-lbl,
+    html[lang="gu"] .eyebrow {
+      letter-spacing: 0.04em;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', Georgia, serif; }
+    .display { font-family: 'Cinzel Decorative', 'Noto Serif Gujarati', serif; }
+    .guj { font-family: 'Noto Serif Gujarati', serif; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ================= ENTRY CURTAIN ================= */
+    .curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, #7D232E 0%, #56121B 56%, #34090E 100%);
+      color: #FFFDF9;
+      text-align: center;
+      transition: opacity 0.85s var(--ease-out), transform 0.95s var(--ease-out), visibility 0.85s;
+    }
+
+    .curtain.open {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-card {
+      position: relative;
+      max-width: 410px;
+      width: 100%;
+      padding: 46px 28px 38px;
+      border-radius: 26px;
+      border: 1px solid rgba(232, 213, 176, 0.34);
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.06) 0%, rgba(255, 253, 249, 0.02) 100%);
+      box-shadow: inset 0 0 0 1px rgba(232, 213, 176, 0.12), var(--shadow-lg);
+      backdrop-filter: blur(8px);
+    }
+
+    .curtain-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 19px;
+      border: 1px solid rgba(232, 213, 176, 0.22);
+      pointer-events: none;
+    }
+
+    .curtain-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      margin-bottom: 14px;
+    }
+
+    .curtain-title {
+      font-size: clamp(2.15rem, 7vw, 2.85rem);
+      font-weight: 600;
+      color: #FFFDF9;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .curtain-title .amp {
+      color: var(--gold-soft);
+      font-style: italic;
+      font-weight: 400;
+      margin: 0 3px;
+    }
+
+    .curtain-date {
+      font-size: 0.84rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(239, 227, 200, 0.86);
+      margin-top: 10px;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 30px auto 22px;
+      border: 1.5px solid rgba(239, 227, 200, 0.82);
+      background: radial-gradient(circle at 32% 28%, #C99F4F 0%, #8E5F24 22%, #6B1A24 68%, #3B0C12 100%);
+      color: #FFFDF9;
+      font-size: 1.38rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        inset 0 0 0 6px rgba(239, 227, 200, 0.16),
+        inset 0 -6px 14px rgba(0, 0, 0, 0.35),
+        0 0 0 9px rgba(239, 227, 200, 0.08),
+        0 18px 34px rgba(0, 0, 0, 0.42);
+      animation: sealGlow 2.8s infinite ease-in-out;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .wax-seal-btn:hover { transform: scale(1.055); }
+    .wax-seal-btn:active { transform: scale(0.97); }
+
+    .wax-seal-btn span {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-top: 3px;
+      color: var(--gold-pale);
+    }
+
+    @keyframes sealGlow {
+      0%, 100% {
+        box-shadow:
+          inset 0 0 0 6px rgba(239, 227, 200, 0.16),
+          inset 0 -6px 14px rgba(0, 0, 0, 0.35),
+          0 0 0 8px rgba(239, 227, 200, 0.08),
+          0 16px 32px rgba(0, 0, 0, 0.4);
+      }
+      50% {
+        box-shadow:
+          inset 0 0 0 6px rgba(239, 227, 200, 0.22),
+          inset 0 -6px 14px rgba(0, 0, 0, 0.35),
+          0 0 0 15px rgba(217, 189, 130, 0.12),
+          0 18px 42px rgba(190, 147, 65, 0.32);
+      }
+    }
+
+    .curtain-hint {
+      font-size: 0.8rem;
+      color: rgba(255, 253, 249, 0.72);
+      letter-spacing: 0.02em;
+    }
+
+    /* ================= FALLING PETALS ================= */
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -32px;
+      border-radius: 75% 25% 65% 35% / 65% 35% 75% 25%;
+      opacity: 0;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-32px) translateX(0) rotate(0deg); opacity: 0; }
+      14% { opacity: 0.46; }
+      82% { opacity: 0.38; }
+      100% { transform: translateY(108vh) translateX(var(--drift, 50px)) rotate(280deg); opacity: 0; }
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 240, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.76rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .scroll-progress {
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon), var(--gold));
+      transition: width 0.08s linear;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      box-shadow: inset 0 1px 2px rgba(69, 14, 21, 0.05);
+    }
+
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.22s var(--ease-out), color 0.22s;
+    }
+
+    .lang-toggle button.active {
+      background: var(--maroon);
+      color: #FFFDF9;
+    }
+
+    /* ================= LAYOUT & CARDS ================= */
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    section { padding: 20px 0; scroll-margin-top: 68px; }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      padding: 38px 30px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 30px 20px; border-radius: 24px; }
+      section { padding: 15px 0; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ornamental Divider */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 16px auto;
+      max-width: 240px;
+      color: var(--gold);
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft));
+    }
+
+    .ornament::after {
+      background: linear-gradient(90deg, var(--gold-soft), transparent);
+    }
+
+    /* Corner Flourishes */
+    .corner {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      color: var(--gold);
+      opacity: 0.52;
+      pointer-events: none;
+    }
+    .corner.tl { top: 14px; left: 14px; }
+    .corner.tr { top: 14px; right: 14px; transform: scaleX(-1); }
+    .corner.bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
+    .corner.br { bottom: 14px; right: 14px; transform: scale(-1); }
+
+    /* ================= HERO ================= */
+    .hero-section { padding-top: 16px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 26px 26px 24px;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(239, 227, 200, 0.36), transparent 58%),
+        linear-gradient(180deg, #FFFDF9 0%, #F7EFE2 100%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 22px;
+      border: 1px solid rgba(190, 147, 65, 0.24);
+      pointer-events: none;
+    }
+
+    .hero-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 420px;
+      height: 420px;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      opacity: 0.065;
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .shloka-wrap {
+      font-size: 0.85rem;
+      color: var(--maroon);
+      margin-bottom: 8px;
+      font-weight: 600;
+      min-height: 1.5em;
+      letter-spacing: 0.01em;
+    }
+
+    .shloka-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(6px);
+      margin: 0 2px;
+      transition: opacity 0.5s ease, transform 0.5s var(--ease-out);
+    }
+
+    .shloka-word.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .personalized-banner {
+      display: none;
+      margin: 0 auto 10px;
+      padding: 5px 15px;
+      background: rgba(107, 26, 36, 0.06);
+      border: 1px solid rgba(107, 26, 36, 0.18);
+      border-radius: 999px;
+      color: var(--maroon-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      max-width: fit-content;
+    }
+
+    .monogram {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      margin: 2px auto 10px;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FAF3E6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.24rem;
+      color: var(--maroon);
+      box-shadow:
+        inset 0 0 0 5px var(--surface),
+        inset 0 0 0 6px rgba(190, 147, 65, 0.28),
+        0 10px 22px rgba(107, 26, 36, 0.08);
+    }
+
+    .subtitle {
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    h1.couple {
+      font-size: clamp(2rem, 6vw, 3.05rem);
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.12;
+      margin: 2px 0 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .couple-prefix {
+      font-size: 0.56em;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--muted);
+      vertical-align: middle;
+    }
+
+    .couple-amp {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+      margin: 0 4px;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: var(--maroon);
+      color: #FFFDF9;
+      font-size: 0.83rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 18px rgba(107, 26, 36, 0.2);
+    }
+
+    .tithi {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px auto 12px;
+      max-width: 390px;
+    }
+
+    .hero .btn-row { margin-top: 12px; }
+
+    .cd-box {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 6px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-lbl {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border: 1px solid var(--maroon);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background 0.22s, color 0.22s, box-shadow 0.22s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    .btn-primary {
+      background: var(--maroon);
+      color: #FFFDF9;
+      box-shadow: 0 6px 16px rgba(107, 26, 36, 0.18);
+    }
+    .btn-primary:hover {
+      background: var(--maroon-dark);
+      box-shadow: 0 8px 20px rgba(107, 26, 36, 0.26);
+    }
+
+    .btn-outline {
+      background: rgba(255, 253, 249, 0.72);
+      color: var(--maroon);
+      border-color: var(--hairline-strong);
+    }
+    .btn-outline:hover {
+      border-color: var(--maroon);
+      background: rgba(107, 26, 36, 0.05);
+    }
+
+    .btn-sm {
+      padding: 8px 15px;
+      font-size: 0.79rem;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.7rem, 4.2vw, 2.15rem);
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.2;
+    }
+
+    .sec-head p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 10px auto 0;
+      max-width: 520px;
+    }
+
+    /* Parents Split Grid */
+    .parents-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      text-align: center;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-top: 8px;
+    }
+
+    .family-box {
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .family-box + .family-box {
+      border-left: 1px solid var(--hairline);
+    }
+
+    @media (max-width: 560px) {
+      .parents-grid { grid-template-columns: 1fr; }
+      .family-box { padding: 22px 14px; }
+      .family-box + .family-box {
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+      }
+    }
+
+    .family-role {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .family-names {
+      font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.44;
+    }
+
+    .family-names .conj {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 400;
+      margin: 0 3px;
+    }
+
+    .family-place {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ================= EDITORIAL TIMELINE EVENTS ================= */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 22px;
+      bottom: 22px;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--gold-soft) 10%, var(--gold-soft) 90%, transparent);
+    }
+
+    .event-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      margin-bottom: 12px;
+      transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+    }
+
+    .event-card:last-child { margin-bottom: 0; }
+
+    .event-card::before {
+      content: "";
+      position: absolute;
+      left: -23px;
+      top: 24px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      transition: background 0.25s, border-color 0.25s, transform 0.25s;
+    }
+
+    .event-card.highlight::before,
+    .event-card.active::before {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      transform: scale(1.18);
+    }
+
+    .event-card.active {
+      background: #FFFFFF;
+      border-color: var(--hairline-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .event-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      gap: 14px;
+      font-family: inherit;
+    }
+
+    .event-date-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .event-date-pill {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    .event-badge {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(107, 26, 36, 0.08);
+      color: var(--maroon);
+    }
+
+    .event-title {
+      font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+      font-weight: 700;
+      color: var(--maroon);
+      font-size: 1.28rem;
+      line-height: 1.2;
+    }
+
+    .event-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .event-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-out), border-color 0.25s, color 0.25s;
+    }
+
+    .event-card.active .event-chevron {
+      transform: rotate(180deg);
+      color: var(--maroon);
+      border-color: var(--hairline-strong);
+    }
+
+    .event-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--ease-out);
+    }
+
+    .event-card.active .event-body-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .event-body {
+      overflow: hidden;
+    }
+
+    .event-body-inner {
+      padding: 14px 18px 18px;
+      border-top: 1px solid rgba(190, 147, 65, 0.18);
+    }
+
+    .event-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .event-detail-grid strong {
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .note {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      background: rgba(239, 227, 200, 0.26);
+      border: 1px solid var(--hairline);
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-top: 20px;
+      line-height: 1.55;
+    }
+
+    .note svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* ================= TUHUKO ================= */
+    .tuhuko {
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(239, 227, 200, 0.45), transparent 65%),
+        linear-gradient(135deg, #FFFDF9 0%, #F4EADF 100%);
+      border-color: var(--hairline-strong);
+      padding: 40px 28px;
+    }
+
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.4rem;
+      line-height: 0.6;
+      color: var(--gold);
+      opacity: 0.55;
+      margin-bottom: 10px;
+    }
+
+    .tuhuko p {
+      font-size: clamp(1.06rem, 3.2vw, 1.2rem);
+      font-weight: 500;
+      color: var(--maroon-dark);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .tuhuko-kids {
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ================= VENUE TABS ================= */
+    .tabs {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--hairline);
+      margin-bottom: 20px;
+      gap: 4px;
+    }
+
+    .tabs-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.22s var(--ease-out), color 0.22s, box-shadow 0.22s;
+    }
+
+    .tab-btn.active {
+      background: var(--maroon);
+      color: #FFFDF9;
+      box-shadow: 0 4px 12px rgba(107, 26, 36, 0.18);
+    }
+
+    .venue-panel {
+      display: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      animation: panelFade 0.35s var(--ease-out);
+      text-align: center;
+    }
+
+    .venue-panel.active { display: block; }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .venue-name {
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-bottom: 4px;
+    }
+
+    .venue-addr {
+      font-size: 0.86rem;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    /* Interactive Location Preview Card (CSP-safe replacement for map iframe) */
+    .map-slot {
+      position: relative;
+      margin: 18px 0 4px;
+    }
+
+    .location-card {
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(180deg, #FBF7F0 0%, #F4ECDE 100%);
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 253, 249, 0.72), var(--shadow-sm);
+      text-align: left;
+      transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+
+    .location-card:hover {
+      border-color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(255, 253, 249, 0.85), 0 10px 26px rgba(69, 14, 21, 0.09);
+    }
+
+    .location-visual {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      aspect-ratio: 600 / 210;
+      min-height: 186px;
+      background: #F6EFE2;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .location-visual {
+        aspect-ratio: 600 / 245;
+        min-height: 170px;
+      }
+    }
+
+    .location-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .route-dash {
+      stroke-dasharray: 6 6;
+      animation: routeFlow 14s linear infinite;
+    }
+
+    @keyframes routeFlow {
+      to { stroke-dashoffset: -120; }
+    }
+
+    .pin-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pinPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(0.75); opacity: 0.7; }
+      75% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .location-overlay-top {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      right: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .area-badge,
+    .postal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(69, 14, 21, 0.08);
+    }
+
+    .area-badge {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--hairline-strong);
+      color: var(--maroon);
+    }
+
+    .area-badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .postal-badge {
+      background: rgba(107, 26, 36, 0.88);
+      color: #FFFDF9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-cta-pill {
+      position: absolute;
+      right: 11px;
+      bottom: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 1px solid var(--hairline-strong);
+      color: var(--maroon);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(69, 14, 21, 0.1);
+      transition: transform 0.22s var(--ease-out), background 0.2s, color 0.2s;
+    }
+
+    .nav-cta-pill svg { width: 12px; height: 12px; }
+
+    .location-visual:hover .nav-cta-pill {
+      background: var(--maroon);
+      color: #FFFDF9;
+      border-color: var(--maroon);
+      transform: translateY(-1px);
+    }
+
+    .landmark-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: rgba(255, 253, 249, 0.88);
+      border-top: 1px solid var(--hairline);
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .landmark-bar svg {
+      width: 15px;
+      height: 15px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .landmark-bar strong {
+      color: var(--maroon);
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    .map-embed-frame {
+      display: block;
+      width: 100%;
+      height: 230px;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-warm);
+    }
+
+    .venue-panel .btn-row {
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .venue-panel .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.76rem;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .contact-strip-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    /* ================= FAMILY DIRECTORY ACCORDIONS ================= */
+    .dir-item {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .dir-item:last-child { border-bottom: none; }
+
+    .dir-item summary {
+      padding: 16px 4px;
+      font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--maroon);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .dir-item summary::-webkit-details-marker { display: none; }
+
+    .dir-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: transform 0.25s var(--ease-out), border-color 0.25s, color 0.25s;
+      flex-shrink: 0;
+    }
+
+    .dir-item[open] .dir-icon {
+      transform: rotate(45deg);
+      color: var(--maroon);
+      border-color: var(--hairline-strong);
+    }
+
+    .name-list {
+      padding: 2px 4px 18px;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 18px;
+    }
+
+    .name-list div {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .name-list div::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+    }
+
+    /* ================= RSVP ================= */
+    .rsvp-choice {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .choice-btn {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-soft);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .choice-btn.active {
+      background: rgba(107, 26, 36, 0.06);
+      border-color: var(--maroon);
+      color: var(--maroon);
+    }
+
+    .rsvp-grid {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .rsvp-grid { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--hairline);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .rsvp-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(190, 147, 65, 0.14);
+    }
+
+    textarea.rsvp-input { resize: vertical; min-height: 84px; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 26px 16px 14px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .footer-signoff {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-top: 6px;
+    }
+
+    .footer-sub {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ================= FLOATING DOCK & TOAST ================= */
+    .dock {
+      position: fixed;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(69, 14, 21, 0.14);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 6px;
+    }
+
+    .dock a, .dock button {
+      background: none;
+      border: none;
+      color: var(--maroon);
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.18s;
+    }
+
+    .dock a:hover, .dock button:hover {
+      background: rgba(107, 26, 36, 0.06);
+    }
+
+    .dock a:active, .dock button:active {
+      transform: scale(0.95);
+    }
+
+    .dock svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 1.7;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background: var(--maroon-dark);
+      color: #FFFDF9;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid rgba(239, 227, 200, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+      z-index: 60;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal, .shloka-word { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- Entry Curtain -->
+  <div id="curtain" class="curtain" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
+    <div class="curtain-card">
+      <div class="curtain-sub">Surti Family • Shubh Vivah</div>
+      <div class="curtain-title serif">Mahima <span class="amp">&amp;</span> Hardik</div>
+      <div class="curtain-date">Tuesday, 02 February 2027 • Surat</div>
+
+      <button class="wax-seal-btn display" onclick="openInvitation()" aria-label="Open Wedding Invitation">
+        M &amp; H
+        <span>Open</span>
+      </button>
+
+      <div class="curtain-hint">Heartfelt invitation from the Surti Parivar<br>Tap the seal to unfold your invite</div>
+    </div>
+  </div>
+
+  <!-- Falling Petals Layer -->
+  <div id="petals" aria-hidden="true"></div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand" aria-label="Surti Family Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-en="Surti Family" data-gu="સુરતી પરિવાર">Surti Family</span>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button id="btn-en" class="active" onclick="setLang('en')" aria-pressed="true">EN</button>
+        <button id="btn-gu" onclick="setLang('gu')" aria-pressed="false">ગુજ</button>
+      </div>
+    </div>
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="hero">
+        <!-- Subtle Decorative Corner Flourishes -->
+        <svg class="corner tl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30V8C2 4.686 4.686 2 8 2h22M2 16c6 0 14-8 14-14" stroke="currentColor" stroke-width="1.2"/></svg>
+        <svg class="corner tr" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30V8C2 4.686 4.686 2 8 2h22M2 16c6 0 14-8 14-14" stroke="currentColor" stroke-width="1.2"/></svg>
+        <svg class="corner bl" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30V8C2 4.686 4.686 2 8 2h22M2 16c6 0 14-8 14-14" stroke="currentColor" stroke-width="1.2"/></svg>
+        <svg class="corner br" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 30V8C2 4.686 4.686 2 8 2h22M2 16c6 0 14-8 14-14" stroke="currentColor" stroke-width="1.2"/></svg>
+
+        <!-- Ultra-subtle Mandala Watermark -->
+        <svg class="hero-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.7" aria-hidden="true">
+          <circle cx="100" cy="100" r="94"/>
+          <circle cx="100" cy="100" r="78" stroke-dasharray="3 4"/>
+          <circle cx="100" cy="100" r="56"/>
+          <circle cx="100" cy="100" r="32"/>
+          <g>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(30 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(60 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(90 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(120 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(150 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(180 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(210 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(240 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(270 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(300 100 100)"/>
+            <path d="M100 6 C116 32 116 68 100 94 C84 68 84 32 100 6Z" transform="rotate(330 100 100)"/>
+          </g>
+        </svg>
+
+        <div class="hero-content">
+          <div id="shlokaWrap" class="shloka-wrap guj" aria-label="Ganesh Shloka"></div>
+          <div id="guestBanner" class="personalized-banner"></div>
+
+          <div class="subtitle" data-en="Shubh Vivah — A Sacred Bond" data-gu="શુભ વિવાહ — એક પવિત્ર બંધન">Shubh Vivah — A Sacred Bond</div>
+
+          <div class="monogram display" aria-label="Monogram M and H">M &amp; H</div>
+
+          <h1 id="coupleHeading" class="couple serif" aria-label="Mahima and Hardik">
+            <span class="couple-prefix">Chi.</span> Mahima <span class="couple-amp">&amp;</span> <span class="couple-prefix">Chi.</span> Hardik
+          </h1>
+
+          <div class="ornament" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3Z"/></svg>
+          </div>
+
+          <div class="date-badge" data-en="Tuesday, 02 February 2027" data-gu="મંગળવાર, તા. ૦૨-૦૨-૨૦૨૭">Tuesday, 02 February 2027</div>
+          <div class="tithi" data-en="Vikram Samvat 2083 • Paush Vad Agiyaras" data-gu="સંવત ૨૦૮૩ • પોષ વદ અગીયારસ">Vikram Samvat 2083 • Paush Vad Agiyaras</div>
+
+          <div class="countdown" aria-label="Wedding countdown">
+            <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl" data-en="Days" data-gu="દિવસ">Days</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl" data-en="Hours" data-gu="કલાક">Hours</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl" data-en="Mins" data-gu="મિનિટ">Mins</div></div>
+            <div class="cd-box"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl" data-en="Secs" data-gu="સેકન્ડ">Secs</div></div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#events">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span data-en="Explore Events" data-gu="પ્રસંગો જુઓ">Explore Events</span>
+            </a>
+            <a class="btn btn-outline" href="#venue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-en="Venue &amp; Map" data-gu="લગ્ન સ્થળ">Venue &amp; Map</span>
+            </a>
+            <button class="btn btn-outline" onclick="shareInvite()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+              <span data-en="Share" data-gu="શેર કરો">Share</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parnayotsav & Parents -->
+    <section id="invite" class="reveal">
+      <div class="card">
+        <div class="sec-head">
+          <div class="eyebrow" data-en="With Divine Blessings" data-gu="અસીમ કૃપાથી">With Divine Blessings</div>
+          <h2 class="serif" data-en="Parnayotsav" data-gu="પરણયોત્સવ">Parnayotsav</h2>
+          <p data-en="With the blessings of Kuldevi Shri Mahakali Mataji, the Surti Family warmly invites you to bless the couple as they take the seven sacred vows (Saptapadi)." data-gu="અમારા કુળદેવી શ્રી મહાકાળી માતાજીની અસીમ કૃપાથી નવયુગલને અંતરના આશીર્વાદ આપવા સુરતી પરિવાર ભાવભર્યું નિમંત્રણ પાઠવે છે.">
+            With the blessings of Kuldevi Shri Mahakali Mataji, the Surti Family warmly invites you to bless the couple as they take the seven sacred vows (Saptapadi).
+          </p>
+        </div>
+
+        <div class="parents-grid">
+          <div class="family-box">
+            <div class="family-role" data-en="Bride's Parents" data-gu="કન્યા પક્ષ">Bride's Parents</div>
+            <div class="family-names">
+              A. Sau. Charulaben (Chetnaben)<br>
+              <span class="conj">&amp;</span> Shri Hiralal Kalidas Surti
+            </div>
+            <span class="family-place" data-en="Umbhel • Currently Adajan, Surat" data-gu="ગામ ઉંભેળ નિવાસી હાલ અડાજણ, સુરત">Umbhel • Currently Adajan, Surat</span>
+          </div>
+          <div class="family-box">
+            <div class="family-role" data-en="Groom's Parents" data-gu="વર પક્ષ">Groom's Parents</div>
+            <div class="family-names">
+              A. Sau. Purnimaben<br>
+              <span class="conj">&amp;</span> Shri Dineshbhai Ratilal Solanki
+            </div>
+            <span class="family-place" data-en="Dahi Faliya, Rudarpura, Surat" data-gu="ડાહી ફળીયા, રૂદરપુરા, સુરત">Dahi Faliya, Rudarpura, Surat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Events Timeline -->
+    <section id="events" class="reveal">
+      <div class="card">
+        <div class="sec-head">
+          <div class="eyebrow" data-en="Wedding Itinerary" data-gu="લગ્ન કાર્યક્રમ">Wedding Itinerary</div>
+          <h2 class="serif" data-en="Manglik Avsaro" data-gu="માંગલિક અવસરો">Manglik Avsaro</h2>
+          <p data-en="Select any ceremony to view venue details, open directions, or save to your calendar." data-gu="સ્થળની વિગતો, નકશો અને કેલેન્ડર માટે કોઈપણ પ્રસંગ પર ક્લિક કરો.">Select any ceremony to view venue details, open directions, or save to your calendar.</p>
+        </div>
+
+        <div id="eventsList" class="timeline"></div>
+
+        <div class="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span data-en="Exact Saptapadi / Phera timing and pre-wedding venue confirmation (Adajan residence vs. Universal Farm) will be updated here once finalized." data-gu="સપ્તપદી / ફેરાનો ચોક્કસ સમય અને પૂર્વ-લગ્ન પ્રસંગોનું સ્થળ નિશ્ચિત થતાં અહીં અપડેટ કરવામાં આવશે.">
+            Exact Saptapadi / Phera timing and pre-wedding venue confirmation (Adajan residence vs. Universal Farm) will be updated here once finalized.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tuhuko -->
+    <section class="reveal">
+      <div class="card tuhuko">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <p class="guj">
+          સુરજ નથી ભૂલતો ઉગવાનું, કમળ નથી ભૂલતું ખીલવાનું,<br>
+          આપ પણ ન ભુલશો મારા ફોઈ/દીદીના લગ્નમાં આવવાનું...
+        </p>
+        <div class="ornament" aria-hidden="true" style="max-width:140px;margin:12px auto 14px;">
+          <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3Z"/></svg>
+        </div>
+        <div class="tuhuko-kids">Dhyana, Pranith, Dhvani, Dharmik, Vinit, Vidhi, Yug, Dhrivil, Swara, Aarav &amp; Vanshika</div>
+      </div>
+    </section>
+
+    <!-- Venue Tabs + CSP-Safe Interactive Location Preview Cards -->
+    <section id="venue" class="reveal">
+      <div class="card">
+        <div class="sec-head">
+          <div class="eyebrow" data-en="Find Your Way" data-gu="સરનામું અને નકશો">Find Your Way</div>
+          <h2 class="serif" data-en="Venues &amp; Directions" data-gu="સ્થળ અને દિશા">Venues &amp; Directions</h2>
+        </div>
+
+        <div class="tabs-wrap">
+          <div class="tabs" role="tablist" aria-label="Venues">
+            <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchVenue('main', this)" data-en="Wedding Venue" data-gu="લગ્ન સ્થળ">Wedding Venue</button>
+            <button class="tab-btn" role="tab" aria-selected="false" onclick="switchVenue('home', this)" data-en="Host Residence" data-gu="નિમંત્રક સરનામું">Host Residence</button>
+          </div>
+        </div>
+
+        <!-- Wedding Venue: Universal Farm -->
+        <div id="venue-main" class="venue-panel active" role="tabpanel">
+          <h3 class="venue-name serif" data-en="Universal Farm" data-gu="યુનિવર્સલ ફાર્મ">Universal Farm</h3>
+          <p class="venue-addr" data-en="Ugat Canal Road, next to Radiant School, Ugat Village, Jahangirabad, Surat" data-gu="ઉગત કેનાલ રોડ, રેડિયન્ટ સ્કૂલની બાજુમાં, ઉગત ગામ, જહાંગીરાબાદ, સુરત">Ugat Canal Road, next to Radiant School, Ugat Village, Jahangirabad, Surat</p>
+
+          <!-- Optional embed: populate data-embed-url with an explicit Google Maps Embed API or output=embed URL; stays styled SVG card when empty, offline, file://, or on error -->
+          <div class="map-slot" data-embed-url="" data-map-title="Universal Farm, Jahangirabad, Surat">
+            <div class="location-card">
+              <a class="location-visual" target="_blank" rel="noopener"
+                href="https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat"
+                aria-label="Open Universal Farm in Google Maps">
+                <svg class="location-svg" viewBox="0 0 600 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <pattern id="grid-main" width="36" height="36" patternUnits="userSpaceOnUse">
+                      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(190,147,65,0.14)" stroke-width="0.9"/>
+                    </pattern>
+                    <linearGradient id="canal-grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#E2D8C6"/>
+                      <stop offset="100%" stop-color="#D7E2E0"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="600" height="210" fill="#F6EFE2"/>
+                  <rect width="600" height="210" fill="url(#grid-main)"/>
+
+                  <!-- Subtle green/garden blocks -->
+                  <rect x="330" y="72" width="118" height="62" rx="14" fill="rgba(190,147,65,0.10)" stroke="rgba(190,147,65,0.22)" stroke-width="1"/>
+                  <rect x="92" y="128" width="96" height="46" rx="10" fill="rgba(107,26,36,0.045)"/>
+                  <rect x="478" y="42" width="84" height="58" rx="12" fill="rgba(190,147,65,0.08)"/>
+
+                  <!-- Ugat Canal waterway accent -->
+                  <path d="M -20 148 C 120 132, 235 88, 390 70 S 540 46, 625 32" fill="none" stroke="url(#canal-grad)" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M -20 148 C 120 132, 235 88, 390 70 S 540 46, 625 32" fill="none" stroke="rgba(255,253,249,0.55)" stroke-width="1.5" stroke-dasharray="10 8"/>
+
+                  <!-- Road network -->
+                  <path d="M -10 170 C 140 152, 250 112, 412 94 S 555 68, 620 56" fill="none" stroke="#FFFDF9" stroke-width="12" stroke-linecap="round"/>
+                  <path d="M -10 170 C 140 152, 250 112, 412 94 S 555 68, 620 56" fill="none" stroke="rgba(190,147,65,0.38)" stroke-width="1" stroke-linecap="round"/>
+                  <path d="M 190 -10 L 240 220" fill="none" stroke="#FFFDF9" stroke-width="9"/>
+                  <path d="M 418 -10 L 386 220" fill="none" stroke="#FFFDF9" stroke-width="8"/>
+
+                  <!-- Animated route path to Universal Farm -->
+                  <path d="M 96 164 C 180 148, 286 116, 376 100" fill="none" stroke="#6B1A24" stroke-width="2.6" stroke-linecap="round" class="route-dash"/>
+
+                  <!-- Route origin dot -->
+                  <circle cx="96" cy="164" r="5" fill="#FFFDF9" stroke="#BE9341" stroke-width="2.2"/>
+                  <text x="108" y="182" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#70645E">Jahangirabad Rd</text>
+
+                  <!-- Landmark dot: Radiant School -->
+                  <circle cx="316" cy="112" r="4.5" fill="#BE9341" stroke="#FFFDF9" stroke-width="1.8"/>
+                  <text x="272" y="130" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4B413D">Radiant School</text>
+
+                  <!-- Road label -->
+                  <text x="150" y="128" transform="rotate(-14 150 128)" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="rgba(112,100,94,0.85)">UGAT CANAL ROAD</text>
+
+                  <!-- Compass rose -->
+                  <g transform="translate(556,118)" opacity="0.72">
+                    <circle r="14" fill="rgba(255,253,249,0.82)" stroke="rgba(190,147,65,0.45)" stroke-width="1"/>
+                    <path d="M0 -9 L2.6 0 L0 -1.5 L-2.6 0 Z" fill="#6B1A24"/>
+                    <path d="M0 9 L2.6 0 L0 1.5 L-2.6 0 Z" fill="#BE9341"/>
+                    <text y="-17" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#6B1A24">N</text>
+                  </g>
+
+                  <!-- Destination pin: Universal Farm -->
+                  <g transform="translate(384,96)">
+                    <circle r="11" fill="rgba(107,26,36,0.22)" class="pin-pulse"/>
+                    <ellipse cx="0" cy="4" rx="10" ry="3.5" fill="rgba(69,14,21,0.18)"/>
+                    <path d="M0 2 C-1 -4 -14 -14 -14 -26 A14 14 0 1 1 14 -26 C14 -14 1 -4 0 2Z" fill="#6B1A24" stroke="#FFFDF9" stroke-width="2"/>
+                    <circle cy="-26" r="5.5" fill="#EFE3C8"/>
+                  </g>
+                  <g transform="translate(405,68)">
+                    <rect x="0" y="-12" width="110" height="21" rx="10.5" fill="rgba(255,253,249,0.94)" stroke="rgba(190,147,65,0.5)" stroke-width="1"/>
+                    <text x="55" y="2" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="12" font-weight="700" fill="#6B1A24">Universal Farm</text>
+                  </g>
+                </svg>
+
+                <div class="location-overlay-top">
+                  <span class="area-badge" data-en="Jahangirabad / Ugat" data-gu="જહાંગીરાબાદ / ઉગત">Jahangirabad / Ugat</span>
+                  <span class="postal-badge" data-en="Surat, Gujarat" data-gu="સુરત, ગુજરાત">Surat, Gujarat</span>
+                </div>
+
+                <span class="nav-cta-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                  <span data-en="Tap to Navigate" data-gu="દિશા ખોલો">Tap to Navigate</span>
+                </span>
+              </a>
+
+              <div class="landmark-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                <span>
+                  <strong data-en="Landmark:" data-gu="ઓળખ:">Landmark:</strong>
+                  <span data-en="Next to Radiant School, Ugat Canal Road, Ugat Village, Surat" data-gu="રેડિયન્ટ સ્કૂલની બાજુમાં, ઉગત કેનાલ રોડ, ઉગત ગામ, સુરત">Next to Radiant School, Ugat Canal Road, Ugat Village, Surat</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-en="Open in Google Maps" data-gu="Google Maps માં ખોલો">Open in Google Maps</span>
+            </a>
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span data-en="Apple Maps" data-gu="Apple Maps">Apple Maps</span>
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="shareVenuePin('Universal Farm', 'Universal Farm, Ugat Canal Road, next to Radiant School, Ugat Village, Jahangirabad, Surat', 'https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+              <span data-en="Share Pin" data-gu="પિન શેર કરો">Share Pin</span>
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="copyText('Universal Farm, Ugat Canal Road, next to Radiant School, Ugat Village, Jahangirabad, Surat')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-en="Copy Address" data-gu="સરનામું કોપી">Copy Address</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Host Residence: B-404, Jivandeep Complex -->
+        <div id="venue-home" class="venue-panel" role="tabpanel">
+          <h3 class="venue-name serif" data-en="B-404, Jivandeep Complex" data-gu="બી-૪૦૪, જીવનદીપ કોમ્પ્લેક્સ">B-404, Jivandeep Complex</h3>
+          <p class="venue-addr" data-en="Near Saraswati School, Honey Park Road, Adajan, Surat – 395009" data-gu="સરસ્વતી સ્કૂલ પાસે, હની પાર્ક રોડ, અડાજણ, સુરત – ૩૯૫૦૦૯">Near Saraswati School, Honey Park Road, Adajan, Surat – 395009</p>
+
+          <!-- Optional embed: populate data-embed-url with an explicit Google Maps Embed API or output=embed URL; stays styled SVG card when empty, offline, file://, or on error -->
+          <div class="map-slot" data-embed-url="" data-map-title="B-404, Jivandeep Complex, Adajan, Surat">
+            <div class="location-card">
+              <a class="location-visual" target="_blank" rel="noopener"
+                href="https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat"
+                aria-label="Open B-404, Jivandeep Complex in Google Maps">
+                <svg class="location-svg" viewBox="0 0 600 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <pattern id="grid-home" width="34" height="34" patternUnits="userSpaceOnUse">
+                      <path d="M 34 0 L 0 0 0 34" fill="none" stroke="rgba(190,147,65,0.15)" stroke-width="0.9"/>
+                    </pattern>
+                  </defs>
+                  <rect width="600" height="210" fill="#F6EFE2"/>
+                  <rect width="600" height="210" fill="url(#grid-home)"/>
+
+                  <!-- Neighborhood blocks -->
+                  <rect x="64" y="64" width="96" height="48" rx="8" fill="rgba(190,147,65,0.085)" stroke="rgba(190,147,65,0.18)"/>
+                  <rect x="200" y="132" width="118" height="44" rx="8" fill="rgba(107,26,36,0.04)"/>
+                  <rect x="366" y="128" width="98" height="48" rx="8" fill="rgba(190,147,65,0.085)"/>
+                  <rect x="444" y="54" width="84" height="44" rx="8" fill="rgba(107,26,36,0.035)"/>
+
+                  <!-- Honey Park Road & cross streets -->
+                  <path d="M -10 118 L 610 118" fill="none" stroke="#FFFDF9" stroke-width="14"/>
+                  <path d="M -10 118 L 610 118" fill="none" stroke="rgba(190,147,65,0.38)" stroke-width="1"/>
+                  <path d="M 180 -10 L 180 220" fill="none" stroke="#FFFDF9" stroke-width="10"/>
+                  <path d="M 342 -10 L 342 220" fill="none" stroke="#FFFDF9" stroke-width="9"/>
+                  <path d="M 484 -10 L 484 220" fill="none" stroke="#FFFDF9" stroke-width="8"/>
+
+                  <!-- Animated route along Honey Park Road -->
+                  <path d="M 104 118 L 288 118 Q 308 118 308 100 L 308 92" fill="none" stroke="#6B1A24" stroke-width="2.6" stroke-linecap="round" class="route-dash"/>
+
+                  <!-- Route origin dot -->
+                  <circle cx="104" cy="118" r="5" fill="#FFFDF9" stroke="#BE9341" stroke-width="2.2"/>
+                  <text x="64" y="142" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#70645E">Adajan Circle</text>
+
+                  <!-- Landmark dot: Saraswati School -->
+                  <circle cx="236" cy="118" r="4.5" fill="#BE9341" stroke="#FFFDF9" stroke-width="1.8"/>
+                  <text x="190" y="146" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4B413D">Saraswati School</text>
+
+                  <!-- Street label -->
+                  <text x="378" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="rgba(112,100,94,0.88)">HONEY PARK ROAD</text>
+
+                  <!-- Compass rose -->
+                  <g transform="translate(556,154)" opacity="0.72">
+                    <circle r="14" fill="rgba(255,253,249,0.82)" stroke="rgba(190,147,65,0.45)" stroke-width="1"/>
+                    <path d="M0 -9 L2.6 0 L0 -1.5 L-2.6 0 Z" fill="#6B1A24"/>
+                    <path d="M0 9 L2.6 0 L0 1.5 L-2.6 0 Z" fill="#BE9341"/>
+                    <text y="-17" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#6B1A24">N</text>
+                  </g>
+
+                  <!-- Destination pin: Jivandeep Complex -->
+                  <g transform="translate(308,92)">
+                    <circle r="11" fill="rgba(107,26,36,0.22)" class="pin-pulse"/>
+                    <ellipse cx="0" cy="4" rx="10" ry="3.5" fill="rgba(69,14,21,0.18)"/>
+                    <path d="M0 2 C-1 -4 -14 -14 -14 -26 A14 14 0 1 1 14 -26 C14 -14 1 -4 0 2Z" fill="#6B1A24" stroke="#FFFDF9" stroke-width="2"/>
+                    <circle cy="-26" r="5.5" fill="#EFE3C8"/>
+                  </g>
+                  <g transform="translate(329,63)">
+                    <rect x="0" y="-12" width="134" height="21" rx="10.5" fill="rgba(255,253,249,0.94)" stroke="rgba(190,147,65,0.5)" stroke-width="1"/>
+                    <text x="67" y="2" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="11.8" font-weight="700" fill="#6B1A24">Jivandeep Complex</text>
+                  </g>
+                </svg>
+
+                <div class="location-overlay-top">
+                  <span class="area-badge" data-en="Adajan / Honey Park Road" data-gu="અડાજણ / હની પાર્ક રોડ">Adajan / Honey Park Road</span>
+                  <span class="postal-badge" data-en="395009 • Surat" data-gu="૩૯૫૦૦૯ • સુરત">395009 • Surat</span>
+                </div>
+
+                <span class="nav-cta-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                  <span data-en="Tap to Navigate" data-gu="દિશા ખોલો">Tap to Navigate</span>
+                </span>
+              </a>
+
+              <div class="landmark-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                <span>
+                  <strong data-en="Landmark:" data-gu="ઓળખ:">Landmark:</strong>
+                  <span data-en="Near Saraswati School, Honey Park Road, Adajan, Surat – 395009" data-gu="સરસ્વતી સ્કૂલ પાસે, હની પાર્ક રોડ, અડાજણ, સુરત – ૩૯૫૦૦૯">Near Saraswati School, Honey Park Road, Adajan, Surat – 395009</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-en="Open in Google Maps" data-gu="Google Maps માં ખોલો">Open in Google Maps</span>
+            </a>
+            <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span data-en="Apple Maps" data-gu="Apple Maps">Apple Maps</span>
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="shareVenuePin('B-404, Jivandeep Complex', 'B-404, Jivandeep Complex, near Saraswati School, Honey Park Road, Adajan, Surat – 395009', 'https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+              <span data-en="Share Pin" data-gu="પિન શેર કરો">Share Pin</span>
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="copyText('B-404, Jivandeep Complex, near Saraswati School, Honey Park Road, Adajan, Surat – 395009')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-en="Copy Address" data-gu="સરનામું કોપી">Copy Address</span>
+            </button>
+          </div>
+
+          <div class="contact-strip">
+            <span class="contact-strip-lbl" data-en="Host Contact" data-gu="સંપર્ક">Host Contact</span>
+            <a class="btn btn-outline btn-sm" href="tel:+919879782576">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              98797 82576
+            </a>
+            <a class="btn btn-outline btn-sm" href="tel:+917211151108">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              72111 51108
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Family Directory -->
+    <section id="family" class="reveal">
+      <div class="card">
+        <div class="sec-head">
+          <div class="eyebrow" data-en="Family Directory" data-gu="પરિવાર પરિચય">Family Directory</div>
+          <h2 class="serif" data-en="With Love &amp; Warmth" data-gu="દર્શનાભિલાષી અને પરિવાર">With Love &amp; Warmth</h2>
+        </div>
+
+        <details class="dir-item" open>
+          <summary>
+            <span data-en="Darshanabhilashi (Hosts)" data-gu="દર્શનાભિલાષી">Darshanabhilashi (Hosts)</span>
+            <span class="dir-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <div class="name-list">
+            <div>Shri Hiralal Kalidas Surti</div>
+            <div>A. Sau. Charulaben Hiralal Surti</div>
+            <div>Vinit Hiralal Surti</div>
+          </div>
+        </details>
+
+        <details class="dir-item">
+          <summary>
+            <span data-en="Snehadhin (Extended Family)" data-gu="સ્નેહાધીન">Snehadhin (Extended Family)</span>
+            <span class="dir-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <div class="name-list">
+            <div>Late Kalidas Dahyabhai Surti</div>
+            <div>Late Ichhaben Kalidas Surti</div>
+            <div>Shri Dahyabhai Kalidas Surti</div>
+            <div>A. Sau. Dakshaben Dahyabhai Surti</div>
+            <div>Shri Kantilal Dhanjibhai Solanki</div>
+            <div>A. Sau. Jamnaben Kantilal Solanki</div>
+            <div>Dr. Anish Dahyabhai Surti (M.S. Ortho.)</div>
+            <div>Dr. Kruti Anish Surti (M.D. D.G.O.)</div>
+            <div>Shri Ankur Dahyabhai Surti</div>
+            <div>A. Sau. Dipali Ankur Surti</div>
+          </div>
+        </details>
+
+        <details class="dir-item">
+          <summary>
+            <span data-en="Mosal Paksh (Maternal Side)" data-gu="મોસાળ પક્ષ">Mosal Paksh (Maternal Side)</span>
+            <span class="dir-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <div class="name-list">
+            <div>Late Krishnalal Jivram Kanthariya</div>
+            <div>Late Lalitaben Krishnalal Kanthariya</div>
+            <div>Shri Madhukant Nanubhai Randeria</div>
+            <div>A. Sau. Urmilaben Madhukant Randeria</div>
+            <div>Shri Nareshbhai Manilal Kanthariya</div>
+            <div>A. Sau. Meenaben Nareshbhai Kanthariya</div>
+            <div>Shri Vasantbhai Manilal Kanthariya</div>
+            <div>A. Sau. Hinaben Vasantbhai Kanthariya</div>
+            <div>Shri Dharmeshbhai Krishnalal Kanthariya</div>
+            <div>A. Sau. Amishaben Dharmeshbhai Kanthariya</div>
+            <div>Shri Manish Harishbhai Kanthariya</div>
+            <div>A. Sau. Kalpanaben Manish Kanthariya</div>
+            <div>Late Vinodbhai Ganpatbhai Parmar</div>
+            <div>Late Narmadaben Vinodbhai Parmar</div>
+            <div>Shri Jigneshbhai Kishorbhai Parmar</div>
+            <div>Shri Ketanbhai Kishorbhai Parmar</div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section id="rsvp" class="reveal">
+      <div class="card">
+        <div class="sec-head">
+          <div class="eyebrow" data-en="Kindly Respond" data-gu="આપનો પ્રતિભાવ">Kindly Respond</div>
+          <h2 class="serif" data-en="Send Wishes / RSVP" data-gu="શુભેચ્છા / RSVP">Send Wishes / RSVP</h2>
+          <p data-en="Share your confirmation or blessings directly with the Surti Family on WhatsApp." data-gu="સુરતી પરિવારને સીધા WhatsApp પર તમારી હાજરી કે શુભેચ્છા મોકલો.">Share your confirmation or blessings directly with the Surti Family on WhatsApp.</p>
+        </div>
+
+        <div class="rsvp-choice" role="group" aria-label="Attendance status">
+          <button type="button" class="choice-btn active" id="att-yes" onclick="setAttendance('attending')" data-en="Joyfully Attending" data-gu="અમે ઉપસ્થિત રહીશું">Joyfully Attending</button>
+          <button type="button" class="choice-btn" id="att-blessing" onclick="setAttendance('blessings')" data-en="Sending Blessings" data-gu="શુભેચ્છા પાઠવીએ છીએ">Sending Blessings</button>
+        </div>
+
+        <div class="rsvp-grid">
+          <div class="field">
+            <label for="rsvpName" data-en="Your Name / Family" data-gu="તમારું નામ / પરિવાર">Your Name / Family</label>
+            <input id="rsvpName" class="rsvp-input" type="text" placeholder="e.g., Patel Family" data-placeholder-en="e.g., Patel Family" data-placeholder-gu="દા.ત., પટેલ પરિવાર" />
+          </div>
+          <div class="field" id="guestsField">
+            <label for="rsvpGuests" data-en="Guests" data-gu="મહેમાનો">Guests</label>
+            <input id="rsvpGuests" class="rsvp-input" type="number" min="1" max="50" placeholder="Optional" data-placeholder-en="Optional" data-placeholder-gu="વૈકલ્પિક" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rsvpMsg" data-en="Wishes for the Couple" data-gu="નવયુગલ માટે શુભેચ્છાઓ">Wishes for the Couple</label>
+          <textarea id="rsvpMsg" class="rsvp-input" rows="3" placeholder="Best wishes for Mahima &amp; Hardik..." data-placeholder-en="Best wishes for Mahima &amp; Hardik..." data-placeholder-gu="મહિમા અને હાર્દિક માટે શુભેચ્છાઓ..."></textarea>
+        </div>
+
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn btn-primary" onclick="sendWhatsAppRSVP()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-en="Send on WhatsApp" data-gu="WhatsApp પર મોકલો">Send on WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="ornament" aria-hidden="true" style="max-width:160px;margin:0 auto 12px;">
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3Z"/></svg>
+      </div>
+      <div data-en="With a heartfelt invitation from the Surti Parivar" data-gu="સુરતી પરિવાર તરફથી ભાવભર્યું નિમંત્રણ">With a heartfelt invitation from the Surti Parivar</div>
+      <div class="footer-signoff serif" data-en="Surti Family" data-gu="સુરતી પરિવાર">Surti Family</div>
+      <div class="footer-sub" data-en="Mahima &amp; Hardik • 02 February 2027 • Surat, Gujarat" data-gu="ચિ. મહિમા સંગ ચિ. હાર્દિક • ૦૨ ફેબ્રુઆરી ૨૦૨૭ • સુરત, ગુજરાત">Mahima &amp; Hardik • 02 February 2027 • Surat, Gujarat</div>
+    </footer>
+  </main>
+
+  <!-- Floating Glass Dock -->
+  <nav class="dock" aria-label="Quick actions">
+    <a href="tel:+919879782576">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span data-en="Call" data-gu="કોલ">Call</span>
+    </a>
+    <a href="https://wa.me/919879782576?text=Jay%20Mataji%2C%20regarding%20Mahima%20%26%20Hardik%27s%20wedding" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="#events">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span data-en="Events" data-gu="પ્રસંગો">Events</span>
+    </a>
+    <a href="#venue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span data-en="Map" data-gu="નકશો">Map</span>
+    </a>
+    <button onclick="shareInvite()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      <span data-en="Share" data-gu="શેર">Share</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SHLOKA_WORDS = ["વક્રતુંડ", "મહાકાય,", "સૂર્યકોટિ", "સમપ્રભઃ", "।", "નિર્વિઘ્નં", "કુરુમે", "દેવ,", "સર્વકાર્યેષુ", "સર્વદા", "॥"];
+
+    const EVENTS = [
+      {
+        titleEn: "Ganesh Sthapana & Dana Pithi",
+        titleGu: "ગણેશ સ્થાપના અને દાણા પીઠી",
+        dateEn: "Sun, 31 Jan 2027",
+        dateGu: "રવિવાર, ૩૧-૦૧-૨૦૨૭",
+        timeEn: "10:00 AM",
+        timeGu: "સવારે ૧૦:૦૦ કલાકે",
+        host: "Dhvani Kanthariya",
+        venueNameEn: "Adajan Residence, Surat (To be confirmed)",
+        venueNameGu: "અડાજણ નિવાસસ્થાન, સુરત (નિશ્ચિત થવાનું બાકી)",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat",
+        startUtc: "20270131T043000Z",
+        endUtc: "20270131T063000Z",
+        location: "B-404, Jivandeep Complex, Honey Park Road, Adajan, Surat"
+      },
+      {
+        titleEn: "Mandap Muhurat",
+        titleGu: "મંડપ મુહૂર્ત",
+        dateEn: "Mon, 01 Feb 2027",
+        dateGu: "સોમવાર, ૦૧-૦૨-૨૦૨૭",
+        timeEn: "10:00 AM",
+        timeGu: "સવારે ૧૦:૦૦ કલાકે",
+        host: "Dharmik Kanthariya",
+        venueNameEn: "Adajan Residence, Surat (To be confirmed)",
+        venueNameGu: "અડાજણ નિવાસસ્થાન, સુરત (નિશ્ચિત થવાનું બાકી)",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat",
+        startUtc: "20270201T043000Z",
+        endUtc: "20270201T063000Z",
+        location: "B-404, Jivandeep Complex, Honey Park Road, Adajan, Surat"
+      },
+      {
+        titleEn: "Grah Shanti",
+        titleGu: "ગ્રહશાંતિ",
+        dateEn: "Mon, 01 Feb 2027",
+        dateGu: "સોમવાર, ૦૧-૦૨-૨૦૨૭",
+        timeEn: "4:00 PM – 6:30 PM",
+        timeGu: "સાંજે ૪:૦૦ થી ૬:૩૦ કલાકે",
+        host: "Dhyana Anish Surti",
+        venueNameEn: "Adajan Residence, Surat (To be confirmed)",
+        venueNameGu: "અડાજણ નિવાસસ્થાન, સુરત (નિશ્ચિત થવાનું બાકી)",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat",
+        startUtc: "20270201T103000Z",
+        endUtc: "20270201T130000Z",
+        location: "B-404, Jivandeep Complex, Honey Park Road, Adajan, Surat"
+      },
+      {
+        titleEn: "Hast Melap",
+        titleGu: "હસ્ત મેળાપ",
+        dateEn: "Tue, 02 Feb 2027",
+        dateGu: "મંગળવાર, ૦૨-૦૨-૨૦૨૭",
+        timeEn: "6:00 PM – 9:00 PM",
+        timeGu: "સાંજે ૬:૦૦ થી ૯:૦૦ કલાકે",
+        host: "Surti Family",
+        hostGu: "સુરતી પરિવાર",
+        venueNameEn: "Universal Farm, Ugat Canal Road, Jahangirabad, Surat",
+        venueNameGu: "યુનિવર્સલ ફાર્મ, ઉગત કેનાલ રોડ, જહાંગીરાબાદ, સુરત",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat",
+        startUtc: "20270202T123000Z",
+        endUtc: "20270202T153000Z",
+        location: "Universal Farm, Ugat Canal Road, Jahangirabad, Surat",
+        main: true
+      },
+      {
+        titleEn: "Swaruchi Bhojan (Feast)",
+        titleGu: "સ્વરૂચિ ભોજન",
+        dateEn: "Tue, 02 Feb 2027",
+        dateGu: "મંગળવાર, ૦૨-૦૨-૨૦૨૭",
+        timeEn: "6:30 PM onwards",
+        timeGu: "સાંજે ૬:૩૦ કલાકે",
+        host: "Pranith Ankur Surti",
+        venueNameEn: "Universal Farm, Ugat Canal Road, Jahangirabad, Surat",
+        venueNameGu: "યુનિવર્સલ ફાર્મ, ઉગત કેનાલ રોડ, જહાંગીરાબાદ, સુરત",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat",
+        startUtc: "20270202T130000Z",
+        endUtc: "20270202T163000Z",
+        location: "Universal Farm, Ugat Canal Road, Jahangirabad, Surat"
+      }
+    ];
+
+    const ICON_MAP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+    const ICON_CAL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
+    const ICON_CHEV = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+
+    let currentLang = 'en';
+    let activeEventIndex = 3; // Highlight Hast Melap by default
+    let attendance = 'attending';
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Build word-by-word Shloka
+    const shlokaWrap = document.getElementById('shlokaWrap');
+    shlokaWrap.innerHTML = SHLOKA_WORDS.map(w => `<span class="shloka-word${prefersReducedMotion ? ' show' : ''}">${w}</span>`).join(' ');
+
+    function animateShloka() {
+      shlokaWrap.querySelectorAll('.shloka-word').forEach((el, idx) => {
+        if (prefersReducedMotion) el.classList.add('show');
+        else setTimeout(() => el.classList.add('show'), idx * 120);
+      });
+    }
+
+    // Subtle Falling Petals
+    function spawnPetal() {
+      const container = document.getElementById('petals');
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      const colors = ['#D7A1A7', '#E8C4C8', '#E5D3AD', '#CFA95E'];
+      const size = 8 + Math.random() * 8;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 0.68}px`;
+      // Favor outer edges for cleaner reading area
+      const left = Math.random() < 0.72
+        ? (Math.random() < 0.5 ? Math.random() * 18 : 82 + Math.random() * 18)
+        : Math.random() * 100;
+      petal.style.left = `${left}vw`;
+      petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+      petal.style.setProperty('--drift', `${(Math.random() - 0.5) * 90}px`);
+      const duration = 8 + Math.random() * 6;
+      petal.style.animationDuration = `${duration}s`;
+      container.appendChild(petal);
+      setTimeout(() => petal.remove(), duration * 1000);
+    }
+
+    let petalInterval;
+    function startPetals() {
+      if (prefersReducedMotion || petalInterval) return;
+      for (let i = 0; i < 6; i++) setTimeout(spawnPetal, i * 260);
+      petalInterval = setInterval(spawnPetal, 1300);
+    }
+
+    function openInvitation() {
+      const curtain = document.getElementById('curtain');
+      if (curtain.classList.contains('open')) return;
+      curtain.classList.add('open');
+      document.body.classList.remove('locked');
+      animateShloka();
+      startPetals();
+    }
+
+    // Allow Escape to close curtain cleanly
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') openInvitation();
+    });
+
+    // Scroll Progress Hairline
+    const progressBar = document.getElementById('scrollProgress');
+    function updateScrollProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    // Render Editorial Event Timeline
+    function renderEvents() {
+      const wrap = document.getElementById('eventsList');
+      wrap.innerHTML = EVENTS.map((ev, i) => {
+        const isActive = i === activeEventIndex;
+        return `
+        <div class="event-card${isActive ? ' active' : ''}${ev.main ? ' highlight' : ''}">
+          <button class="event-header" onclick="toggleEvent(${i})" aria-expanded="${isActive}">
+            <div>
+              <div class="event-date-row">
+                <span class="event-date-pill">${currentLang === 'en' ? ev.dateEn : ev.dateGu}</span>
+                ${ev.main ? `<span class="event-badge">${currentLang === 'en' ? 'Main Ceremony' : 'મુખ્ય પ્રસંગ'}</span>` : ''}
+              </div>
+              <div class="event-title">${currentLang === 'en' ? ev.titleEn : ev.titleGu}</div>
+              <div class="event-meta">${currentLang === 'en' ? ev.timeEn : ev.timeGu}</div>
+            </div>
+            <span class="event-chevron">${ICON_CHEV}</span>
+          </button>
+          <div class="event-body-wrap">
+            <div class="event-body">
+              <div class="event-body-inner">
+                <div class="event-detail-grid">
+                  <div><strong>${currentLang === 'en' ? 'Venue:' : 'સ્થળ:'}</strong> ${currentLang === 'en' ? ev.venueNameEn : ev.venueNameGu}</div>
+                  <div><strong>${currentLang === 'en' ? 'Hosted by:' : 'નિમંત્રક:'}</strong> ${currentLang === 'gu' && ev.hostGu ? ev.hostGu : ev.host}</div>
+                </div>
+                <div class="btn-row" style="justify-content:flex-start;margin-top:14px;">
+                  <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${ev.mapUrl}">
+                    ${ICON_MAP} ${currentLang === 'en' ? 'Directions' : 'નકશો'}
+                  </a>
+                  <button class="btn btn-outline btn-sm" onclick="downloadICS(${i})">
+                    ${ICON_CAL} ${currentLang === 'en' ? 'Add to Calendar' : 'કેલેન્ડરમાં ઉમેરો'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function toggleEvent(i) {
+      activeEventIndex = (activeEventIndex === i) ? -1 : i;
+      renderEvents();
+    }
+
+    function downloadICS(index) {
+      const ev = EVENTS[index];
+      const dtStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Surti Family//Mahima Hardik Wedding//EN",
+        "BEGIN:VEVENT",
+        `UID:mahima-hardik-${index + 1}@surtifamily`,
+        `DTSTAMP:${dtStamp}`,
+        `SUMMARY:${ev.titleEn} - Mahima & Hardik`,
+        `DTSTART:${ev.startUtc}`,
+        `DTEND:${ev.endUtc}`,
+        `LOCATION:${ev.location}`,
+        "DESCRIPTION:Heartfelt invitation from the Surti Family for Mahima & Hardik's wedding celebration.",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Mahima-Hardik-${index + 1}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(currentLang === 'en' ? "Calendar invite downloaded" : "કેલેન્ડર ફાઇલ ડાઉનલોડ થઈ");
+    }
+
+    function switchVenue(which, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.venue-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById(`venue-${which}`).classList.add('active');
+    }
+
+    function setAttendance(mode) {
+      attendance = mode;
+      document.getElementById('att-yes').classList.toggle('active', mode === 'attending');
+      document.getElementById('att-blessing').classList.toggle('active', mode === 'blessings');
+      document.getElementById('guestsField').style.opacity = mode === 'attending' ? '1' : '0.45';
+      document.getElementById('rsvpGuests').disabled = mode !== 'attending';
+      if (mode !== 'attending') document.getElementById('rsvpGuests').value = '';
+    }
+
+    function updateCoupleHeading() {
+      const h1 = document.getElementById('coupleHeading');
+      if (currentLang === 'gu') {
+        h1.innerHTML = 'ચિ. મહિમા <span class="couple-amp">સંગ</span> ચિ. હાર્દિક';
+      } else {
+        h1.innerHTML = '<span class="couple-prefix">Chi.</span> Mahima <span class="couple-amp">&amp;</span> <span class="couple-prefix">Chi.</span> Hardik';
+      }
+    }
+
+    function updateGuestBanner() {
+      const banner = document.getElementById('guestBanner');
+      if (!guestTo) return;
+      banner.style.display = 'inline-block';
+      banner.textContent = currentLang === 'en'
+        ? `Snehi Shri ${guestTo}, you are cordially invited`
+        : `સ્નેહી શ્રી ${guestTo}, આપને ભાવભર્યું નિમંત્રણ છે`;
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const enBtn = document.getElementById('btn-en');
+      const guBtn = document.getElementById('btn-gu');
+      enBtn.classList.toggle('active', lang === 'en');
+      guBtn.classList.toggle('active', lang === 'gu');
+      enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+      guBtn.setAttribute('aria-pressed', String(lang === 'gu'));
+
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+      document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+        el.setAttribute('placeholder', el.getAttribute(`data-placeholder-${lang}`));
+      });
+
+      updateCoupleHeading();
+      updateGuestBanner();
+      renderEvents();
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      const msg = successMsg || (currentLang === 'en' ? "Address copied" : "સરનામું કોપી થયું");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch {
+        showToast(currentLang === 'en' ? "Unable to copy" : "કોપી થઈ શક્યું નથી");
+      }
+      ta.remove();
+    }
+
+    function shareInvite() {
+      const shareData = {
+        title: "Mahima & Hardik — Shubh Vivah",
+        text: "Heartfelt invitation from the Surti Parivar for Mahima & Hardik's wedding on Tuesday, 02 Feb 2027 in Surat.",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        navigator.share(shareData).catch(() => {});
+      } else {
+        copyText(window.location.href, currentLang === 'en' ? "Invite link copied" : "નિમંત્રણ લિંક કોપી થઈ");
+      }
+    }
+
+    function shareVenuePin(name, address, mapUrl) {
+      const shareText = `${name}\n${address}\n${mapUrl}`;
+      if (navigator.share) {
+        navigator.share({
+          title: `${name} — Mahima & Hardik`,
+          text: `${name}: ${address}`,
+          url: mapUrl
+        }).catch(() => {});
+      } else {
+        copyText(shareText, currentLang === 'en' ? "Location pin copied" : "સ્થળની લિંક કોપી થઈ");
+      }
+    }
+
+    // Opt-in embedded map loader: only activates when data-embed-url is explicitly set
+    // to a valid Google Maps Embed API or output=embed HTTPS URL, online, and not file://.
+    function isValidMapEmbedUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return false;
+      const trimmed = rawUrl.trim();
+      if (!trimmed) return false;
+      try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol !== 'https:') return false;
+        const host = parsed.hostname.toLowerCase();
+        const path = parsed.pathname.toLowerCase();
+        const isEmbedApi = host === 'www.google.com' && path.startsWith('/maps/embed/v1/');
+        const isEmbedPb = host === 'www.google.com' && path === '/maps/embed';
+        const isOutputEmbed = (host === 'maps.google.com' || host === 'www.google.com')
+          && path === '/maps'
+          && parsed.searchParams.get('output') === 'embed';
+        return isEmbedApi || isEmbedPb || isOutputEmbed;
+      } catch {
+        return false;
+      }
+    }
+
+    function initOptionalMapEmbeds() {
+      const slots = document.querySelectorAll('.map-slot[data-embed-url]');
+      if (!slots.length) return;
+      if (window.location.protocol === 'file:' || navigator.onLine === false) return;
+
+      slots.forEach(slot => {
+        const embedUrl = slot.getAttribute('data-embed-url');
+        if (!isValidMapEmbedUrl(embedUrl)) return;
+
+        const fallbackCard = slot.querySelector('.location-card');
+        if (!fallbackCard) return;
+
+        const iframe = document.createElement('iframe');
+        iframe.className = 'map-embed-frame';
+        iframe.title = slot.getAttribute('data-map-title') || 'Venue map';
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.allowFullscreen = true;
+        iframe.style.display = 'none';
+
+        let settled = false;
+        const revertToCard = () => {
+          if (iframe.parentNode) iframe.remove();
+          fallbackCard.style.display = '';
+        };
+
+        const timeoutId = setTimeout(() => {
+          if (!settled) revertToCard();
+        }, 7000);
+
+        iframe.addEventListener('load', () => {
+          settled = true;
+          clearTimeout(timeoutId);
+          fallbackCard.style.display = 'none';
+          iframe.style.display = 'block';
+        });
+
+        iframe.addEventListener('error', () => {
+          settled = true;
+          clearTimeout(timeoutId);
+          revertToCard();
+        });
+
+        window.addEventListener('offline', revertToCard, { once: true });
+
+        iframe.src = embedUrl.trim();
+        slot.appendChild(iframe);
+      });
+    }
+
+    function sendWhatsAppRSVP() {
+      const name = document.getElementById('rsvpName').value.trim() || "Guest";
+      const guests = attendance === 'attending' ? document.getElementById('rsvpGuests').value.trim() : "";
+      const msg = document.getElementById('rsvpMsg').value.trim();
+      const status = attendance === 'attending' ? "Joyfully Attending" : "Sending Blessings";
+      const text = `Jay Mataji Surti Family!\nFrom: ${name}\nRSVP: ${status}${guests ? `\nGuests: ${guests}` : ''}${msg ? `\nWishes: ${msg}` : '\nWarmest wishes to Mahima & Hardik!'}`;
+      window.open(`https://wa.me/919879782576?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    // Dynamic ?to=FamilyName personalization
+    const params = new URLSearchParams(window.location.search);
+    const guestTo = params.get('to');
+    updateGuestBanner();
+
+    // Countdown to 02 Feb 2027, 6:00 PM IST
+    const target = new Date("2027-02-02T18:00:00+05:30").getTime();
+    function updateCountdown() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = "0");
+        return;
+      }
+      document.getElementById('cd-d').textContent = Math.floor(diff / 86400000);
+      document.getElementById('cd-h').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    // Scroll reveal observer
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    renderEvents();
+    initOptionalMapEmbeds();
+    updateCountdown();
+    updateScrollProgress();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
