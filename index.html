@@ -381,43 +381,22 @@
       color: #FFFDF9;
     }
 
-    /* ================= LAYOUT & ZIG-ZAG EDITORIAL SPREADS ================= */
+    /* ================= LAYOUT: BACKGROUND-FRAMED STORY CARDS ================= */
     .container {
-      max-width: 1120px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 22px;
       position: relative;
       z-index: 2;
     }
 
     @media (max-width: 640px) {
-      .container { padding: 0 16px; }
+      .container { padding: 0 12px; }
     }
 
     .spread-section {
-      padding: 28px 0;
+      padding: 20px 0;
       scroll-margin-top: 72px;
-    }
-
-    .spread {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 34px;
-      align-items: stretch;
-    }
-
-    /* Alternate sides on desktop while keeping Artwork first on mobile */
-    .spread.reverse .art-col { order: 2; }
-    .spread.reverse .content-col { order: 1; }
-
-    @media (max-width: 880px) {
-      .spread-section { padding: 18px 0; }
-      .spread {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-      .spread.reverse .art-col { order: 1; }
-      .spread.reverse .content-col { order: 2; }
     }
 
     /* Scroll reveal */
@@ -432,177 +411,161 @@
       transform: translateY(0);
     }
 
-    /* ================= ILLUSTRATED ARTWORK PANEL ================= */
-    .art-col {
-      display: flex;
-      min-width: 0;
-    }
-
-    .art-frame {
+    /* Outer illustrated palace card: picture fills background all around the event text */
+    .story-card {
       position: relative;
-      width: 100%;
-      min-height: 460px;
-      aspect-ratio: 3 / 4;
-      border-radius: 999px 999px 26px 26px;
-      padding: 12px;
-      background: linear-gradient(180deg, #FFFDF9 0%, #F2EADB 100%);
-      border: 1px solid var(--hairline-strong);
-      box-shadow: var(--shadow-md);
+      border-radius: 32px;
+      padding: 22px 26px 32px;
+      border: 1.5px solid var(--hairline-strong);
+      box-shadow: var(--shadow-lg), 0 18px 46px rgba(70, 16, 23, 0.12);
       overflow: hidden;
-    }
-
-    @media (max-width: 880px) {
-      .art-frame {
-        min-height: 0;
-        aspect-ratio: 3 / 3.6;
-        max-width: 460px;
-        margin: 0 auto;
-        padding: 10px;
-      }
-    }
-
-    .art-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 999px 999px 18px 18px;
-      overflow: hidden;
-      border: 1px solid rgba(198, 156, 73, 0.36);
       background: var(--bg-warm);
-    }
-
-    /* Graceful CSS watercolor + SVG fallback behind every image slot */
-    .art-fallback {
-      position: absolute;
-      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      color: var(--maroon);
+    }
+
+    /* Subtle inner gold hairline frame */
+    .story-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 253, 249, 0.58);
+      box-shadow: inset 0 0 0 1px rgba(198, 156, 73, 0.34);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Graceful CSS watercolor wash behind every background image */
+    .story-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
       background:
-        radial-gradient(circle at 50% 30%, rgba(209, 107, 134, 0.16), transparent 58%),
-        radial-gradient(circle at 20% 80%, rgba(93, 122, 87, 0.18), transparent 56%),
-        radial-gradient(circle at 82% 72%, rgba(198, 156, 73, 0.2), transparent 55%),
+        radial-gradient(circle at 50% 24%, rgba(209, 107, 134, 0.2), transparent 56%),
+        radial-gradient(circle at 18% 82%, rgba(93, 122, 87, 0.2), transparent 54%),
+        radial-gradient(circle at 82% 72%, rgba(198, 156, 73, 0.22), transparent 55%),
         linear-gradient(180deg, #FCF8F0 0%, #EFE5D3 100%);
     }
 
-    .art-fallback.haldi {
+    .story-fallback.haldi {
       background:
-        radial-gradient(circle at 50% 35%, rgba(242, 193, 78, 0.34), transparent 60%),
-        radial-gradient(circle at 18% 82%, rgba(93, 122, 87, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 24%, rgba(242, 193, 78, 0.42), transparent 58%),
+        radial-gradient(circle at 18% 82%, rgba(93, 122, 87, 0.18), transparent 54%),
         linear-gradient(180deg, #FFF9EB 0%, #F4E2BE 100%);
     }
 
-    .art-fallback.sage {
+    .story-fallback.sage {
       background:
-        radial-gradient(circle at 50% 30%, rgba(93, 122, 87, 0.22), transparent 58%),
-        radial-gradient(circle at 80% 75%, rgba(198, 156, 73, 0.18), transparent 55%),
+        radial-gradient(circle at 50% 24%, rgba(93, 122, 87, 0.26), transparent 56%),
+        radial-gradient(circle at 82% 76%, rgba(198, 156, 73, 0.2), transparent 54%),
         linear-gradient(180deg, #F8FBF6 0%, #E7EEE3 100%);
     }
 
-    .art-fallback.rose {
+    .story-fallback.rose {
       background:
-        radial-gradient(circle at 50% 32%, rgba(209, 107, 134, 0.24), transparent 58%),
-        radial-gradient(circle at 22% 78%, rgba(198, 156, 73, 0.2), transparent 56%),
+        radial-gradient(circle at 50% 24%, rgba(209, 107, 134, 0.28), transparent 56%),
+        radial-gradient(circle at 20% 80%, rgba(198, 156, 73, 0.22), transparent 54%),
         linear-gradient(180deg, #FDF6F7 0%, #F1DEE2 100%);
     }
 
-    .art-fallback svg {
-      width: 90px;
-      height: 90px;
-      color: var(--gold);
-      opacity: 0.72;
-      margin-bottom: 10px;
-    }
-
-    .art-fallback span {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--maroon);
-      opacity: 0.85;
-    }
-
-    .art-img {
-      position: relative;
-      z-index: 2;
-      display: block;
+    /* Full-bleed watercolor illustration wrapping around the event */
+    .story-bg {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
-      transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.06);
+      object-position: center 26%;
+      z-index: 0;
+      transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.07);
       will-change: transform;
       transition: opacity 0.6s ease;
     }
 
-    .art-img.is-error { opacity: 0; }
+    .story-bg.pos-couple { object-position: center 28%; }
+    .story-bg.pos-haldi { object-position: center 22%; }
+    .story-bg.pos-mandap { object-position: center 30%; }
+    .story-bg.pos-hast { object-position: center 30%; }
+    .story-bg.pos-venue { object-position: center 42%; }
+    .story-bg.is-error { opacity: 0; }
 
-    /* Soft subtle parchment caption ribbon at base of artwork */
-    .art-caption {
+    /* Delicate parchment gradient veil: keeps top art vivid while grounding lower text */
+    .story-veil {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 14px;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(250, 246, 240, 0.02) 0%,
+          rgba(250, 246, 240, 0.08) 28%,
+          rgba(250, 246, 240, 0.26) 56%,
+          rgba(250, 246, 240, 0.34) 100%
+        );
+    }
+
+    /* Small museum-plate pill sitting inside the clear top artwork window */
+    .art-peek-pill {
+      position: relative;
       z-index: 3;
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 15px;
       border-radius: 999px;
-      background: rgba(255, 253, 249, 0.88);
+      background: rgba(255, 253, 249, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(198, 156, 73, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-size: 0.7rem;
+      border: 1px solid rgba(198, 156, 73, 0.48);
+      color: var(--maroon);
+      font-size: 0.69rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--maroon);
-      box-shadow: 0 4px 14px rgba(70, 16, 23, 0.1);
+      box-shadow: 0 6px 18px rgba(70, 16, 23, 0.14);
+      margin-bottom: 195px;
     }
 
-    .art-caption::before,
-    .art-caption::after {
+    .art-peek-pill::before,
+    .art-peek-pill::after {
       content: "";
       width: 5px;
       height: 5px;
       transform: rotate(45deg);
       background: var(--gold);
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
-    /* ================= CONTENT CARD ================= */
-    .content-col {
-      display: flex;
-      min-width: 0;
-    }
+    .story-card.hero-story .art-peek-pill { margin-bottom: 215px; }
 
-    .panel {
+    /* Frosted ivory parchment reading card nested inside the surrounding painting */
+    .story-inner {
       position: relative;
+      z-index: 3;
       width: 100%;
-      min-width: 0;
-      background: var(--surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-xl);
-      padding: 36px 32px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 253, 249, 0.93);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(198, 156, 73, 0.5);
+      border-radius: 26px;
+      padding: 34px 32px;
+      box-shadow:
+        0 18px 42px rgba(70, 16, 23, 0.14),
+        inset 0 0 0 1px rgba(255, 253, 249, 0.72);
       overflow: hidden;
     }
 
-    .panel::before {
+    .story-inner::before {
       content: "";
       position: absolute;
-      inset: 10px;
-      border-radius: 21px;
-      border: 1px solid rgba(198, 156, 73, 0.18);
+      inset: 8px;
+      border-radius: 19px;
+      border: 1px solid rgba(198, 156, 73, 0.22);
       pointer-events: none;
     }
 
@@ -617,6 +580,9 @@
       pointer-events: none;
     }
 
+    .story-inner.hero-inner { text-align: center; }
+    .story-inner.hero-inner .btn-row { justify-content: center; }
+
     .panel-body {
       position: relative;
       z-index: 2;
@@ -624,8 +590,27 @@
     }
 
     @media (max-width: 640px) {
-      .panel { padding: 28px 20px; border-radius: 24px; }
-      .panel::before { inset: 8px; border-radius: 18px; }
+      .spread-section { padding: 14px 0; }
+      .story-card {
+        border-radius: 26px;
+        padding: 16px 12px 18px;
+      }
+      .story-card::before {
+        inset: 7px;
+        border-radius: 20px;
+      }
+      .art-peek-pill {
+        font-size: 0.63rem;
+        padding: 5px 12px;
+        margin-bottom: 145px;
+      }
+      .story-card.hero-story .art-peek-pill { margin-bottom: 165px; }
+      .story-inner {
+        padding: 24px 17px;
+        border-radius: 20px;
+        background: rgba(255, 253, 249, 0.94);
+      }
+      .story-inner::before { inset: 6px; border-radius: 15px; }
     }
 
     /* Subtle hanging bell & lotus divider */
@@ -923,9 +908,13 @@
     /* ================= PARNAYOTSAV / PARENTS ================= */
     .parents-stack {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 14px;
       margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .parents-stack { grid-template-columns: 1fr; }
     }
 
     .family-box {
@@ -1154,8 +1143,9 @@
     }
 
     .tuhuko-kids {
-      font-size: 0.84rem;
-      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
       max-width: 560px;
       margin: 0 auto;
     }
@@ -1337,7 +1327,7 @@
       align-items: center;
       gap: 9px;
       padding: 10px 14px;
-      background: rgba(255, 253, 249, 0.9);
+      background: rgba(255, 253, 249, 0.94);
       border-top: 1px solid var(--hairline);
       font-size: 0.79rem;
       color: var(--ink-soft);
@@ -1799,7 +1789,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal, .shloka-word { opacity: 1; transform: none; }
-      .art-img { transform: none !important; }
+      .story-bg { transform: none !important; }
     }
   </style>
 </head>
@@ -1855,36 +1845,14 @@
 
     <!-- ================= SPREAD 1: HERO (Image Left, Card Right) ================= -->
     <section class="spread-section">
-      <div class="spread">
-        <div class="art-col">
-          <div class="art-frame">
-            <div class="art-inner">
-              <div class="art-fallback rose">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 56V26C12 16 32 6 32 6s20 10 20 20v30M20 56V30c0-6 12-14 12-14s12 8 12 14v26"/><circle cx="32" cy="34" r="7"/></svg>
-                <span>Mahima &amp; Hardik</span>
-              </div>
-              <img class="art-img" data-img="heroCouple" alt="Illustrated couple beneath an ornate sandstone floral pavilion arch" />
-              <div class="art-caption" data-en="Shubh Vivah • 2027" data-gu="શુભ વિવાહ • ૨૦૨૭">Shubh Vivah • 2027</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-col">
-          <div class="panel hero-panel">
-            <svg class="panel-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true">
-              <circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="68" stroke-dasharray="3 4"/><circle cx="100" cy="100" r="44"/>
-              <path d="M100 10 C118 36 118 66 100 90 C82 66 82 36 100 10Z"/>
-              <path d="M100 10 C118 36 118 66 100 90 C82 66 82 36 100 10Z" transform="rotate(45 100 100)"/>
-              <path d="M100 10 C118 36 118 66 100 90 C82 66 82 36 100 10Z" transform="rotate(90 100 100)"/>
-              <path d="M100 10 C118 36 118 66 100 90 C82 66 82 36 100 10Z" transform="rotate(135 100 100)"/>
-              <path d="M100 10 C118 36 118 66 100 90 C82 66 82 36 100 10Z" transform="rotate(180 100 100)"/>
-              <path d="M100 10 C118 36 118 66 100 90 C82 66 82 36 100 10Z" transform="rotate(225 100 100)"/>
-              <path d="M100 10 C118 36 118 66 100 90 C82 66 82 36 100 10Z" transform="rotate(270 100 100)"/>
-              <path d="M100 10 C118 36 118 66 100 90 C82 66 82 36 100 10Z" transform="rotate(315 100 100)"/>
-            </svg>
-
-            <div class="panel-body">
-              <div class="shloka-row">
+      <div class="story-card hero-story">
+        <div class="story-fallback rose" aria-hidden="true"></div>
+        <img class="story-bg pos-couple" data-img="heroCouple" loading="eager" alt="Illustrated couple beneath an ornate sandstone floral pavilion arch" />
+        <div class="story-veil" aria-hidden="true"></div>
+        <div class="art-peek-pill" data-en="Shubh Vivah • 2027" data-gu="શુભ વિવાહ • ૨૦૨૭">Shubh Vivah • 2027</div>
+        <div class="story-inner hero-inner">
+          <div class="panel-body">
+<div class="shloka-row">
                 <div class="shloka-crest">
                   <img data-img="heroOm" alt="Om Mandala and temple bells" />
                 </div>
@@ -1927,10 +1895,9 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
                   <span data-en="Share" data-gu="શેર કરો">Share</span>
                 </button>
-              </div>
-            </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -1941,28 +1908,14 @@
 
     <!-- ================= SPREAD 2: PARNAYOTSAV (Card Left, Image Right) ================= -->
     <section id="invite" class="spread-section reveal">
-      <div class="spread reverse">
-        <div class="art-col">
-          <div class="art-frame">
-            <div class="art-inner">
-              <div class="art-fallback sage">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 54V28C10 17 32 8 32 8s22 9 22 20v26"/><path d="M8 46h48M16 42l6-8 6 8M36 42l6-8 6 8"/></svg>
-                <span>Parnayotsav</span>
-              </div>
-              <img class="art-img" data-img="parnayotsav" loading="eager" alt="Gold-carved palace archway with jasmine and lotus garlands overlooking a temple riverside" />
-              <div class="art-caption" data-en="With Blessings • Surti Parivar" data-gu="આશીર્વાદ સહ • સુરતી પરિવાર">With Blessings • Surti Parivar</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-col">
-          <div class="panel">
-            <svg class="panel-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true">
-              <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="62" stroke-dasharray="4 4"/>
-              <path d="M100 18 L120 80 L182 100 L120 120 L100 182 L80 120 L18 100 L80 80 Z"/>
-            </svg>
-            <div class="panel-body">
-              <div class="eyebrow sage" data-en="With Divine Blessings" data-gu="અસીમ કૃપાથી">With Divine Blessings</div>
+      <div class="story-card">
+        <div class="story-fallback sage" aria-hidden="true"></div>
+        <img class="story-bg" data-img="parnayotsav" loading="eager" alt="Gold-carved palace archway with jasmine and lotus garlands overlooking a temple riverside" />
+        <div class="story-veil" aria-hidden="true"></div>
+        <div class="art-peek-pill" data-en="With Blessings • Surti Parivar" data-gu="આશીર્વાદ સહ • સુરતી પરિવાર">With Blessings • Surti Parivar</div>
+        <div class="story-inner">
+          <div class="panel-body">
+<div class="eyebrow sage" data-en="With Divine Blessings" data-gu="અસીમ કૃપાથી">With Divine Blessings</div>
               <h2 class="sec-title serif" data-en="Parnayotsav" data-gu="પરણયોત્સવ">Parnayotsav</h2>
               <p class="sec-lead" data-en="With the blessings of Kuldevi Shri Mahakali Mataji, the Surti Family warmly invites you to bless the couple as they take the seven sacred vows (Saptapadi)." data-gu="અમારા કુળદેવી શ્રી મહાકાળી માતાજીની અસીમ કૃપાથી નવયુગલને અંતરના આશીર્વાદ આપવા સુરતી પરિવાર ભાવભર્યું નિમંત્રણ પાઠવે છે.">
                 With the blessings of Kuldevi Shri Mahakali Mataji, the Surti Family warmly invites you to bless the couple as they take the seven sacred vows (Saptapadi).
@@ -1985,105 +1938,65 @@
                     <span class="conj">&amp;</span> Mr. Dineshbhai Ratilal Solanki
                   </div>
                   <span class="family-place" data-en="Dahi Faliya, Rudarpura, Surat" data-gu="ડાહી ફળીયા, રૂદરપુરા, સુરત">Dahi Faliya, Rudarpura, Surat</span>
-                </div>
-              </div>
-            </div>
           </div>
+        </div>
+      </div>
         </div>
       </div>
     </section>
 
     <!-- ================= SPREAD 3: HALDI / DANA PITHI (Image Left, Card Right) ================= -->
     <section id="events" class="spread-section reveal">
-      <div class="spread">
-        <div class="art-col">
-          <div class="art-frame">
-            <div class="art-inner">
-              <div class="art-fallback haldi">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="32" cy="22" r="10"/><path d="M12 52c4-12 36-12 40 0M16 14c6 6 26 6 32 0"/></svg>
-                <span>Ganesh Sthapana &amp; Dana Pithi</span>
-              </div>
-              <img class="art-img" data-img="haldiPithi" loading="eager" alt="Festive yellow marigold floral canopy and smiling Haldi bride with brass temple bells" />
-              <div class="art-caption" data-en="Day One • 31 Jan 2027" data-gu="પ્રથમ દિવસ • ૩૧-૦૧-૨૦૨૭">Day One • 31 Jan 2027</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-col">
-          <div class="panel">
-            <svg class="panel-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true">
-              <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="56" stroke-dasharray="3 5"/>
-            </svg>
-            <div class="panel-body">
-              <div class="eyebrow" data-en="Manglik Avsaro • Chapter I" data-gu="માંગલિક અવસરો • અધ્યાય ૧">Manglik Avsaro • Chapter I</div>
+      <div class="story-card">
+        <div class="story-fallback haldi" aria-hidden="true"></div>
+        <img class="story-bg pos-haldi" data-img="haldiPithi" loading="eager" alt="Festive yellow marigold floral canopy and smiling Haldi bride with brass temple bells" />
+        <div class="story-veil" aria-hidden="true"></div>
+        <div class="art-peek-pill" data-en="Day One • 31 Jan 2027" data-gu="પ્રથમ દિવસ • ૩૧-૦૧-૨૦૨૭">Day One • 31 Jan 2027</div>
+        <div class="story-inner">
+          <div class="panel-body">
+<div class="eyebrow" data-en="Manglik Avsaro • Chapter I" data-gu="માંગલિક અવસરો • અધ્યાય ૧">Manglik Avsaro • Chapter I</div>
               <h2 class="sec-title serif" data-en="Auspicious Beginnings" data-gu="શુભ પ્રારંભ">Auspicious Beginnings</h2>
               <p class="sec-lead" data-en="Golden turmeric, marigold canopies, and heartfelt prayers open three joyful days of celebration. Tap the ceremony card to save it to your calendar or view directions." data-gu="હળદરની સુગંધ, ગલગોટાના તોરણ અને મંગળ પ્રાર્થનાઓ સાથે ત્રણ દિવસના આનંદમય ઉત્સવની શરૂઆત.">
                 Golden turmeric, marigold canopies, and heartfelt prayers open three joyful days of celebration. Tap the ceremony card to save it to your calendar or view directions.
               </p>
-              <div id="events-day1" class="events-group"></div>
-            </div>
+              <div id="events-day1" class="events-group">
           </div>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- ================= SPREAD 4: MANDAP MUHURAT & GRAH SHANTI (Card Left, Image Right) ================= -->
     <section class="spread-section reveal">
-      <div class="spread reverse">
-        <div class="art-col">
-          <div class="art-frame">
-            <div class="art-inner">
-              <div class="art-fallback sage">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 56V26C10 14 32 6 32 6s22 8 22 20v30"/><circle cx="32" cy="28" r="9"/><path d="M22 48h20"/></svg>
-                <span>Mandap Muhurat &amp; Grah Shanti</span>
-              </div>
-              <img class="art-img" data-img="mandapGrah" loading="eager" alt="Scalloped pastel palace arch with faint mandala, brass diyas, peacocks, and banana leaves" />
-              <div class="art-caption" data-en="Day Two • 01 Feb 2027" data-gu="બીજો દિવસ • ૦૧-૦૨-૨૦૨૭">Day Two • 01 Feb 2027</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-col">
-          <div class="panel">
-            <svg class="panel-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true">
-              <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="64" stroke-dasharray="3 4"/>
-            </svg>
-            <div class="panel-body">
-              <div class="eyebrow sage" data-en="Manglik Avsaro • Chapter II" data-gu="માંગલિક અવસરો • અધ્યાય ૨">Manglik Avsaro • Chapter II</div>
+      <div class="story-card">
+        <div class="story-fallback sage" aria-hidden="true"></div>
+        <img class="story-bg pos-mandap" data-img="mandapGrah" loading="eager" alt="Scalloped pastel palace arch with faint mandala, brass diyas, peacocks, and banana leaves" />
+        <div class="story-veil" aria-hidden="true"></div>
+        <div class="art-peek-pill" data-en="Day Two • 01 Feb 2027" data-gu="બીજો દિવસ • ૦૧-૦૨-૨૦૨૭">Day Two • 01 Feb 2027</div>
+        <div class="story-inner">
+          <div class="panel-body">
+<div class="eyebrow sage" data-en="Manglik Avsaro • Chapter II" data-gu="માંગલિક અવસરો • અધ્યાય ૨">Manglik Avsaro • Chapter II</div>
               <h2 class="sec-title serif" data-en="Sacred Rituals" data-gu="પવિત્ર વિધિઓ">Sacred Rituals</h2>
               <p class="sec-lead" data-en="Seeking peace, harmony, and ancestral blessings under the ceremonial mandap with brass diyas and Vedic chants." data-gu="મંડપ મુહૂર્ત અને ગ્રહશાંતિના મંગળ અવસરે શાંતિ, સમૃદ્ધિ અને વડીલોના આશીર્વાદ.">
                 Seeking peace, harmony, and ancestral blessings under the ceremonial mandap with brass diyas and Vedic chants.
               </p>
-              <div id="events-day2" class="events-group"></div>
-            </div>
+              <div id="events-day2" class="events-group">
           </div>
         </div>
+      </div>
       </div>
     </section>
 
     <!-- ================= SPREAD 5: HAST MELAP & BHOJAN (Image Left, Card Right) ================= -->
     <section class="spread-section reveal">
-      <div class="spread">
-        <div class="art-col">
-          <div class="art-frame">
-            <div class="art-inner">
-              <div class="art-fallback rose">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 56V26C12 16 32 6 32 6s20 10 20 20v30"/><path d="M26 48c0-6 6-12 6-12s6 6 6 12H26Z"/><path d="M22 52h20"/></svg>
-                <span>Hast Melap &amp; Swaruchi Bhojan</span>
-              </div>
-              <img class="art-img" data-img="hastMelap" loading="eager" alt="Pastel pink rose mandap with glowing sacred fire as the couple exchanges vows" />
-              <div class="art-caption" data-en="Wedding Day • 02 Feb 2027" data-gu="લગ્ન દિવસ • ૦૨-૦૨-૨૦૨૭">Wedding Day • 02 Feb 2027</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-col">
-          <div class="panel">
-            <svg class="panel-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true">
-              <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="56" stroke-dasharray="2 5"/>
-            </svg>
-            <div class="panel-body">
-              <div class="eyebrow rose" data-en="Manglik Avsaro • Chapter III" data-gu="માંગલિક અવસરો • અધ્યાય ૩">Manglik Avsaro • Chapter III</div>
+      <div class="story-card">
+        <div class="story-fallback rose" aria-hidden="true"></div>
+        <img class="story-bg pos-hast" data-img="hastMelap" loading="eager" alt="Pastel pink rose mandap with glowing sacred fire as the couple exchanges vows" />
+        <div class="story-veil" aria-hidden="true"></div>
+        <div class="art-peek-pill" data-en="Wedding Day • 02 Feb 2027" data-gu="લગ્ન દિવસ • ૦૨-૦૨-૨૦૨૭">Wedding Day • 02 Feb 2027</div>
+        <div class="story-inner">
+          <div class="panel-body">
+<div class="eyebrow rose" data-en="Manglik Avsaro • Chapter III" data-gu="માંગલિક અવસરો • અધ્યાય ૩">Manglik Avsaro • Chapter III</div>
               <h2 class="sec-title serif" data-en="The Wedding Evening" data-gu="લગ્ન સંધ્યા">The Wedding Evening</h2>
               <p class="sec-lead" data-en="Join us beneath the rose mandap at Universal Farm as Ms. Mahima &amp; Mr. Hardik unite around the sacred fire, followed by a celebratory feast." data-gu="યુનિવર્સલ ફાર્મ ખાતે ગુલાબના મંડપ નીચે ચિ. મહિમા અને ચિ. હાર્દિકના હસ્ત મેળાપ અને સ્વરૂચિ ભોજનમાં સહપરિવાર પધારશો.">
                 Join us beneath the rose mandap at Universal Farm as Ms. Mahima &amp; Mr. Hardik unite around the sacred fire, followed by a celebratory feast.
@@ -2095,10 +2008,9 @@
                 <span data-en="Exact Saptapadi / Phera timing and pre-wedding venue confirmation (Adajan residence vs. Universal Farm) will be updated here once finalized." data-gu="સપ્તપદી / ફેરાનો ચોક્કસ સમય અને પૂર્વ-લગ્ન પ્રસંગોનું સ્થળ નિશ્ચિત થતાં અહીં અપડેટ કરવામાં આવશે.">
                   Exact Saptapadi / Phera timing and pre-wedding venue confirmation (Adajan residence vs. Universal Farm) will be updated here once finalized.
                 </span>
-              </div>
-            </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -2122,24 +2034,14 @@
 
     <!-- ================= SPREAD 6: VENUES & DIRECTIONS (Card Left, Image Right) ================= -->
     <section id="venue" class="spread-section reveal">
-      <div class="spread reverse">
-        <div class="art-col">
-          <div class="art-frame">
-            <div class="art-inner">
-              <div class="art-fallback rose">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 46h40M16 46V30c0-10 16-18 16-18s16 8 16 18v16"/><path d="M10 54c10-4 34-4 44 0"/></svg>
-                <span>Universal Farm, Surat</span>
-              </div>
-              <img class="art-img" data-img="venuePavilion" loading="eager" alt="Watercolor heritage palace dome and lotus pond with peacocks" />
-              <div class="art-caption" data-en="Surat • Venues" data-gu="સુરત • લગ્ન સ્થળ">Surat • Venues</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-col">
-          <div class="panel">
-            <div class="panel-body">
-              <div class="eyebrow" data-en="Find Your Way" data-gu="સરનામું અને નકશો">Find Your Way</div>
+      <div class="story-card">
+        <div class="story-fallback rose" aria-hidden="true"></div>
+        <img class="story-bg pos-venue" data-img="venuePavilion" loading="eager" alt="Watercolor heritage palace dome and lotus pond with peacocks" />
+        <div class="story-veil" aria-hidden="true"></div>
+        <div class="art-peek-pill" data-en="Surat • Venues" data-gu="સુરત • લગ્ન સ્થળ">Surat • Venues</div>
+        <div class="story-inner">
+          <div class="panel-body">
+<div class="eyebrow" data-en="Find Your Way" data-gu="સરનામું અને નકશો">Find Your Way</div>
               <h2 class="sec-title serif" data-en="Venues &amp; Directions" data-gu="સ્થળ અને દિશા">Venues &amp; Directions</h2>
 
               <div class="tabs" role="tablist" aria-label="Venues">
@@ -2158,7 +2060,7 @@
                     <a class="location-visual" target="_blank" rel="noopener"
                       href="https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat"
                       aria-label="Open Universal Farm in Google Maps">
-                      <svg class="location-svg" viewBox="0 0 600 215" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                      <svg class="location-svg" viewBox="0 0 600 215" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                         <defs>
                           <pattern id="grid-main" width="36" height="36" patternUnits="userSpaceOnUse">
                             <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(198,156,73,0.14)" stroke-width="0.9"/>
@@ -2246,7 +2148,7 @@
                     <a class="location-visual" target="_blank" rel="noopener"
                       href="https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat"
                       aria-label="Open B-404, Jivandeep Complex in Google Maps">
-                      <svg class="location-svg" viewBox="0 0 600 215" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                      <svg class="location-svg" viewBox="0 0 600 215" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                         <defs>
                           <pattern id="grid-home" width="34" height="34" patternUnits="userSpaceOnUse">
                             <path d="M 34 0 L 0 0 0 34" fill="none" stroke="rgba(198,156,73,0.15)" stroke-width="0.9"/>
@@ -2330,10 +2232,9 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     <span data-en="Vineet Surti • 72111 51108" data-gu="વિનીત સુરતી • 72111 51108">Vineet Surti • 72111 51108</span>
                   </a>
-                </div>
-              </div>
-            </div>
           </div>
+        </div>
+      </div>
         </div>
       </div>
     </section>
@@ -2341,6 +2242,9 @@
     <!-- ================= FULL-WIDTH BAND: FAMILY DIRECTORY ================= -->
     <section id="family" class="spread-section reveal">
       <div class="dir-card">
+        <div class="story-fallback" aria-hidden="true" style="opacity:0.45;"></div>
+        <img class="story-bg pos-venue" data-img="venuePavilion" loading="eager" alt="" aria-hidden="true" style="opacity:0.16;" />
+        <div class="story-veil" aria-hidden="true" style="background:linear-gradient(180deg, rgba(255,253,249,0.72), rgba(255,253,249,0.82));"></div>
         <svg class="panel-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.8" aria-hidden="true">
           <circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="64" stroke-dasharray="3 4"/>
         </svg>
@@ -2409,24 +2313,14 @@
 
     <!-- ================= SPREAD 7: RSVP (Image Left, Card Right) ================= -->
     <section id="rsvp" class="spread-section reveal">
-      <div class="spread">
-        <div class="art-col">
-          <div class="art-frame">
-            <div class="art-inner">
-              <div class="art-fallback">
-                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="32" cy="32" r="22"/><path d="M32 16c6 6 6 14 0 20-6-6-6-14 0-20Z"/></svg>
-                <span>Shubh Vivah</span>
-              </div>
-              <img class="art-img" data-img="heroOm" loading="eager" alt="Sacred Om mandala with brass temple bells, marigold garlands, and blooming lotuses" />
-              <div class="art-caption" data-en="With Love • Surti Family" data-gu="સ્નેહ સહ • સુરતી પરિવાર">With Love • Surti Family</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="content-col">
-          <div class="panel">
-            <div class="panel-body">
-              <div class="eyebrow rose" data-en="Kindly Respond" data-gu="આપનો પ્રતિભાવ">Kindly Respond</div>
+      <div class="story-card">
+        <div class="story-fallback" aria-hidden="true"></div>
+        <img class="story-bg" data-img="heroOm" loading="eager" alt="Sacred Om mandala with brass temple bells, marigold garlands, and blooming lotuses" />
+        <div class="story-veil" aria-hidden="true"></div>
+        <div class="art-peek-pill" data-en="With Love • Surti Family" data-gu="સ્નેહ સહ • સુરતી પરિવાર">With Love • Surti Family</div>
+        <div class="story-inner">
+          <div class="panel-body">
+<div class="eyebrow rose" data-en="Kindly Respond" data-gu="આપનો પ્રતિભાવ">Kindly Respond</div>
               <h2 class="sec-title serif" data-en="Send Wishes / RSVP" data-gu="શુભેચ્છા / RSVP">Send Wishes / RSVP</h2>
               <p class="sec-lead" data-en="Share your confirmation or heartfelt blessings directly with the Surti Family on WhatsApp." data-gu="સુરતી પરિવારને સીધા WhatsApp પર તમારી હાજરી કે શુભેચ્છા મોકલો.">
                 Share your confirmation or heartfelt blessings directly with the Surti Family on WhatsApp.
@@ -2458,10 +2352,9 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
                   <span data-en="Send on WhatsApp" data-gu="WhatsApp પર મોકલો">Send on WhatsApp</span>
                 </button>
-              </div>
-            </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
 
@@ -2775,7 +2668,7 @@
 
     // Scroll progress + gentle parallax on illustrated artwork panels
     const progressBar = document.getElementById('scrollProgress');
-    const parallaxImgs = document.querySelectorAll('.art-img');
+    const parallaxImgs = document.querySelectorAll('.story-bg');
     let ticking = false;
 
     function onScroll() {
