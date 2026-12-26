@@ -1603,6 +1603,194 @@
 
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+    /* ================= CALL CHOOSER MODAL / SHEET ================= */
+    .call-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(50, 8, 13, 0.52);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s;
+    }
+
+    @media (min-width: 640px) {
+      .call-backdrop { align-items: center; }
+    }
+
+    .call-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .call-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 26px;
+      padding: 26px 22px 22px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(22px) scale(0.98);
+      transition: transform 0.3s var(--ease-out);
+      text-align: center;
+    }
+
+    .call-backdrop.open .call-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .call-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 19px;
+      border: 1px solid rgba(198, 156, 73, 0.2);
+      pointer-events: none;
+    }
+
+    .call-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: var(--surface-soft);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .call-close:hover {
+      background: rgba(110, 29, 39, 0.07);
+      border-color: var(--hairline-strong);
+    }
+
+    .call-title {
+      position: relative;
+      z-index: 1;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .call-sub {
+      position: relative;
+      z-index: 1;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 4px 0 18px;
+    }
+
+    .call-list {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .call-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .call-row:hover {
+      border-color: var(--gold);
+      background: #FFFFFF;
+    }
+
+    .call-link {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      text-decoration: none;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .call-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(110, 29, 39, 0.18);
+    }
+
+    .call-icon svg { width: 17px; height: 17px; }
+
+    .call-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--maroon);
+      letter-spacing: 0.02em;
+    }
+
+    .call-num {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+
+    .call-copy {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      background: #FFFDF9;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-right: 4px;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .call-copy:hover {
+      color: var(--maroon);
+      border-color: var(--maroon);
+      background: rgba(110, 29, 39, 0.04);
+    }
+
+    .call-copy svg { width: 15px; height: 15px; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal, .shloka-word { opacity: 1; transform: none; }
@@ -2284,10 +2472,10 @@
 
   <!-- Floating Glass Mobile Dock -->
   <nav class="dock" aria-label="Quick actions">
-    <a href="tel:+919879782576">
+    <button type="button" onclick="openCallSheet()" aria-haspopup="dialog" aria-controls="callModal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       <span data-en="Call" data-gu="કોલ">Call</span>
-    </a>
+    </button>
     <a href="https://wa.me/919879782576?text=Jay%20Mataji%2C%20regarding%20Mahima%20%26%20Hardik%27s%20wedding" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span>WhatsApp</span>
@@ -2305,6 +2493,49 @@
       <span data-en="Share" data-gu="શેર">Share</span>
     </button>
   </nav>
+
+  <!-- Call Chooser Bottom Sheet / Modal -->
+  <div id="callModal" class="call-backdrop" role="dialog" aria-modal="true" aria-labelledby="callModalTitle" onclick="handleCallBackdrop(event)">
+    <div class="call-sheet">
+      <button type="button" class="call-close" onclick="closeCallSheet()" aria-label="Close">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="callModalTitle" class="call-title serif" data-en="Who would you like to call?" data-gu="કોને કોલ કરવો છે?">Who would you like to call?</h3>
+      <p class="call-sub" data-en="Choose a Surti Family contact number below" data-gu="નીચેથી સુરતી પરિવારનો સંપર્ક નંબર પસંદ કરો">Choose a Surti Family contact number below</p>
+
+      <div class="call-list">
+        <div class="call-row">
+          <a class="call-link" href="tel:+919879782576" onclick="closeCallSheet()">
+            <span class="call-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span>
+              <span class="call-label" data-en="Surti Family (Primary)" data-gu="સુરતી પરિવાર (મુખ્ય)">Surti Family (Primary)</span>
+              <span class="call-num">+91 98797 82576</span>
+            </span>
+          </a>
+          <button type="button" class="call-copy" onclick="copyText('+919879782576', currentLang === 'en' ? 'Number copied' : 'નંબર કોપી થયો')" aria-label="Copy 98797 82576">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+
+        <div class="call-row">
+          <a class="call-link" href="tel:+917211151108" onclick="closeCallSheet()">
+            <span class="call-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <span>
+              <span class="call-label" data-en="Surti Family (Alternate)" data-gu="સુરતી પરિવાર (વૈકલ્પિક)">Surti Family (Alternate)</span>
+              <span class="call-num">+91 72111 51108</span>
+            </span>
+          </a>
+          <button type="button" class="call-copy" onclick="copyText('+917211151108', currentLang === 'en' ? 'Number copied' : 'નંબર કોપી થયો')" aria-label="Copy 72111 51108">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -2483,8 +2714,28 @@
       startPetals();
     }
 
+    function openCallSheet() {
+      const modal = document.getElementById('callModal');
+      if (!modal) return;
+      modal.classList.add('open');
+      const closeBtn = modal.querySelector('.call-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeCallSheet() {
+      const modal = document.getElementById('callModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function handleCallBackdrop(e) {
+      if (e.target.id === 'callModal') closeCallSheet();
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') openInvitation();
+      if (e.key !== 'Escape') return;
+      const modal = document.getElementById('callModal');
+      if (modal && modal.classList.contains('open')) closeCallSheet();
+      else openInvitation();
     });
 
     // Scroll progress + gentle parallax on illustrated artwork panels
