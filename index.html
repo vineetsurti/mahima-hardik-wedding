@@ -1749,6 +1749,10 @@
     }
 
     .call-icon svg { width: 17px; height: 17px; }
+    .call-icon.wa {
+      background: var(--sage);
+      box-shadow: 0 6px 14px rgba(93, 122, 87, 0.24);
+    }
 
     .call-label {
       display: block;
@@ -2319,11 +2323,11 @@
                   <span class="contact-strip-lbl" data-en="Host Contact" data-gu="સંપર્ક">Host Contact</span>
                   <a class="btn btn-outline btn-sm" href="tel:+919879782576">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    98797 82576
+                    <span data-en="Hiralal Surti • 98797 82576" data-gu="હીરાલાલ સુરતી • 98797 82576">Hiralal Surti • 98797 82576</span>
                   </a>
                   <a class="btn btn-outline btn-sm" href="tel:+917211151108">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                    72111 51108
+                    <span data-en="Vineet Surti • 72111 51108" data-gu="વિનીત સુરતી • 72111 51108">Vineet Surti • 72111 51108</span>
                   </a>
                 </div>
               </div>
@@ -2476,10 +2480,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       <span data-en="Call" data-gu="કોલ">Call</span>
     </button>
-    <a href="https://wa.me/919879782576?text=Jay%20Mataji%2C%20regarding%20Mahima%20%26%20Hardik%27s%20wedding" target="_blank" rel="noopener">
+    <button type="button" onclick="openWhatsAppSheet()" aria-haspopup="dialog" aria-controls="callModal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <span>WhatsApp</span>
-    </a>
+    </button>
     <a href="#events">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
       <span data-en="Events" data-gu="પ્રસંગો">Events</span>
@@ -2494,46 +2498,15 @@
     </button>
   </nav>
 
-  <!-- Call Chooser Bottom Sheet / Modal -->
+  <!-- Shared Call / WhatsApp Contact Chooser Modal -->
   <div id="callModal" class="call-backdrop" role="dialog" aria-modal="true" aria-labelledby="callModalTitle" onclick="handleCallBackdrop(event)">
     <div class="call-sheet">
       <button type="button" class="call-close" onclick="closeCallSheet()" aria-label="Close">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
-      <h3 id="callModalTitle" class="call-title serif" data-en="Who would you like to call?" data-gu="કોને કોલ કરવો છે?">Who would you like to call?</h3>
-      <p class="call-sub" data-en="Choose a Surti Family contact number below" data-gu="નીચેથી સુરતી પરિવારનો સંપર્ક નંબર પસંદ કરો">Choose a Surti Family contact number below</p>
-
-      <div class="call-list">
-        <div class="call-row">
-          <a class="call-link" href="tel:+919879782576" onclick="closeCallSheet()">
-            <span class="call-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </span>
-            <span>
-              <span class="call-label" data-en="Surti Family (Primary)" data-gu="સુરતી પરિવાર (મુખ્ય)">Surti Family (Primary)</span>
-              <span class="call-num">+91 98797 82576</span>
-            </span>
-          </a>
-          <button type="button" class="call-copy" onclick="copyText('+919879782576', currentLang === 'en' ? 'Number copied' : 'નંબર કોપી થયો')" aria-label="Copy 98797 82576">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          </button>
-        </div>
-
-        <div class="call-row">
-          <a class="call-link" href="tel:+917211151108" onclick="closeCallSheet()">
-            <span class="call-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            </span>
-            <span>
-              <span class="call-label" data-en="Surti Family (Alternate)" data-gu="સુરતી પરિવાર (વૈકલ્પિક)">Surti Family (Alternate)</span>
-              <span class="call-num">+91 72111 51108</span>
-            </span>
-          </a>
-          <button type="button" class="call-copy" onclick="copyText('+917211151108', currentLang === 'en' ? 'Number copied' : 'નંબર કોપી થયો')" aria-label="Copy 72111 51108">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          </button>
-        </div>
-      </div>
+      <h3 id="callModalTitle" class="call-title serif">Who would you like to call?</h3>
+      <p id="callModalSub" class="call-sub">Choose a Surti Family contact below</p>
+      <div id="contactModalList" class="call-list"></div>
     </div>
   </div>
 
@@ -2714,7 +2687,68 @@
       startPetals();
     }
 
+    const CONTACTS = [
+      { nameEn: "Hiralal Surti", nameGu: "હીરાલાલ સુરતી", display: "+91 98797 82576", tel: "+919879782576", wa: "919879782576" },
+      { nameEn: "Vineet Surti", nameGu: "વિનીત સુરતી", display: "+91 72111 51108", tel: "+917211151108", wa: "917211151108" }
+    ];
+    const ICON_PHONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+    const ICON_WA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+    const ICON_COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    let contactSheetMode = 'call';
+    let contactSheetWaText = '';
+
+    function renderContactSheet() {
+      const titleEl = document.getElementById('callModalTitle');
+      const subEl = document.getElementById('callModalSub');
+      const listEl = document.getElementById('contactModalList');
+      if (!titleEl || !subEl || !listEl) return;
+
+      const isWa = contactSheetMode === 'whatsapp';
+      const isGu = currentLang === 'gu';
+      titleEl.textContent = isWa
+        ? (isGu ? 'કોને WhatsApp મેસેજ કરવો છે?' : 'Who would you like to message?')
+        : (isGu ? 'કોને કોલ કરવો છે?' : 'Who would you like to call?');
+      subEl.textContent = isWa
+        ? (isGu ? 'WhatsApp માટે સુરતી પરિવારનો સંપર્ક પસંદ કરો' : 'Choose a contact to send on WhatsApp')
+        : (isGu ? 'નીચેથી સુરતી પરિવારનો સંપર્ક નંબર પસંદ કરો' : 'Choose a Surti Family contact below');
+
+      const encoded = encodeURIComponent(contactSheetWaText || "Jay Mataji, regarding Mahima & Hardik's wedding");
+      listEl.innerHTML = CONTACTS.map(c => {
+        const href = isWa ? `https://wa.me/${c.wa}?text=${encoded}` : `tel:${c.tel}`;
+        const extraAttrs = isWa ? ' target="_blank" rel="noopener"' : '';
+        const name = isGu ? c.nameGu : c.nameEn;
+        return `
+          <div class="call-row">
+            <a class="call-link" href="${href}"${extraAttrs} onclick="closeCallSheet()">
+              <span class="call-icon${isWa ? ' wa' : ''}" aria-hidden="true">${isWa ? ICON_WA : ICON_PHONE}</span>
+              <span>
+                <span class="call-label">${name}</span>
+                <span class="call-num">${c.display}</span>
+              </span>
+            </a>
+            <button type="button" class="call-copy" onclick="copyText('${c.tel}', currentLang === 'en' ? 'Number copied' : 'નંબર કોપી થયો')" aria-label="Copy ${name} ${c.display}">
+              ${ICON_COPY}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
     function openCallSheet() {
+      contactSheetMode = 'call';
+      contactSheetWaText = '';
+      renderContactSheet();
+      const modal = document.getElementById('callModal');
+      if (!modal) return;
+      modal.classList.add('open');
+      const closeBtn = modal.querySelector('.call-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function openWhatsAppSheet(customText) {
+      contactSheetMode = 'whatsapp';
+      contactSheetWaText = customText || "Jay Mataji, regarding Mahima & Hardik's wedding";
+      renderContactSheet();
       const modal = document.getElementById('callModal');
       if (!modal) return;
       modal.classList.add('open');
@@ -2909,6 +2943,7 @@
       updateCoupleHeading();
       updateGuestBanner();
       renderEvents();
+      renderContactSheet();
     }
 
     let toastTimer;
@@ -3019,7 +3054,7 @@
       const msg = document.getElementById('rsvpMsg').value.trim();
       const status = attendance === 'attending' ? "Joyfully Attending" : "Sending Blessings";
       const text = `Jay Mataji Surti Family!\nFrom: ${name}\nRSVP: ${status}${guests ? `\nGuests: ${guests}` : ''}${msg ? `\nWishes: ${msg}` : '\nWarmest wishes to Mahima & Hardik!'}`;
-      window.open(`https://wa.me/919879782576?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      openWhatsAppSheet(text);
     }
 
     // Dynamic ?to=FamilyName personalization
