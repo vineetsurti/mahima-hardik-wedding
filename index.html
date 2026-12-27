@@ -227,14 +227,17 @@
     }
 
     .curtain-om {
-      width: 66px;
-      height: 66px;
+      width: 90px;
+      height: 90px;
       border-radius: 50%;
-      margin: 0 auto 14px;
-      border: 1.5px solid var(--gold-line);
+      margin: 0 auto 16px;
+      border: 2px solid var(--gold-line);
       overflow: hidden;
       background: var(--paper-base);
-      box-shadow: 0 6px 18px rgba(93, 20, 29, 0.12);
+      box-shadow:
+        0 0 0 4px rgba(246, 240, 228, 0.9),
+        0 0 0 5px rgba(200, 162, 90, 0.45),
+        0 8px 22px rgba(93, 20, 29, 0.14);
     }
 
     .curtain-om img {
@@ -2399,7 +2402,7 @@
         <circle cx="90" cy="4" r="2.5" fill="currentColor"/>
       </svg>
       <div class="curtain-om">
-        <img data-img="heroOm" alt="Sacred Om Mandala" />
+        <img data-img="omEmblem" alt="Sacred Om Emblem" />
       </div>
       <div class="curtain-sub" data-en="Surti Family • Shubh Vivah" data-gu="સુરતી પરિવાર • શુભ વિવાહ">Surti Family • Shubh Vivah</div>
       <div class="curtain-title serif" id="curtainCouple">Mahima <span class="amp">&amp;</span> Hardik</div>
@@ -3229,6 +3232,7 @@
       },
       images: {
         heroOm: "assets/hero-om.jpg",
+        omEmblem: "assets/om-emblem.jpg",
         heroCouple: "assets/hero-couple.jpg",
         parnayotsav: "assets/parnayotsav.jpg",
         haldiPithi: "assets/haldi-pithi.jpg",
