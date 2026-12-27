@@ -299,11 +299,14 @@
 
     .wax-seal-btn span {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.58rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
+      font-size: 0.56rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      margin-top: 3px;
+      line-height: 1.2;
+      margin-top: 4px;
+      padding: 0 10px;
+      text-align: center;
       color: var(--gold-pale);
     }
 
@@ -2402,12 +2405,12 @@
       <div class="curtain-title serif" id="curtainCouple">Mahima <span class="amp">&amp;</span> Hardik</div>
       <div class="curtain-date" data-en="Tuesday, 02 February 2027 • Surat" data-gu="મંગળવાર, તા. ૦૨-૦૨-૨૦૨૭ • સુરત">Tuesday, 02 February 2027 • Surat</div>
 
-      <button class="wax-seal-btn display" onclick="openInvitation()" aria-label="Open Wedding Invitation">
+      <button class="wax-seal-btn display" onclick="openInvitation()" aria-label="Tap to Start — Open Wedding Invitation">
         M &amp; H
-        <span data-en="Open" data-gu="ખોલો">Open</span>
+        <span data-en="Tap to Start" data-gu="શરૂ કરો">Tap to Start</span>
       </button>
 
-      <div class="curtain-hint" data-en="Heartfelt invitation from the Surti Parivar — Tap the wax seal to open your invitation" data-gu="સુરતી પરિવાર તરફથી ભાવભર્યું નિમંત્રણ — નિમંત્રણ ખોલવા માટે સીલ પર ક્લિક કરો">Heartfelt invitation from the Surti Parivar — Tap the wax seal to open your invitation</div>
+      <div class="curtain-hint" data-en="Heartfelt invitation from the Surti Parivar — Tap the wax seal to start" data-gu="સુરતી પરિવાર તરફથી ભાવભર્યું નિમંત્રણ — નિમંત્રણ ખોલવા માટે સીલ પર ક્લિક કરો">Heartfelt invitation from the Surti Parivar — Tap the wax seal to start</div>
     </div>
   </div>
 
@@ -3507,7 +3510,7 @@
       if (curtain.classList.contains('open')) return;
       curtain.classList.add('open');
       document.body.classList.remove('locked');
-      try { localStorage.setItem(SEAL_STORAGE_KEY, '1'); } catch {}
+      // Always show opening seal first on reload
       animateShloka(Boolean(instant));
       startPetals();
     }
@@ -3521,11 +3524,7 @@
     }
 
     function checkPersistedSeal() {
-      try {
-        if (localStorage.getItem(SEAL_STORAGE_KEY) === '1') {
-          openInvitation(true);
-        }
-      } catch {}
+      try { localStorage.removeItem(SEAL_STORAGE_KEY); } catch {}
     }
 
     function renderScheduleStrip() {
