@@ -648,11 +648,11 @@
       background: linear-gradient(
         118deg,
         transparent 34%,
-        rgba(255, 248, 224, 0.22) 50%,
+        rgba(255, 248, 224, 0.28) 50%,
         transparent 66%
       );
       transform: translateX(-120%);
-      animation: artSheen 10s ease-in-out infinite;
+      animation: artSheen 7.8s ease-in-out infinite;
     }
 
     @keyframes artSheen {
@@ -672,7 +672,7 @@
       transform: translate3d(0, var(--parallax-y, 0px), 0);
       scale: 1.06;
       will-change: transform, scale;
-      animation: artKenBurns 14s ease-in-out infinite alternate;
+      animation: artKenBurns 10.5s ease-in-out infinite alternate;
       transition: opacity 1.1s var(--ease-out), filter 1.1s var(--ease-out);
     }
 
@@ -692,8 +692,73 @@
     .spread-section:nth-of-type(3n) .art-inner::after { animation-delay: -7s; }
 
     @keyframes artKenBurns {
-      0% { scale: 1.05; object-position: center 20%; }
-      100% { scale: 1.11; object-position: center 26%; }
+      0% { scale: 1.04; object-position: 48% 18%; }
+      50% { scale: 1.095; object-position: 52% 23%; }
+      100% { scale: 1.13; object-position: 49% 27%; }
+    }
+
+    /* Enchanted in-frame floating golden motes & petals inside every arched picture */
+    .art-fx {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .art-sparkle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDF4 0%, #EED596 42%, rgba(200, 162, 90, 0) 72%);
+      box-shadow: 0 0 10px 2px rgba(238, 213, 150, 0.55);
+      opacity: 0;
+      animation: artSparkle var(--sd, 5.5s) ease-in-out infinite;
+      animation-delay: var(--sdelay, 0s);
+    }
+
+    @keyframes artSparkle {
+      0% { transform: translate3d(0, 18px, 0) scale(0.45); opacity: 0; }
+      28% { opacity: 0.92; transform: translate3d(var(--sx, 8px), -8px, 0) scale(1.1); }
+      65% { opacity: 0.72; transform: translate3d(calc(var(--sx, 8px) * -0.5), -34px, 0) scale(0.85); }
+      100% { transform: translate3d(var(--sx, 8px), -62px, 0) scale(0.35); opacity: 0; }
+    }
+
+    .art-petal {
+      position: absolute;
+      top: -16px;
+      border-radius: 72% 28% 64% 36% / 64% 36% 72% 28%;
+      opacity: 0;
+      animation: artPetalDrift var(--pd, 8s) linear infinite;
+      animation-delay: var(--pdelay, 0s);
+      filter: drop-shadow(0 1px 3px rgba(93, 20, 29, 0.14));
+    }
+
+    @keyframes artPetalDrift {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      55% { transform: translate3d(var(--pdrift, 28px), 240px, 0) rotate(175deg); opacity: 0.8; }
+      88% { opacity: 0.65; }
+      100% { transform: translate3d(calc(var(--pdrift, 28px) * -0.3), 520px, 0) rotate(330deg); opacity: 0; }
+    }
+
+    /* Subtle warm rotating halo ring around the opening Om medallion */
+    .curtain-om {
+      position: relative;
+    }
+
+    .curtain-om::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(200, 162, 90, 0.65);
+      pointer-events: none;
+      animation: omHaloSpin 22s linear infinite;
+    }
+
+    @keyframes omHaloSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .art-img.is-error { opacity: 0 !important; animation: none; }
@@ -2469,7 +2534,7 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal, .shloka-word { opacity: 1; transform: none; }
       .art-img { transform: none !important; scale: 1 !important; filter: none !important; opacity: 1 !important; }
-      .art-inner::after { display: none !important; }
+      .art-inner::after, .art-fx, .curtain-om::after { display: none !important; }
     }
   </style>
 </head>
@@ -3549,6 +3614,64 @@
     let contactSheetMode = 'call';
     let contactSheetWaText = '';
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Enchanted in-frame animation layer: golden fairy-light motes & soft petals inside every arched painting
+    (function initArtAnimations() {
+      if (prefersReducedMotion) return;
+      document.querySelectorAll('.art-inner').forEach(inner => {
+        const img = inner.querySelector('img[data-img]');
+        const slot = img ? img.getAttribute('data-img') : '';
+        const palettes = {
+          haldiPithi: ['#F2C14E', '#E8A338', '#FFF4CE', '#D98A2B'],
+          hastMelap: ['#D16B86', '#F2B6BE', '#FFFDF9', '#E6CFA0'],
+          heroCouple: ['#D16B86', '#F2B6BE', '#E6CFA0', '#FFFDF9'],
+          mandapGrah: ['#E6CFA0', '#FFFDF9', '#97B48E', '#E8D5B0'],
+          parnayotsav: ['#FFFDF9', '#E6CFA0', '#F2B6BE', '#DEC084'],
+          venuePavilion: ['#D16B86', '#F2B6BE', '#FFFDF9', '#E6CFA0'],
+          heroOm: ['#E8A338', '#F2C14E', '#E6CFA0', '#F2B6BE']
+        };
+        const colors = palettes[slot] || ['#E6CFA0', '#F2B6BE', '#FFFDF9'];
+        const fx = document.createElement('div');
+        fx.className = 'art-fx';
+        fx.setAttribute('aria-hidden', 'true');
+
+        // 7 softly twinkling golden bokeh motes distributed away from center face band
+        const moteSpots = [
+          [14, 72], [84, 68], [20, 32], [80, 28], [10, 50], [88, 48], [50, 14]
+        ];
+        moteSpots.forEach(([x, y], i) => {
+          const sp = document.createElement('span');
+          sp.className = 'art-sparkle';
+          const sz = 7 + (i % 3) * 4;
+          sp.style.width = `${sz}px`;
+          sp.style.height = `${sz}px`;
+          sp.style.left = `${x + (Math.random() - 0.5) * 6}%`;
+          sp.style.top = `${y + (Math.random() - 0.5) * 8}%`;
+          sp.style.setProperty('--sd', `${4.2 + (i % 4) * 1.1}s`);
+          sp.style.setProperty('--sdelay', `${-(i * 1.35)}s`);
+          sp.style.setProperty('--sx', `${(i % 2 === 0 ? 1 : -1) * (8 + Math.random() * 10)}px`);
+          fx.appendChild(sp);
+        });
+
+        // 5 delicate scene-matched flower petals drifting lazily down inside the frame
+        const petalXs = [10, 26, 72, 86, 46];
+        petalXs.forEach((px, i) => {
+          const pt = document.createElement('span');
+          pt.className = 'art-petal';
+          const w = 7 + (i % 3) * 3;
+          pt.style.width = `${w}px`;
+          pt.style.height = `${w * 0.72}px`;
+          pt.style.left = `${px + (Math.random() - 0.5) * 6}%`;
+          pt.style.background = colors[i % colors.length];
+          pt.style.setProperty('--pd', `${7.5 + (i % 3) * 2.1}s`);
+          pt.style.setProperty('--pdelay', `${-(i * 2.2)}s`);
+          pt.style.setProperty('--pdrift', `${(i % 2 === 0 ? 1 : -1) * (20 + Math.random() * 24)}px`);
+          fx.appendChild(pt);
+        });
+
+        inner.appendChild(fx);
+      });
+    })();
 
     // Word-by-word Ganesh Shloka (balanced 2-line classical verse)
     const shlokaWrap = document.getElementById('shlokaWrap');
