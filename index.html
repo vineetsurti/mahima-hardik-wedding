@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mahima &amp; Hardik — Shubh Vivah | Surti Family</title>
-  <meta name="description" content="Surti Family cordially invites you to the wedding of Ms. Mahima &amp; Mr. Hardik on Tuesday, 02 February 2027 in Surat." />
-  <meta property="og:title" content="Ms. Mahima &amp; Mr. Hardik — Shubh Vivah | Surti Family" />
-  <meta property="og:description" content="Heartfelt invitation from the Surti Parivar to the wedding of Ms. Mahima &amp; Mr. Hardik. Tuesday, 02 February 2027 at Universal Farm, Surat." />
+  <meta name="description" content="Surti Family cordially invites you to the wedding of Mahima &amp; Hardik on Tuesday, 02 February 2027 in Surat." />
+  <meta property="og:title" content="Mahima &amp; Hardik — Shubh Vivah | Surti Family" />
+  <meta property="og:description" content="Heartfelt invitation from the Surti Parivar to the wedding of Mahima &amp; Hardik. Tuesday, 02 February 2027 at Universal Farm, Surat." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://vineetsurti.github.io/mahima-hardik-wedding/assets/hero-couple.jpg" />
   <meta name="theme-color" content="#5D141D" />
@@ -23,8 +23,8 @@
       --paper-mid: #EFE6D5;
       --paper-edge: #E5D7BF;
       --ink-primary: #5D141D;
-      --ink-body: #4A181F;
-      --ink-muted: #76655C;
+      --ink-body: #3E151B;
+      --ink-muted: #5C463E;
       --gold-line: #C8A25A;
       --gold-glow: #E6CFA0;
       --foliage-deep: #3C5A34;
@@ -68,6 +68,12 @@
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--paper-base);
+      background-image: linear-gradient(180deg, #F6F0E4 0%, #EFE6D5 50%, #F6F0E4 100%);
+      overflow-x: clip;
+      scroll-padding-bottom: calc(116px + env(safe-area-inset-bottom));
     }
 
     body {
@@ -75,10 +81,12 @@
       background-color: var(--paper-base);
       color: var(--ink-body);
       font-family: 'Lora', 'Cormorant Garamond', 'Noto Serif Gujarati', Georgia, serif;
-      font-size: 15.5px;
+      width: 100%;
+      min-height: 100vh;
+      font-size: 16px;
       line-height: 1.65;
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
-      overflow-x: hidden;
+      padding-bottom: calc(134px + env(safe-area-inset-bottom));
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       background-image:
@@ -105,6 +113,8 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
       background-repeat: repeat;
     }
+
+    [hidden] { display: none !important; }
 
     body.locked { overflow: hidden; }
 
@@ -446,10 +456,12 @@
     /* ================= LAYOUT & ZIG-ZAG EDITORIAL SPREADS ================= */
     .container {
       max-width: 1120px;
+      width: 100%;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 24px 20px;
       position: relative;
       z-index: 2;
+      overflow-x: clip;
     }
 
     @media (max-width: 640px) {
@@ -2001,6 +2013,337 @@
 
     .call-copy svg { width: 15px; height: 15px; }
 
+
+    /* ================= TOP SCHEDULE SUMMARY STRIP ================= */
+    .schedule-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px auto 2px;
+      padding: 8px;
+      border-radius: 18px;
+      border: 1px solid var(--gold-line);
+      background: linear-gradient(180deg, rgba(250, 245, 234, 0.94), rgba(239, 230, 213, 0.92));
+      box-shadow: var(--shadow-sm);
+    }
+    .strip-day {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--ink-body);
+      border: 1px solid rgba(200, 162, 90, 0.34);
+      background: rgba(255, 252, 244, 0.78);
+      transition: border-color 0.2s, transform 0.2s;
+      min-width: 0;
+    }
+    .strip-day:hover { border-color: var(--ink-primary); transform: translateY(-1px); }
+    .strip-date {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.02em;
+    }
+    .strip-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-body);
+      line-height: 1.35;
+    }
+    .strip-meta {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+    @media (max-width: 720px) {
+      .schedule-strip {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin: 12px 0 4px;
+      }
+      .strip-day {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 2px 10px;
+        padding: 9px 12px;
+      }
+      .strip-title { width: 100%; }
+    }
+
+    /* ================= NEUTRAL SAVE-THE-DATE BANNER (when countdown unverified) ================= */
+    .save-date-banner {
+      margin: 8px auto 4px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(200, 162, 90, 0.6);
+      background: rgba(255, 252, 244, 0.82);
+      color: var(--ink-primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.45;
+      max-width: 420px;
+    }
+
+    /* ================= RUNNING ORDER (02 FEB) ================= */
+    .running-order {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(200, 162, 90, 0.58);
+      background: rgba(255, 252, 244, 0.86);
+    }
+    .running-order-head {
+      font-family: 'Cormorant Garamond', 'Noto Serif Gujarati', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ro-list { list-style: none; display: grid; gap: 8px; }
+    .ro-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(200, 162, 90, 0.38);
+      font-size: 0.9rem;
+    }
+    .ro-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .ro-label { font-weight: 600; color: var(--ink-body); }
+    .ro-time { font-weight: 700; color: var(--ink-primary); text-align: right; flex-shrink: 0; }
+    .ro-time.pending {
+      font-weight: 600;
+      font-style: italic;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+    @media (max-width: 440px) {
+      .ro-item { flex-direction: column; gap: 1px; }
+      .ro-time { text-align: left; }
+    }
+
+    /* ================= GUEST ESSENTIALS ================= */
+    .essentials-card {
+      position: relative;
+      background: linear-gradient(180deg, #F6F0E4 0%, #EFE6D5 55%, #F6F0E4 100%);
+      border: 1.5px solid var(--gold-line);
+      border-radius: var(--radius-xl);
+      padding: 34px 30px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .essentials-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 19px;
+      border: 0.75px solid rgba(200, 162, 90, 0.45);
+      pointer-events: none;
+    }
+    .essentials-head { text-align: center; margin-bottom: 18px; position: relative; z-index: 2; }
+    .essentials-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ess-item {
+      padding: 15px 16px;
+      border-radius: 14px;
+      background: rgba(255, 252, 244, 0.86);
+      border: 1px solid rgba(200, 162, 90, 0.44);
+    }
+    .ess-label {
+      font-family: 'Plus Jakarta Sans', 'Noto Serif Gujarati', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+    .ess-value {
+      font-size: 0.94rem;
+      color: var(--ink-body);
+      line-height: 1.5;
+    }
+    .ess-value.pending {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    @media (max-width: 640px) {
+      .essentials-card { padding: 26px 18px; }
+      .essentials-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================= ALWAYS-VISIBLE EVENT DETAILS ================= */
+    .event-static-head {
+      padding: 16px 18px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .event-static-body {
+      padding: 10px 18px 16px;
+      border-top: 1px dashed rgba(200, 162, 90, 0.42);
+      background: rgba(255, 252, 244, 0.72);
+    }
+    .event-detail-grid {
+      font-size: 0.92rem;
+      color: var(--ink-body);
+      display: grid;
+      gap: 5px;
+    }
+    .event-pending-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: rgba(239, 230, 213, 0.9);
+      border: 1px dashed rgba(200, 162, 90, 0.65);
+    }
+    .cal-export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 252, 244, 0.85);
+      border: 1px solid rgba(200, 162, 90, 0.45);
+      font-size: 0.88rem;
+      color: var(--ink-body);
+    }
+
+    /* ================= RSVP ENHANCEMENTS ================= */
+    .rsvp-events-group {
+      margin-bottom: 14px;
+    }
+    .rsvp-events-label {
+      display: block;
+      font-family: 'Plus Jakarta Sans', 'Noto Serif Gujarati', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 7px;
+    }
+    .rsvp-event-checks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .event-check-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(200, 162, 90, 0.52);
+      background: rgba(255, 252, 244, 0.86);
+      color: var(--ink-body);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .event-check-pill input { accent-color: var(--ink-primary); width: 15px; height: 15px; }
+    .event-check-pill:has(input:checked) {
+      border-color: var(--ink-primary);
+      background: rgba(93, 20, 29, 0.08);
+      color: var(--ink-primary);
+    }
+    @media (max-width: 520px) {
+      .rsvp-event-checks { grid-template-columns: 1fr; }
+    }
+    .rsvp-meta-box {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(200, 162, 90, 0.44);
+      background: rgba(255, 252, 244, 0.78);
+      font-size: 0.84rem;
+      color: var(--ink-body);
+      line-height: 1.5;
+    }
+    .inline-status {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--foliage-deep);
+      min-height: 1.2em;
+    }
+    .venue-pin-notice {
+      margin-top: 10px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px dashed rgba(200, 162, 90, 0.65);
+      background: rgba(246, 240, 228, 0.85);
+      color: var(--ink-muted);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .replay-seal-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 12px;
+      background: none;
+      border: 1px solid rgba(200, 162, 90, 0.5);
+      border-radius: 999px;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .replay-seal-btn:hover { color: var(--ink-primary); border-color: var(--ink-primary); }
+
+    /* Elder readability bumps */
+    .tithi, .family-place, .event-meta, .venue-addr, .footer-sub, .tuhuko-kids {
+      font-size: 0.88rem;
+      color: var(--ink-body);
+    }
+    .cd-lbl, .eyebrow, .subtitle, .field label, .family-role {
+      font-size: 0.8125rem !important;
+      color: var(--ink-muted);
+    }
+    .event-title { font-size: 1.12rem; color: var(--ink-primary); }
+    .event-date-pill, .event-badge { font-size: 0.8125rem; }
+    .dock a, .dock button { font-size: 0.74rem; color: var(--ink-primary); }
+    .curtain-sub, .curtain-date { font-size: 0.8125rem; }
+    .btn { font-size: 0.88rem; }
+    .btn-sm { font-size: 0.82rem; padding: 8px 13px; }
+    .contact-strip-lbl { font-size: 0.8125rem; color: var(--ink-muted); }
+    .landmark-bar { font-size: 0.86rem; color: var(--ink-body); }
+    .name-list { font-size: 0.94rem; color: var(--ink-body); }
+    .dir-card { padding-bottom: 42px; }
+    footer { padding-bottom: 28px; }
+    .rsvp-panel-extra { padding-bottom: 8px; }
+    @media (max-width: 640px) {
+      .spread-section { padding: 14px 0; }
+      .container { padding: 0 12px 24px; }
+      .art-frame { max-width: 100%; }
+      .panel.arch-panel { padding: 44px 12px 24px; }
+      .hero-panel .btn-row { gap: 8px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal, .shloka-word { opacity: 1; transform: none; }
@@ -2021,16 +2364,16 @@
       <div class="curtain-om">
         <img data-img="heroOm" alt="Sacred Om Mandala" />
       </div>
-      <div class="curtain-sub">Surti Family • Shubh Vivah</div>
-      <div class="curtain-title serif"><span style="font-size:0.56em;font-style:italic;opacity:0.85;">Ms.</span> Mahima <span class="amp">&amp;</span> <span style="font-size:0.56em;font-style:italic;opacity:0.85;">Mr.</span> Hardik</div>
-      <div class="curtain-date">Tuesday, 02 February 2027 • Surat</div>
+      <div class="curtain-sub" data-en="Surti Family • Shubh Vivah" data-gu="સુરતી પરિવાર • શુભ વિવાહ">Surti Family • Shubh Vivah</div>
+      <div class="curtain-title serif" id="curtainCouple">Mahima <span class="amp">&amp;</span> Hardik</div>
+      <div class="curtain-date" data-en="Tuesday, 02 February 2027 • Surat" data-gu="મંગળવાર, તા. ૦૨-૦૨-૨૦૨૭ • સુરત">Tuesday, 02 February 2027 • Surat</div>
 
       <button class="wax-seal-btn display" onclick="openInvitation()" aria-label="Open Wedding Invitation">
         M &amp; H
-        <span>Open</span>
+        <span data-en="Open" data-gu="ખોલો">Open</span>
       </button>
 
-      <div class="curtain-hint">Heartfelt invitation from the Surti Parivar<br>Tap the wax seal to open your wedding album</div>
+      <div class="curtain-hint" data-en="Heartfelt invitation from the Surti Parivar — Tap the wax seal to open your invitation" data-gu="સુરતી પરિવાર તરફથી ભાવભર્યું નિમંત્રણ — નિમંત્રણ ખોલવા માટે સીલ પર ક્લિક કરો">Heartfelt invitation from the Surti Parivar — Tap the wax seal to open your invitation</div>
     </div>
   </div>
 
@@ -2047,9 +2390,10 @@
       <nav class="header-nav" aria-label="Section links">
         <a href="#invite" data-en="Blessings" data-gu="પરણયોત્સવ">Blessings</a>
         <a href="#events" data-en="Events" data-gu="પ્રસંગો">Events</a>
+        <a href="#essentials" data-en="Essentials" data-gu="માહિતી">Essentials</a>
         <a href="#venue" data-en="Venues" data-gu="સ્થળ">Venues</a>
         <a href="#family" data-en="Family" data-gu="પરિવાર">Family</a>
-        <a href="#rsvp" data-en="RSVP" data-gu="RSVP">RSVP</a>
+        <a href="#rsvp" data-en="RSVP" data-gu="પ્રતિભાવ">RSVP</a>
       </nav>
 
       <div class="lang-toggle" role="group" aria-label="Language toggle">
@@ -2061,6 +2405,9 @@
   </header>
 
   <main id="top" class="container">
+
+    <!-- ================= TOP SCHEDULE SUMMARY STRIP ================= -->
+    <nav id="scheduleStrip" class="schedule-strip" aria-label="Wedding schedule summary"></nav>
 
     <!-- ================= SPREAD 1: HERO (Image Left, Card Right) ================= -->
     <section class="spread-section hero-section">
@@ -2168,18 +2515,18 @@
 
               <div class="monogram display" aria-label="Monogram M and H">M &amp; H</div>
 
-              <h1 id="coupleHeading" class="couple serif" aria-label="Mahima and Hardik">
-                <span class="couple-prefix">Ms.</span> Mahima <span class="couple-amp">&amp;</span> <span class="couple-prefix">Mr.</span> Hardik
-              </h1>
+              <h1 id="coupleHeading" class="couple serif" aria-label="Mahima and Hardik">Mahima <span class="couple-amp">&amp;</span> Hardik</h1>
 
               <div class="ornament center" aria-hidden="true">
                 <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3Z"/></svg>
               </div>
 
               <div class="date-badge" data-en="Tuesday, 02 February 2027" data-gu="મંગળવાર, તા. ૦૨-૦૨-૨૦૨૭">Tuesday, 02 February 2027</div>
-              <div class="tithi" data-en="Vikram Samvat 2083 • Paush Vad Agiyaras" data-gu="સંવત ૨૦૮૩ • પોષ વદ અગીયારસ">Vikram Samvat 2083 • Paush Vad Agiyaras</div>
+              <div id="tithiLine" class="tithi" hidden></div>
 
-              <div class="countdown" aria-label="Wedding countdown">
+              <div id="saveDateBanner" class="save-date-banner" hidden></div>
+
+              <div id="countdownWrap" class="countdown" aria-label="Wedding countdown" hidden>
                 <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl" data-en="Days" data-gu="દિવસ">Days</div></div>
                 <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl" data-en="Hours" data-gu="કલાક">Hours</div></div>
                 <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl" data-en="Mins" data-gu="મિનિટ">Mins</div></div>
@@ -2200,6 +2547,7 @@
                   <span data-en="Share" data-gu="શેર કરો">Share</span>
                 </button>
               </div>
+              <div id="shareInlineStatus" class="inline-status" role="status" aria-live="polite"></div>
             </div>
           </div>
         </div>
@@ -2340,8 +2688,8 @@
             <div class="panel-body">
               <div class="eyebrow" data-en="Manglik Avsaro • Chapter I" data-gu="માંગલિક અવસરો • અધ્યાય ૧">Manglik Avsaro • Chapter I</div>
               <h2 class="sec-title serif" data-en="Auspicious Beginnings" data-gu="શુભ પ્રારંભ">Auspicious Beginnings</h2>
-              <p class="sec-lead" data-en="Golden turmeric, marigold canopies, and heartfelt prayers open three joyful days of celebration. Tap the ceremony card to save it to your calendar or view directions." data-gu="હળદરની સુગંધ, ગલગોટાના તોરણ અને મંગળ પ્રાર્થનાઓ સાથે ત્રણ દિવસના આનંદમય ઉત્સવની શરૂઆત.">
-                Golden turmeric, marigold canopies, and heartfelt prayers open three joyful days of celebration. Tap the ceremony card to save it to your calendar or view directions.
+              <p class="sec-lead" data-en="Golden turmeric, marigold canopies, and heartfelt prayers open three joyful days of celebration." data-gu="હળદરની સુગંધ, ગલગોટાના તોરણ અને મંગળ પ્રાર્થનાઓ સાથે ત્રણ દિવસના આનંદમય ઉત્સવની શરૂઆત.">
+                Golden turmeric, marigold canopies, and heartfelt prayers open three joyful days of celebration.
               </p>
               <div id="events-day1" class="events-group"></div>
             </div>
@@ -2351,7 +2699,7 @@
     </section>
 
     <!-- ================= SPREAD 4: MANDAP MUHURAT & GRAH SHANTI (Card Left, Image Right) ================= -->
-    <section class="spread-section reveal">
+    <section id="events-day2-sec" class="spread-section reveal">
       <div class="spread reverse">
         <div class="art-col">
           <div class="art-frame">
@@ -2385,7 +2733,7 @@
     </section>
 
     <!-- ================= SPREAD 5: HAST MELAP & BHOJAN (Image Left, Card Right) ================= -->
-    <section class="spread-section reveal">
+    <section id="events-day3-sec" class="spread-section reveal">
       <div class="spread">
         <div class="art-col">
           <div class="art-frame">
@@ -2408,20 +2756,33 @@
             <div class="panel-body">
               <div class="eyebrow rose" data-en="Manglik Avsaro • Chapter III" data-gu="માંગલિક અવસરો • અધ્યાય ૩">Manglik Avsaro • Chapter III</div>
               <h2 class="sec-title serif" data-en="The Wedding Evening" data-gu="લગ્ન સંધ્યા">The Wedding Evening</h2>
-              <p class="sec-lead" data-en="Join us beneath the rose mandap at Universal Farm as Ms. Mahima &amp; Mr. Hardik unite around the sacred fire, followed by a celebratory feast." data-gu="યુનિવર્સલ ફાર્મ ખાતે ગુલાબના મંડપ નીચે ચિ. મહિમા અને ચિ. હાર્દિકના હસ્ત મેળાપ અને સ્વરૂચિ ભોજનમાં સહપરિવાર પધારશો.">
-                Join us beneath the rose mandap at Universal Farm as Ms. Mahima &amp; Mr. Hardik unite around the sacred fire, followed by a celebratory feast.
+              <p class="sec-lead" data-en="Join us beneath the rose mandap at Universal Farm as Mahima &amp; Hardik unite around the sacred fire, followed by a celebratory feast." data-gu="યુનિવર્સલ ફાર્મ ખાતે ગુલાબના મંડપ નીચે ચિ. મહિમા અને ચિ. હાર્દિકના હસ્ત મેળાપ અને સ્વરૂચિ ભોજનમાં સહપરિવાર પધારશો.">
+                Join us beneath the rose mandap at Universal Farm as Mahima &amp; Hardik unite around the sacred fire, followed by a celebratory feast.
               </p>
               <div id="events-day3" class="events-group"></div>
 
-              <div class="note">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-                <span data-en="Exact Saptapadi / Phera timing and pre-wedding venue confirmation (Adajan residence vs. Universal Farm) will be updated here once finalized." data-gu="સપ્તપદી / ફેરાનો ચોક્કસ સમય અને પૂર્વ-લગ્ન પ્રસંગોનું સ્થળ નિશ્ચિત થતાં અહીં અપડેટ કરવામાં આવશે.">
-                  Exact Saptapadi / Phera timing and pre-wedding venue confirmation (Adajan residence vs. Universal Farm) will be updated here once finalized.
-                </span>
+              <div id="runningOrderBox" class="running-order"></div>
+              <div class="cal-export-bar">
+                <span data-en="Save all 3 days (31 Jan – 02 Feb 2027) to your calendar" data-gu="ત્રણેય દિવસ (૩૧ જાન્યુ. – ૦૨ ફેબ્રુ. ૨૦૨૭) કેલેન્ડરમાં ઉમેરો">Save all 3 days (31 Jan – 02 Feb 2027) to your calendar</span>
+                <button type="button" class="btn btn-primary btn-sm" onclick="downloadAllICS()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  <span data-en="Add All 3 Days (.ics)" data-gu="ત્રણેય દિવસ (.ics)">Add All 3 Days (.ics)</span>
+                </button>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= FULL-WIDTH BAND: GUEST ESSENTIALS ================= -->
+    <section id="essentials" class="spread-section reveal">
+      <div class="essentials-card">
+        <div class="essentials-head">
+          <div class="eyebrow sage" data-en="Helpful Details" data-gu="મહેમાનો માટે માહિતી">Helpful Details</div>
+          <h2 class="sec-title serif" data-en="Guest Essentials" data-gu="મહેમાન માર્ગદર્શિકા">Guest Essentials</h2>
+        </div>
+        <div id="essentialsGrid" class="essentials-grid"></div>
       </div>
     </section>
 
@@ -2438,7 +2799,7 @@
           <div class="ornament center" aria-hidden="true" style="max-width:150px;">
             <svg width="9" height="9" viewBox="0 0 12 12" fill="currentColor"><path d="M6 0L7.7 4.3L12 6L7.7 7.7L6 12L4.3 7.7L0 6L4.3 4.3Z"/></svg>
           </div>
-          <div class="tuhuko-kids">Dhyana, Pranith, Dhvani, Dharmik, Vineet, Vidhi, Yug, Dhrivil, Swara, Aarav &amp; Vanshika</div>
+          <div id="tuhukoKids" class="tuhuko-kids"></div>
         </div>
       </div>
     </section>
@@ -2472,19 +2833,16 @@
 
               <!-- Wedding Venue: Universal Farm -->
               <div id="venue-main" class="venue-panel active" role="tabpanel">
-                <h3 class="venue-name serif" data-en="Universal Farm" data-gu="યુનિવર્સલ ફાર્મ">Universal Farm</h3>
-                <p class="venue-addr" data-en="Ugat Canal Road, next to Radiant School, Ugat Village, Jahangirabad, Surat" data-gu="ઉગત કેનાલ રોડ, રેડિયન્ટ સ્કૂલની બાજુમાં, ઉગત ગામ, જહાંગીરાબાદ, સુરત">Ugat Canal Road, next to Radiant School, Ugat Village, Jahangirabad, Surat</p>
+                <h3 class="venue-name serif" id="venueMainName">Universal Farm</h3>
+                <p class="venue-addr" id="venueMainAddr"></p>
 
-                <!-- CSP-safe interactive location card (optional embed only if data-embed-url is explicitly configured) -->
-                <div class="map-slot" data-embed-url="" data-map-title="Universal Farm, Jahangirabad, Surat">
+                <div class="map-slot" data-embed-url="" data-map-title="Universal Farm, Surat">
                   <div class="location-card">
-                    <a class="location-visual" target="_blank" rel="noopener"
-                      href="https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat"
-                      aria-label="Open Universal Farm in Google Maps">
+                    <div class="location-visual" role="img" aria-label="Illustrated route preview to Universal Farm, Ugat Canal Road, Surat">
                       <svg class="location-svg" viewBox="0 0 600 215" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                         <defs>
                           <pattern id="grid-main" width="36" height="36" patternUnits="userSpaceOnUse">
-                            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(198,156,73,0.14)" stroke-width="0.9"/>
+                            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(200,162,90,0.16)" stroke-width="0.9"/>
                           </pattern>
                           <linearGradient id="canal-grad" x1="0" y1="0" x2="1" y2="1">
                             <stop offset="0%" stop-color="#E2D8C6"/><stop offset="100%" stop-color="#D5E2DE"/>
@@ -2492,156 +2850,104 @@
                         </defs>
                         <rect width="600" height="215" fill="#F6EFE2"/>
                         <rect width="600" height="215" fill="url(#grid-main)"/>
-                        <rect x="330" y="74" width="118" height="62" rx="14" fill="rgba(93,122,87,0.11)" stroke="rgba(93,122,87,0.24)"/>
-                        <rect x="92" y="130" width="96" height="46" rx="10" fill="rgba(110,29,39,0.045)"/>
+                        <rect x="330" y="74" width="118" height="62" rx="14" fill="rgba(108,139,92,0.14)" stroke="rgba(60,90,52,0.28)"/>
                         <path d="M -20 150 C 120 134, 235 90, 390 72 S 540 48, 625 34" fill="none" stroke="url(#canal-grad)" stroke-width="14" stroke-linecap="round"/>
-                        <path d="M -20 150 C 120 134, 235 90, 390 72 S 540 48, 625 34" fill="none" stroke="rgba(255,253,249,0.55)" stroke-width="1.5" stroke-dasharray="10 8"/>
                         <path d="M -10 172 C 140 154, 250 114, 412 96 S 555 70, 620 58" fill="none" stroke="#FFFDF9" stroke-width="12" stroke-linecap="round"/>
-                        <path d="M -10 172 C 140 154, 250 114, 412 96 S 555 70, 620 58" fill="none" stroke="rgba(198,156,73,0.4)" stroke-width="1"/>
-                        <path d="M 190 -10 L 240 225" fill="none" stroke="#FFFDF9" stroke-width="9"/>
-                        <path d="M 418 -10 L 386 225" fill="none" stroke="#FFFDF9" stroke-width="8"/>
-                        <path d="M 96 166 C 180 150, 286 118, 376 102" fill="none" stroke="#6E1D27" stroke-width="2.6" stroke-linecap="round" class="route-dash"/>
-                        <circle cx="96" cy="166" r="5" fill="#FFFDF9" stroke="#C69C49" stroke-width="2.2"/>
-                        <text x="108" y="185" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#6C605A">Jahangirabad Rd</text>
-                        <circle cx="316" cy="114" r="4.5" fill="#C69C49" stroke="#FFFDF9" stroke-width="1.8"/>
-                        <text x="272" y="132" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4A403C">Radiant School</text>
-                        <text x="150" y="130" transform="rotate(-14 150 130)" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="rgba(108,96,90,0.86)">UGAT CANAL ROAD</text>
-                        <g transform="translate(556,118)" opacity="0.76">
-                          <circle r="14" fill="rgba(255,253,249,0.85)" stroke="rgba(198,156,73,0.45)"/>
-                          <path d="M0 -9 L2.6 0 L0 -1.5 L-2.6 0 Z" fill="#6E1D27"/>
-                          <path d="M0 9 L2.6 0 L0 1.5 L-2.6 0 Z" fill="#C69C49"/>
-                          <text y="-17" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#6E1D27">N</text>
+                        <path d="M -10 172 C 140 154, 250 114, 412 96 S 555 70, 620 58" fill="none" stroke="rgba(200,162,90,0.45)" stroke-width="1"/>
+                        <path d="M 96 166 C 180 150, 286 118, 376 102" fill="none" stroke="#5D141D" stroke-width="2.6" stroke-linecap="round" class="route-dash"/>
+                        <circle cx="316" cy="114" r="4.5" fill="#C8A25A" stroke="#FFFDF9" stroke-width="1.8"/>
+                        <text x="272" y="132" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#3E151B" data-en="Radiant School" data-gu="રેડિયન્ટ સ્કૂલ">Radiant School</text>
+                        <text x="148" y="128" transform="rotate(-14 148 128)" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#5C463E" data-en="UGAT CANAL ROAD" data-gu="ઉગત કેનાલ રોડ">UGAT CANAL ROAD</text>
+                        <g transform="translate(556,118)" opacity="0.85">
+                          <circle r="14" fill="rgba(246,240,228,0.92)" stroke="rgba(200,162,90,0.58)"/>
+                          <path d="M0 -9 L2.6 0 L0 -1.5 L-2.6 0 Z" fill="#5D141D"/>
+                          <path d="M0 9 L2.6 0 L0 1.5 L-2.6 0 Z" fill="#C8A25A"/>
+                          <text y="-17" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="700" fill="#5D141D" data-en="N" data-gu="ઉ.">N</text>
                         </g>
                         <g transform="translate(384,98)">
-                          <circle r="11" fill="rgba(209,107,134,0.32)" class="pin-pulse"/>
-                          <ellipse cx="0" cy="4" rx="10" ry="3.5" fill="rgba(70,16,23,0.18)"/>
-                          <path d="M0 2 C-1 -4 -14 -14 -14 -26 A14 14 0 1 1 14 -26 C14 -14 1 -4 0 2Z" fill="#6E1D27" stroke="#FFFDF9" stroke-width="2"/>
-                          <circle cy="-26" r="5.5" fill="#F2E5C9"/>
+                          <circle r="11" fill="rgba(184,58,50,0.28)" class="pin-pulse"/>
+                          <ellipse cx="0" cy="4" rx="10" ry="3.5" fill="rgba(93,20,29,0.18)"/>
+                          <path d="M0 2 C-1 -4 -14 -14 -14 -26 A14 14 0 1 1 14 -26 C14 -14 1 -4 0 2Z" fill="#5D141D" stroke="#FFFDF9" stroke-width="2"/>
+                          <circle cy="-26" r="5.5" fill="#F1E4C8"/>
                         </g>
                         <g transform="translate(405,70)">
-                          <rect x="0" y="-12" width="110" height="21" rx="10.5" fill="rgba(255,253,249,0.95)" stroke="rgba(198,156,73,0.52)"/>
-                          <text x="55" y="2" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="12" font-weight="700" fill="#6E1D27">Universal Farm</text>
+                          <rect x="0" y="-12" width="114" height="22" rx="11" fill="rgba(246,240,228,0.96)" stroke="rgba(200,162,90,0.68)"/>
+                          <text x="57" y="3" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="12.5" font-weight="700" fill="#5D141D" data-en="Universal Farm" data-gu="યુનિવર્સલ ફાર્મ">Universal Farm</text>
                         </g>
                       </svg>
                       <div class="location-overlay-top">
-                        <span class="area-badge" data-en="Jahangirabad / Ugat" data-gu="જહાંગીરાબાદ / ઉગત">Jahangirabad / Ugat</span>
+                        <span class="area-badge" data-en="Ugat Canal Road" data-gu="ઉગત કેનાલ રોડ">Ugat Canal Road</span>
                         <span class="postal-badge" data-en="Surat, Gujarat" data-gu="સુરત, ગુજરાત">Surat, Gujarat</span>
                       </div>
-                      <span class="nav-cta-pill">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                        <span data-en="Tap to Navigate" data-gu="દિશા ખોલો">Tap to Navigate</span>
-                      </span>
-                    </a>
+                    </div>
                     <div class="landmark-bar">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                      <span><strong data-en="Landmark:" data-gu="ઓળખ:">Landmark:</strong> <span data-en="Next to Radiant School, Ugat Canal Road, Ugat Village" data-gu="રેડિયન્ટ સ્કૂલની બાજુમાં, ઉગત કેનાલ રોડ, ઉગત ગામ">Next to Radiant School, Ugat Canal Road, Ugat Village</span></span>
+                      <span><strong data-en="Landmark:" data-gu="ઓળખ:">Landmark:</strong> <span id="venueMainLandmark"></span></span>
                     </div>
                   </div>
                 </div>
 
-                <div class="btn-row left">
-                  <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <span data-en="Open in Google Maps" data-gu="Google Maps માં ખોલો">Open in Google Maps</span>
-                  </a>
-                  <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                    <span data-en="Apple Maps" data-gu="Apple Maps">Apple Maps</span>
-                  </a>
-                  <button class="btn btn-outline btn-sm" onclick="shareVenuePin('Universal Farm', 'Universal Farm, Ugat Canal Road, next to Radiant School, Ugat Village, Jahangirabad, Surat', 'https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-                    <span data-en="Share Pin" data-gu="પિન શેર કરો">Share Pin</span>
-                  </button>
-                  <button class="btn btn-outline btn-sm" onclick="copyText('Universal Farm, Ugat Canal Road, next to Radiant School, Ugat Village, Jahangirabad, Surat')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span data-en="Copy Address" data-gu="સરનામું કોપી">Copy Address</span>
-                  </button>
-                </div>
+                <div id="venueMainActions"></div>
+                <div id="venueMainStatus" class="inline-status" role="status" aria-live="polite"></div>
               </div>
 
               <!-- Host Residence: B-404, Jivandeep Complex -->
               <div id="venue-home" class="venue-panel" role="tabpanel">
-                <h3 class="venue-name serif" data-en="B-404, Jivandeep Complex" data-gu="બી-૪૦૪, જીવનદીપ કોમ્પ્લેક્સ">B-404, Jivandeep Complex</h3>
-                <p class="venue-addr" data-en="Near Saraswati School, Honey Park Road, Adajan, Surat – 395009" data-gu="સરસ્વતી સ્કૂલ પાસે, હની પાર્ક રોડ, અડાજણ, સુરત – ૩૯૫૦૦૯">Near Saraswati School, Honey Park Road, Adajan, Surat – 395009</p>
+                <h3 class="venue-name serif" id="venueHomeName">B-404, Jivandeep Complex</h3>
+                <p class="venue-addr" id="venueHomeAddr"></p>
 
                 <div class="map-slot" data-embed-url="" data-map-title="B-404, Jivandeep Complex, Adajan, Surat">
                   <div class="location-card">
-                    <a class="location-visual" target="_blank" rel="noopener"
-                      href="https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat"
-                      aria-label="Open B-404, Jivandeep Complex in Google Maps">
+                    <div class="location-visual" role="img" aria-label="Illustrated route preview to B-404, Jivandeep Complex, Adajan, Surat">
                       <svg class="location-svg" viewBox="0 0 600 215" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
                         <defs>
                           <pattern id="grid-home" width="34" height="34" patternUnits="userSpaceOnUse">
-                            <path d="M 34 0 L 0 0 0 34" fill="none" stroke="rgba(198,156,73,0.15)" stroke-width="0.9"/>
+                            <path d="M 34 0 L 0 0 0 34" fill="none" stroke="rgba(200,162,90,0.16)" stroke-width="0.9"/>
                           </pattern>
                         </defs>
                         <rect width="600" height="215" fill="#F6EFE2"/>
                         <rect width="600" height="215" fill="url(#grid-home)"/>
-                        <rect x="64" y="64" width="96" height="48" rx="8" fill="rgba(198,156,73,0.09)" stroke="rgba(198,156,73,0.18)"/>
-                        <rect x="200" y="134" width="118" height="44" rx="8" fill="rgba(93,122,87,0.08)"/>
-                        <rect x="366" y="130" width="98" height="48" rx="8" fill="rgba(198,156,73,0.09)"/>
+                        <rect x="64" y="64" width="96" height="48" rx="8" fill="rgba(200,162,90,0.1)" stroke="rgba(200,162,90,0.2)"/>
+                        <rect x="200" y="134" width="118" height="44" rx="8" fill="rgba(108,139,92,0.1)"/>
                         <path d="M -10 120 L 610 120" fill="none" stroke="#FFFDF9" stroke-width="14"/>
-                        <path d="M -10 120 L 610 120" fill="none" stroke="rgba(198,156,73,0.4)" stroke-width="1"/>
+                        <path d="M -10 120 L 610 120" fill="none" stroke="rgba(200,162,90,0.45)" stroke-width="1"/>
                         <path d="M 180 -10 L 180 225" fill="none" stroke="#FFFDF9" stroke-width="10"/>
                         <path d="M 342 -10 L 342 225" fill="none" stroke="#FFFDF9" stroke-width="9"/>
-                        <path d="M 484 -10 L 484 225" fill="none" stroke="#FFFDF9" stroke-width="8"/>
-                        <path d="M 104 120 L 288 120 Q 308 120 308 102 L 308 94" fill="none" stroke="#6E1D27" stroke-width="2.6" stroke-linecap="round" class="route-dash"/>
-                        <circle cx="104" cy="120" r="5" fill="#FFFDF9" stroke="#C69C49" stroke-width="2.2"/>
-                        <text x="64" y="144" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#6C605A">Adajan Circle</text>
-                        <circle cx="236" cy="120" r="4.5" fill="#C69C49" stroke="#FFFDF9" stroke-width="1.8"/>
-                        <text x="190" y="148" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="600" fill="#4A403C">Saraswati School</text>
-                        <text x="378" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="600" letter-spacing="0.8" fill="rgba(108,96,90,0.88)">HONEY PARK ROAD</text>
-                        <g transform="translate(556,156)" opacity="0.76">
-                          <circle r="14" fill="rgba(255,253,249,0.85)" stroke="rgba(198,156,73,0.45)"/>
-                          <path d="M0 -9 L2.6 0 L0 -1.5 L-2.6 0 Z" fill="#6E1D27"/>
-                          <path d="M0 9 L2.6 0 L0 1.5 L-2.6 0 Z" fill="#C69C49"/>
-                          <text y="-17" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="7.5" font-weight="700" fill="#6E1D27">N</text>
+                        <path d="M 104 120 L 288 120 Q 308 120 308 102 L 308 94" fill="none" stroke="#5D141D" stroke-width="2.6" stroke-linecap="round" class="route-dash"/>
+                        <circle cx="236" cy="120" r="4.5" fill="#C8A25A" stroke="#FFFDF9" stroke-width="1.8"/>
+                        <text x="188" y="148" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="600" fill="#3E151B" data-en="Saraswati School" data-gu="સરસ્વતી સ્કૂલ">Saraswati School</text>
+                        <text x="378" y="114" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#5C463E" data-en="HONEY PARK ROAD" data-gu="હની પાર્ક રોડ">HONEY PARK ROAD</text>
+                        <g transform="translate(556,156)" opacity="0.85">
+                          <circle r="14" fill="rgba(246,240,228,0.92)" stroke="rgba(200,162,90,0.58)"/>
+                          <path d="M0 -9 L2.6 0 L0 -1.5 L-2.6 0 Z" fill="#5D141D"/>
+                          <path d="M0 9 L2.6 0 L0 1.5 L-2.6 0 Z" fill="#C8A25A"/>
+                          <text y="-17" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="8" font-weight="700" fill="#5D141D" data-en="N" data-gu="ઉ.">N</text>
                         </g>
                         <g transform="translate(308,94)">
-                          <circle r="11" fill="rgba(209,107,134,0.32)" class="pin-pulse"/>
-                          <ellipse cx="0" cy="4" rx="10" ry="3.5" fill="rgba(70,16,23,0.18)"/>
-                          <path d="M0 2 C-1 -4 -14 -14 -14 -26 A14 14 0 1 1 14 -26 C14 -14 1 -4 0 2Z" fill="#6E1D27" stroke="#FFFDF9" stroke-width="2"/>
-                          <circle cy="-26" r="5.5" fill="#F2E5C9"/>
+                          <circle r="11" fill="rgba(184,58,50,0.28)" class="pin-pulse"/>
+                          <ellipse cx="0" cy="4" rx="10" ry="3.5" fill="rgba(93,20,29,0.18)"/>
+                          <path d="M0 2 C-1 -4 -14 -14 -14 -26 A14 14 0 1 1 14 -26 C14 -14 1 -4 0 2Z" fill="#5D141D" stroke="#FFFDF9" stroke-width="2"/>
+                          <circle cy="-26" r="5.5" fill="#F1E4C8"/>
                         </g>
                         <g transform="translate(329,65)">
-                          <rect x="0" y="-12" width="134" height="21" rx="10.5" fill="rgba(255,253,249,0.95)" stroke="rgba(198,156,73,0.52)"/>
-                          <text x="67" y="2" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="11.8" font-weight="700" fill="#6E1D27">Jivandeep Complex</text>
+                          <rect x="0" y="-12" width="136" height="22" rx="11" fill="rgba(246,240,228,0.96)" stroke="rgba(200,162,90,0.68)"/>
+                          <text x="68" y="3" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="12.2" font-weight="700" fill="#5D141D" data-en="Jivandeep Complex" data-gu="જીવનદીપ કોમ્પ્લેક્સ">Jivandeep Complex</text>
                         </g>
                       </svg>
                       <div class="location-overlay-top">
-                        <span class="area-badge" data-en="Adajan / Honey Park Road" data-gu="અડાજણ / હની પાર્ક રોડ">Adajan / Honey Park Road</span>
+                        <span class="area-badge" data-en="Adajan • Honey Park Road" data-gu="અડાજણ • હની પાર્ક રોડ">Adajan • Honey Park Road</span>
                         <span class="postal-badge" data-en="395009 • Surat" data-gu="૩૯૫૦૦૯ • સુરત">395009 • Surat</span>
                       </div>
-                      <span class="nav-cta-pill">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                        <span data-en="Tap to Navigate" data-gu="દિશા ખોલો">Tap to Navigate</span>
-                      </span>
-                    </a>
+                    </div>
                     <div class="landmark-bar">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                      <span><strong data-en="Landmark:" data-gu="ઓળખ:">Landmark:</strong> <span data-en="Near Saraswati School, Honey Park Road, Adajan, Surat – 395009" data-gu="સરસ્વતી સ્કૂલ પાસે, હની પાર્ક રોડ, અડાજણ, સુરત – ૩૯૫૦૦૯">Near Saraswati School, Honey Park Road, Adajan, Surat – 395009</span></span>
+                      <span><strong data-en="Landmark:" data-gu="ઓળખ:">Landmark:</strong> <span id="venueHomeLandmark"></span></span>
                     </div>
                   </div>
                 </div>
 
-                <div class="btn-row left">
-                  <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    <span data-en="Open in Google Maps" data-gu="Google Maps માં ખોલો">Open in Google Maps</span>
-                  </a>
-                  <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                    <span data-en="Apple Maps" data-gu="Apple Maps">Apple Maps</span>
-                  </a>
-                  <button class="btn btn-outline btn-sm" onclick="shareVenuePin('B-404, Jivandeep Complex', 'B-404, Jivandeep Complex, near Saraswati School, Honey Park Road, Adajan, Surat – 395009', 'https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
-                    <span data-en="Share Pin" data-gu="પિન શેર કરો">Share Pin</span>
-                  </button>
-                  <button class="btn btn-outline btn-sm" onclick="copyText('B-404, Jivandeep Complex, near Saraswati School, Honey Park Road, Adajan, Surat – 395009')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                    <span data-en="Copy Address" data-gu="સરનામું કોપી">Copy Address</span>
-                  </button>
-                </div>
+                <div id="venueHomeActions"></div>
+                <div id="venueHomeStatus" class="inline-status" role="status" aria-live="polite"></div>
 
                 <div class="contact-strip">
                   <span class="contact-strip-lbl" data-en="Host Contact" data-gu="સંપર્ક">Host Contact</span>
@@ -2750,14 +3056,23 @@
           <div class="panel">
             <div class="panel-body">
               <div class="eyebrow rose" data-en="Kindly Respond" data-gu="આપનો પ્રતિભાવ">Kindly Respond</div>
-              <h2 class="sec-title serif" data-en="Send Wishes / RSVP" data-gu="શુભેચ્છા / RSVP">Send Wishes / RSVP</h2>
-              <p class="sec-lead" data-en="Share your confirmation or heartfelt blessings directly with the Surti Family on WhatsApp." data-gu="સુરતી પરિવારને સીધા WhatsApp પર તમારી હાજરી કે શુભેચ્છા મોકલો.">
+              <h2 class="sec-title serif" data-en="Send Wishes / RSVP" data-gu="શુભેચ્છા / પ્રતિભાવ">Send Wishes / RSVP</h2>
+              <p class="sec-lead" data-en="Share your confirmation or heartfelt blessings directly with the Surti Family on WhatsApp." data-gu="સુરતી પરિવારને સીધા વોટ્સએપ પર તમારી હાજરી કે શુભેચ્છા મોકલો.">
                 Share your confirmation or heartfelt blessings directly with the Surti Family on WhatsApp.
               </p>
 
               <div class="rsvp-choice" role="group" aria-label="Attendance status">
                 <button type="button" class="choice-btn active" id="att-yes" onclick="setAttendance('attending')" data-en="Joyfully Attending" data-gu="અમે ઉપસ્થિત રહીશું">Joyfully Attending</button>
                 <button type="button" class="choice-btn" id="att-blessing" onclick="setAttendance('blessings')" data-en="Sending Blessings" data-gu="શુભેચ્છા પાઠવીએ છીએ">Sending Blessings</button>
+              </div>
+
+              <div id="rsvpEventsGroup" class="rsvp-events-group">
+                <span class="rsvp-events-label" data-en="Which days will you attend?" data-gu="આપ કયા દિવસે ઉપસ્થિત રહેશો?">Which days will you attend?</span>
+                <div class="rsvp-event-checks">
+                  <label class="event-check-pill"><input type="checkbox" id="chk-day1" value="31 Jan" checked /><span data-en="31 Jan" data-gu="૩૧ જાન્યુ.">31 Jan</span></label>
+                  <label class="event-check-pill"><input type="checkbox" id="chk-day2" value="01 Feb" checked /><span data-en="01 Feb" data-gu="૦૧ ફેબ્રુ.">01 Feb</span></label>
+                  <label class="event-check-pill"><input type="checkbox" id="chk-day3" value="02 Feb" checked /><span data-en="02 Feb" data-gu="૦૨ ફેબ્રુ.">02 Feb</span></label>
+                </div>
               </div>
 
               <div class="rsvp-grid">
@@ -2772,14 +3087,21 @@
               </div>
 
               <div class="field">
-                <label for="rsvpMsg" data-en="Wishes for the Couple" data-gu="નવયુગલ માટે શુભેચ્છાઓ">Wishes for the Couple</label>
-                <textarea id="rsvpMsg" class="rsvp-input" rows="3" placeholder="Best wishes for Ms. Mahima &amp; Mr. Hardik..." data-placeholder-en="Best wishes for Ms. Mahima &amp; Mr. Hardik..." data-placeholder-gu="મહિમા અને હાર્દિક માટે શુભેચ્છાઓ..."></textarea>
+                <label for="rsvpPhone" data-en="Your Phone Number (Optional)" data-gu="તમારો ફોન નંબર (વૈકલ્પિક)">Your Phone Number (Optional)</label>
+                <input id="rsvpPhone" class="rsvp-input" type="tel" placeholder="e.g., +91 98XXX XXXXX" data-placeholder-en="e.g., +91 98XXX XXXXX" data-placeholder-gu="દા.ત., +91 98XXX XXXXX" />
               </div>
 
-              <div class="btn-row left" style="margin-top:8px;">
+              <div class="field">
+                <label for="rsvpMsg" data-en="Wishes for the Couple" data-gu="નવયુગલ માટે શુભેચ્છાઓ">Wishes for the Couple</label>
+                <textarea id="rsvpMsg" class="rsvp-input" rows="3" placeholder="Best wishes for Mahima &amp; Hardik..." data-placeholder-en="Best wishes for Mahima &amp; Hardik..." data-placeholder-gu="મહિમા અને હાર્દિક માટે શુભેચ્છાઓ..."></textarea>
+              </div>
+
+              <div id="rsvpMetaBox" class="rsvp-meta-box"></div>
+
+              <div class="btn-row left rsvp-panel-extra" style="margin-top:12px;">
                 <button class="btn btn-primary" onclick="sendWhatsAppRSVP()">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                  <span data-en="Send on WhatsApp" data-gu="WhatsApp પર મોકલો">Send on WhatsApp</span>
+                  <span data-en="Send on WhatsApp" data-gu="વોટ્સએપ પર મોકલો">Send on WhatsApp</span>
                 </button>
               </div>
             </div>
@@ -2794,7 +3116,8 @@
       </div>
       <div data-en="With a heartfelt invitation from the Surti Parivar" data-gu="સુરતી પરિવાર તરફથી ભાવભર્યું નિમંત્રણ">With a heartfelt invitation from the Surti Parivar</div>
       <div class="footer-signoff serif" data-en="Surti Family" data-gu="સુરતી પરિવાર">Surti Family</div>
-      <div class="footer-sub" data-en="Mahima &amp; Hardik • 02 February 2027 • Surat, Gujarat" data-gu="ચિ. મહિમા સંગ ચિ. હાર્દિક • ૦૨ ફેબ્રુઆરી ૨૦૨૭ • સુરત, ગુજરાત">Mahima &amp; Hardik • 02 February 2027 • Surat, Gujarat</div>
+      <div class="footer-sub" id="footerMeta" data-en="Mahima &amp; Hardik • 02 February 2027 • Universal Farm, Surat" data-gu="ચિ. મહિમા સંગ ચિ. હાર્દિક • ૦૨ ફેબ્રુઆરી ૨૦૨૭ • યુનિવર્સલ ફાર્મ, સુરત">Mahima &amp; Hardik • 02 February 2027 • Universal Farm, Surat</div>
+      <button type="button" class="replay-seal-btn" onclick="replaySeal()" data-en="Replay seal" data-gu="સીલ ફરી જુઓ">Replay seal</button>
     </footer>
   </main>
 
@@ -2806,7 +3129,7 @@
     </button>
     <button type="button" onclick="openWhatsAppSheet()" aria-haspopup="dialog" aria-controls="callModal">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span>WhatsApp</span>
+      <span data-en="WhatsApp" data-gu="વોટ્સએપ">WhatsApp</span>
     </button>
     <a href="#events">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
@@ -2838,69 +3161,164 @@
 
   <script>
     /* ============================================================
-       SWAP YOUR ILLUSTRATED ARTWORK PATHS HERE
-       (Every slot includes a CSS watercolor & SVG arch fallback.)
+       CENTRALIZED SINGLE SOURCE OF TRUTH: WEDDING_CONFIG
+       Flip verified flags or fill null fields once confirmed —
+       every card, map button, calendar export, and Gujarati view
+       updates automatically with zero duplicated strings.
        ============================================================ */
-    const IMAGES = {
-      heroOm: "assets/hero-om.jpg",
-      heroCouple: "assets/hero-couple.jpg",
-      parnayotsav: "assets/parnayotsav.jpg",
-      haldiPithi: "assets/haldi-pithi.jpg",
-      mandapGrah: "assets/mandap-grah.jpg",
-      hastMelap: "assets/hast-melap.jpg",
-      venuePavilion: "assets/venue-pavilion.jpg"
+    const WEDDING_CONFIG = {
+      couple: {
+        invitationStyle: "clean", // "traditional" | "modern" | "clean"
+        en: { bride: "Mahima", groom: "Hardik", bridePrefix: "Ms.", groomPrefix: "Mr.", conj: "&" },
+        gu: { bride: "મહિમા", groom: "હાર્દિક", bridePrefix: "ચિ.", groomPrefix: "ચિ.", conj: "સંગ" }
+      },
+      verified: {
+        preWeddingVenueConfirmed: false, // 31 Jan & 01 Feb venue pending confirmation
+        saptapadiTimeConfirmed: false,   // Exact Phera / Saptapadi time pending
+        tithiVerified: false,            // Hide Panchang tithi until verified
+        countdownVerified: false,        // Show neutral Save-the-Date banner until confirmed
+        rsvpRecipientConfirmed: true     // Confirmed by user: Hiralal Surti & Vineet Surti
+      },
+      dates: {
+        day1: "2027-01-31",
+        day2: "2027-02-01",
+        day3: "2027-02-02",
+        tithiEn: "Vikram Samvat 2083 • Paush Vad Agiyaras",
+        tithiGu: "સંવત ૨૦૮૩ • પોષ વદ અગીયારસ",
+        rsvpDeadlineEn: null, // Fill e.g. "20 January 2027" once finalized
+        rsvpDeadlineGu: null,
+        countdownIso: "2027-02-02T18:00:00+05:30" // Asia/Kolkata
+      },
+      images: {
+        heroOm: "assets/hero-om.jpg",
+        heroCouple: "assets/hero-couple.jpg",
+        parnayotsav: "assets/parnayotsav.jpg",
+        haldiPithi: "assets/haldi-pithi.jpg",
+        mandapGrah: "assets/mandap-grah.jpg",
+        hastMelap: "assets/hast-melap.jpg",
+        venuePavilion: "assets/venue-pavilion.jpg"
+      },
+      venues: {
+        universalFarm: {
+          nameEn: "Universal Farm",
+          nameGu: "યુનિવર્સલ ફાર્મ",
+          // Single canonical address string (zero conflicting variations)
+          addressEn: "Universal Farm, Ugat Canal Road, next to Radiant School, Surat, Gujarat",
+          addressGu: "યુનિવર્સલ ફાર્મ, ઉગત કેનાલ રોડ, રેડિયન્ટ સ્કૂલની બાજુમાં, સુરત, ગુજરાત",
+          landmarkEn: "Next to Radiant School, Ugat Canal Road, Surat",
+          landmarkGu: "રેડિયન્ટ સ્કૂલની બાજુમાં, ઉગત કેનાલ રોડ, સુરત",
+          pinCode: null, // Add verified PIN code once confirmed (never fabricated)
+          googleMapsPinUrl: "", // Paste exact verified Google Maps share/place URL here
+          appleMapsUrl: ""      // Optional verified Apple Maps URL
+        },
+        residence: {
+          nameEn: "B-404, Jivandeep Complex",
+          nameGu: "બી-૪૦૪, જીવનદીપ કોમ્પ્લેક્સ",
+          addressEn: "B-404, Jivandeep Complex, near Saraswati School, Honey Park Road, Adajan, Surat – 395009",
+          addressGu: "બી-૪૦૪, જીવનદીપ કોમ્પ્લેક્સ, સરસ્વતી સ્કૂલ પાસે, હની પાર્ક રોડ, અડાજણ, સુરત – ૩૯૫૦૦૯",
+          landmarkEn: "Near Saraswati School, Honey Park Road, Adajan, Surat – 395009",
+          landmarkGu: "સરસ્વતી સ્કૂલ પાસે, હની પાર્ક રોડ, અડાજણ, સુરત – ૩૯૫૦૦૯",
+          pinCode: "395009",
+          googleMapsPinUrl: "", // Paste exact verified Google Maps share/place URL here
+          appleMapsUrl: "",
+          phones: [
+            { nameEn: "Hiralal Surti", nameGu: "હીરાલાલ સુરતી", display: "+91 98797 82576", tel: "+919879782576", wa: "919879782576" },
+            { nameEn: "Vineet Surti", nameGu: "વિનીત સુરતી", display: "+91 72111 51108", tel: "+917211151108", wa: "917211151108" }
+          ]
+        }
+      },
+      runningOrderFeb2: [
+        { id: "arrival", labelEn: "Guest Arrival / Seated by", labelGu: "મહેમાન આગમન / બેસવાનો સમય", timeEn: null, timeGu: null },
+        { id: "hastMelap", labelEn: "Hast Melap", labelGu: "હસ્ત મેળાપ", timeEn: "6:00 PM – 9:00 PM", timeGu: "સાંજે ૬:૦૦ થી ૯:૦૦ કલાકે" },
+        { id: "saptapadi", labelEn: "Saptapadi / Phera", labelGu: "સપ્તપદી / ફેરા", timeEn: null, timeGu: null, requiresFlag: "saptapadiTimeConfirmed" },
+        { id: "bhojanStart", labelEn: "Swaruchi Bhojan (Start)", labelGu: "સ્વરૂચિ ભોજન (શરૂઆત)", timeEn: "6:30 PM", timeGu: "સાંજે ૬:૩૦ કલાકે" },
+        { id: "bhojanEnd", labelEn: "Swaruchi Bhojan (End)", labelGu: "સ્વરૂચિ ભોજન (સમાપ્તિ)", timeEn: null, timeGu: null }
+      ],
+      guestEssentials: {
+        preWeddingEndTimesEn: null,
+        preWeddingEndTimesGu: null,
+        dressCodeEn: null,
+        dressCodeGu: null,
+        parkingEn: null,
+        parkingGu: null,
+        rsvpDeadlineEn: null,
+        rsvpDeadlineGu: null,
+        weatherNoteEn: null,
+        weatherNoteGu: null
+      },
+      family: {
+        hostFamilyEn: "Surti Family",
+        hostFamilyGu: "સુરતી પરિવાર",
+        // Single canonical spellings
+        brideMotherEn: "Charulata (Chetnaben)",
+        brideMotherGu: "ચારુલતા (ચેતનાબેન)",
+        groomMotherEn: "Purnimaben",
+        groomMotherGu: "પૂર્ણિમાબેન",
+        dhwaniEn: "Dhwani",
+        dhwaniGu: "ધ્વનિ",
+        tuhukoKids: [
+          { en: "Dhyana", gu: "ધ્યાના" },
+          { en: "Pranith", gu: "પ્રણિથ" },
+          { en: "Dhwani", gu: "ધ્વનિ" },
+          { en: "Dharmik", gu: "ધાર્મિક" },
+          { en: "Vineet", gu: "વિનીત" },
+          { en: "Vidhi", gu: "વિધિ" },
+          { en: "Yug", gu: "યુગ" },
+          { en: "Dhrivil", gu: "ધ્રિવિલ" },
+          { en: "Swara", gu: "સ્વરા" },
+          { en: "Aarav", gu: "આરવ" },
+          { en: "Vanshika", gu: "વંશિકા" }
+        ]
+      },
+      rsvp: {
+        recipientNameEn: "Hiralal Surti or Vineet Surti",
+        recipientNameGu: "હીરાલાલ સુરતી અથવા વિનીત સુરતી",
+        whatsappNumberDisplay: "+91 98797 82576 / +91 72111 51108",
+        deadlineEn: null,
+        deadlineGu: null
+      },
+      shlokaWords: ["વક્રતુંડ", "મહાકાય,", "સૂર્યકોટિ", "સમપ્રભઃ", "।", "નિર્વિઘ્નં", "કુરુમે", "દેવ,", "સર્વકાર્યેષુ", "સર્વદા", "॥"],
+      events: []
     };
 
-    // Hydrate all [data-img] slots and gracefully hide any broken image to reveal watercolor fallback
-    document.querySelectorAll('img[data-img]').forEach(img => {
-      const key = img.getAttribute('data-img');
-      if (IMAGES[key]) {
-        img.addEventListener('error', () => img.classList.add('is-error'), { once: true });
-        img.src = IMAGES[key];
-      } else {
-        img.classList.add('is-error');
-      }
-    });
-
-    const SHLOKA_WORDS = ["વક્રતુંડ", "મહાકાય,", "સૂર્યકોટિ", "સમપ્રભઃ", "।", "નિર્વિઘ્નં", "કુરુમે", "દેવ,", "સર્વકાર્યેષુ", "સર્વદા", "॥"];
-
-    const EVENTS = [
+    // Hydrate events from canonical venue & verified flags
+    WEDDING_CONFIG.events = [
       {
+        id: "ganesh-pithi",
         group: "day1",
         accent: "haldi-accent",
         titleEn: "Ganesh Sthapana & Dana Pithi",
         titleGu: "ગણેશ સ્થાપના અને દાણા પીઠી",
         dateEn: "Sun, 31 Jan 2027",
         dateGu: "રવિવાર, ૩૧-૦૧-૨૦૨૭",
-        timeEn: "10:00 AM",
-        timeGu: "સવારે ૧૦:૦૦ કલાકે",
-        host: "Dhwani Kanthariya",
-        venueNameEn: "Adajan Residence, Surat (To be confirmed)",
-        venueNameGu: "અડાજણ નિવાસસ્થાન, સુરત (નિશ્ચિત થવાનું બાકી)",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat",
+        timeEn: "10:00 AM (End time to be confirmed)",
+        timeGu: "સવારે ૧૦:૦૦ કલાકે (સમાપ્તિ સમય નિશ્ચિત થવાનો બાકી)",
+        hostEn: `${WEDDING_CONFIG.family.dhwaniEn} Kanthariya`,
+        hostGu: `${WEDDING_CONFIG.family.dhwaniGu} કંથારીયા`,
+        venueKey: "residence",
+        venueConfirmed: WEDDING_CONFIG.verified.preWeddingVenueConfirmed,
         startUtc: "20270131T043000Z",
-        endUtc: "20270131T063000Z",
-        location: "B-404, Jivandeep Complex, Honey Park Road, Adajan, Surat"
+        endUtc: "20270131T063000Z"
       },
       {
+        id: "mandap-muhurat",
         group: "day2",
         accent: "sage-accent",
         titleEn: "Mandap Muhurat",
         titleGu: "મંડપ મુહૂર્ત",
         dateEn: "Mon, 01 Feb 2027",
         dateGu: "સોમવાર, ૦૧-૦૨-૨૦૨૭",
-        timeEn: "10:00 AM",
-        timeGu: "સવારે ૧૦:૦૦ કલાકે",
-        host: "Vineet Surti",
+        timeEn: "10:00 AM (End time to be confirmed)",
+        timeGu: "સવારે ૧૦:૦૦ કલાકે (સમાપ્તિ સમય નિશ્ચિત થવાનો બાકી)",
+        hostEn: "Vineet Surti",
         hostGu: "વિનીત સુરતી",
-        venueNameEn: "Adajan Residence, Surat (To be confirmed)",
-        venueNameGu: "અડાજણ નિવાસસ્થાન, સુરત (નિશ્ચિત થવાનું બાકી)",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat",
+        venueKey: "residence",
+        venueConfirmed: WEDDING_CONFIG.verified.preWeddingVenueConfirmed,
         startUtc: "20270201T043000Z",
-        endUtc: "20270201T063000Z",
-        location: "B-404, Jivandeep Complex, Honey Park Road, Adajan, Surat"
+        endUtc: "20270201T063000Z"
       },
       {
+        id: "grah-shanti",
         group: "day2",
         accent: "sage-accent",
         titleEn: "Grah Shanti",
@@ -2909,15 +3327,15 @@
         dateGu: "સોમવાર, ૦૧-૦૨-૨૦૨૭",
         timeEn: "4:00 PM – 6:30 PM",
         timeGu: "સાંજે ૪:૦૦ થી ૬:૩૦ કલાકે",
-        host: "Dhyana Anish Surti",
-        venueNameEn: "Adajan Residence, Surat (To be confirmed)",
-        venueNameGu: "અડાજણ નિવાસસ્થાન, સુરત (નિશ્ચિત થવાનું બાકી)",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Jivandeep+Complex+Honey+Park+Road+Adajan+Surat",
+        hostEn: "Dhyana Anish Surti",
+        hostGu: "ધ્યાના અનિશ સુરતી",
+        venueKey: "residence",
+        venueConfirmed: WEDDING_CONFIG.verified.preWeddingVenueConfirmed,
         startUtc: "20270201T103000Z",
-        endUtc: "20270201T130000Z",
-        location: "B-404, Jivandeep Complex, Honey Park Road, Adajan, Surat"
+        endUtc: "20270201T130000Z"
       },
       {
+        id: "hast-melap",
         group: "day3",
         accent: "rose-accent",
         titleEn: "Hast Melap",
@@ -2926,17 +3344,16 @@
         dateGu: "મંગળવાર, ૦૨-૦૨-૨૦૨૭",
         timeEn: "6:00 PM – 9:00 PM",
         timeGu: "સાંજે ૬:૦૦ થી ૯:૦૦ કલાકે",
-        host: "Surti Family",
+        hostEn: "Surti Family",
         hostGu: "સુરતી પરિવાર",
-        venueNameEn: "Universal Farm, Ugat Canal Road, Jahangirabad, Surat",
-        venueNameGu: "યુનિવર્સલ ફાર્મ, ઉગત કેનાલ રોડ, જહાંગીરાબાદ, સુરત",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat",
+        venueKey: "universalFarm",
+        venueConfirmed: true,
         startUtc: "20270202T123000Z",
         endUtc: "20270202T153000Z",
-        location: "Universal Farm, Ugat Canal Road, Jahangirabad, Surat",
         main: true
       },
       {
+        id: "swaruchi-bhojan",
         group: "day3",
         accent: "rose-accent",
         titleEn: "Swaruchi Bhojan (Feast)",
@@ -2945,37 +3362,79 @@
         dateGu: "મંગળવાર, ૦૨-૦૨-૨૦૨૭",
         timeEn: "6:30 PM onwards",
         timeGu: "સાંજે ૬:૩૦ કલાકે",
-        host: "Pranith Ankur Surti",
-        venueNameEn: "Universal Farm, Ugat Canal Road, Jahangirabad, Surat",
-        venueNameGu: "યુનિવર્સલ ફાર્મ, ઉગત કેનાલ રોડ, જહાંગીરાબાદ, સુરત",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Universal+Farm+Ugat+Canal+Road+Jahangirabad+Surat",
+        hostEn: "Pranith Ankur Surti",
+        hostGu: "પ્રણિથ અંકુર સુરતી",
+        venueKey: "universalFarm",
+        venueConfirmed: true,
         startUtc: "20270202T130000Z",
-        endUtc: "20270202T163000Z",
-        location: "Universal Farm, Ugat Canal Road, Jahangirabad, Surat"
+        endUtc: "20270202T163000Z"
       }
-    ];
+    ].map(ev => {
+      const v = WEDDING_CONFIG.venues[ev.venueKey];
+      const hasPin = Boolean(ev.venueConfirmed && v && v.googleMapsPinUrl);
+      const locStr = ev.venueConfirmed && v ? v.addressEn : "";
+      const calUrl = buildGoogleCalendarUrl(ev, locStr);
+      return {
+        ...ev,
+        venueLabelEn: ev.venueConfirmed ? v.addressEn : "Venue to be confirmed",
+        venueLabelGu: ev.venueConfirmed ? v.addressGu : "સ્થળ નિશ્ચિત થવાનું બાકી",
+        address: locStr,
+        googleMapsPinUrl: hasPin ? v.googleMapsPinUrl : "",
+        googleCalendarUrl: calUrl
+      };
+    });
+
+    function buildGoogleCalendarUrl(ev, locationStr) {
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: `${ev.titleEn} — Mahima & Hardik`,
+        dates: `${ev.startUtc}/${ev.endUtc}`,
+        details: "Heartfelt invitation from the Surti Family for Mahima & Hardik's wedding celebration."
+      });
+      if (locationStr) params.set("location", locationStr);
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    // Hydrate images from WEDDING_CONFIG.images
+    document.querySelectorAll('img[data-img]').forEach(img => {
+      const key = img.getAttribute('data-img');
+      if (WEDDING_CONFIG.images[key]) {
+        img.addEventListener('error', () => img.classList.add('is-error'), { once: true });
+        img.src = WEDDING_CONFIG.images[key];
+      } else {
+        img.classList.add('is-error');
+      }
+    });
 
     const ICON_MAP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
     const ICON_CAL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`;
-    const ICON_CHEV = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+    const ICON_PHONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+    const ICON_WA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+    const ICON_COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+    const ICON_NAV = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`;
+    const ICON_SHARE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>`;
 
+    const SEAL_STORAGE_KEY = "mahima_hardik_seal_opened";
     let currentLang = 'en';
-    const openEvents = new Set([0, 1, 3]); // Open one flagship card per spread
     let attendance = 'attending';
+    let contactSheetMode = 'call';
+    let contactSheetWaText = '';
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Word-by-word Ganesh Shloka
+    // Word-by-word Ganesh Shloka (balanced 2-line classical verse)
     const shlokaWrap = document.getElementById('shlokaWrap');
-    shlokaWrap.innerHTML = SHLOKA_WORDS.map(w => `<span class="shloka-word${prefersReducedMotion ? ' show' : ''}">${w}</span>${w === '।' ? '<br>' : ''}`).join(' ');
+    shlokaWrap.innerHTML = WEDDING_CONFIG.shlokaWords.map(w =>
+      `<span class="shloka-word${prefersReducedMotion ? ' show' : ''}">${w}</span>${w === '।' ? '<br>' : ''}`
+    ).join(' ');
 
-    function animateShloka() {
+    function animateShloka(instant) {
       shlokaWrap.querySelectorAll('.shloka-word').forEach((el, idx) => {
-        if (prefersReducedMotion) el.classList.add('show');
+        if (instant || prefersReducedMotion) el.classList.add('show');
         else setTimeout(() => el.classList.add('show'), idx * 120);
       });
     }
 
-    // Rose, marigold & lotus petal shower
+    // Rose, jasmine & marigold petal shower
     function spawnPetal() {
       const container = document.getElementById('petals');
       const petal = document.createElement('div');
@@ -3003,24 +3462,286 @@
       petalInterval = setInterval(spawnPetal, 1050);
     }
 
-    function openInvitation() {
+    function openInvitation(instant) {
       const curtain = document.getElementById('curtain');
       if (curtain.classList.contains('open')) return;
       curtain.classList.add('open');
       document.body.classList.remove('locked');
-      animateShloka();
+      try { localStorage.setItem(SEAL_STORAGE_KEY, '1'); } catch {}
+      animateShloka(Boolean(instant));
       startPetals();
     }
 
-    const CONTACTS = [
-      { nameEn: "Hiralal Surti", nameGu: "હીરાલાલ સુરતી", display: "+91 98797 82576", tel: "+919879782576", wa: "919879782576" },
-      { nameEn: "Vineet Surti", nameGu: "વિનીત સુરતી", display: "+91 72111 51108", tel: "+917211151108", wa: "917211151108" }
-    ];
-    const ICON_PHONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
-    const ICON_WA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
-    const ICON_COPY = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-    let contactSheetMode = 'call';
-    let contactSheetWaText = '';
+    function replaySeal() {
+      try { localStorage.removeItem(SEAL_STORAGE_KEY); } catch {}
+      const curtain = document.getElementById('curtain');
+      curtain.classList.remove('open');
+      document.body.classList.add('locked');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function checkPersistedSeal() {
+      try {
+        if (localStorage.getItem(SEAL_STORAGE_KEY) === '1') {
+          openInvitation(true);
+        }
+      } catch {}
+    }
+
+    function renderScheduleStrip() {
+      const el = document.getElementById('scheduleStrip');
+      if (!el) return;
+      const isGu = currentLang === 'gu';
+      const preVenue = WEDDING_CONFIG.verified.preWeddingVenueConfirmed
+        ? (isGu ? WEDDING_CONFIG.venues.residence.nameGu : WEDDING_CONFIG.venues.residence.nameEn)
+        : (isGu ? 'સ્થળ નિશ્ચિત થવાનું બાકી' : 'Venue to be confirmed');
+      const items = [
+        {
+          href: '#events',
+          date: isGu ? 'રવિ, ૩૧ જાન્યુ.' : 'Sun, 31 Jan',
+          title: isGu ? 'ગણેશ સ્થાપના અને દાણા પીઠી' : 'Ganesh Sthapana & Dana Pithi',
+          meta: isGu ? `સવારે ૧૦:૦૦ • ${preVenue}` : `10:00 AM • ${preVenue}`
+        },
+        {
+          href: '#events-day2-sec',
+          date: isGu ? 'સોમ, ૦૧ ફેબ્રુ.' : 'Mon, 01 Feb',
+          title: isGu ? 'મંડપ મુહૂર્ત અને ગ્રહશાંતિ' : 'Mandap Muhurat & Grah Shanti',
+          meta: isGu ? `સવારે ૧૦:૦૦ • સાંજે ૪:૦૦ • ${preVenue}` : `10:00 AM • 4:00 PM • ${preVenue}`
+        },
+        {
+          href: '#events-day3-sec',
+          date: isGu ? 'મંગળ, ૦૨ ફેબ્રુ.' : 'Tue, 02 Feb',
+          title: isGu ? 'હસ્ત મેળાપ અને સ્વરૂચિ ભોજન' : 'Hast Melap & Swaruchi Bhojan',
+          meta: isGu ? 'સાંજે ૬:૦૦ • યુનિવર્સલ ફાર્મ' : '6:00 PM • Universal Farm'
+        }
+      ];
+      el.innerHTML = items.map(it => `
+        <a class="strip-day" href="${it.href}">
+          <span class="strip-date">${it.date}</span>
+          <span class="strip-meta">${it.meta}</span>
+          <span class="strip-title">${it.title}</span>
+        </a>
+      `).join('');
+    }
+
+    function renderRunningOrder() {
+      const el = document.getElementById('runningOrderBox');
+      if (!el) return;
+      const isGu = currentLang === 'gu';
+      const pendingText = isGu ? 'નિશ્ચિત થવાનું બાકી' : 'To be confirmed';
+      const rows = WEDDING_CONFIG.runningOrderFeb2.map(step => {
+        const flagOk = !step.requiresFlag || Boolean(WEDDING_CONFIG.verified[step.requiresFlag]);
+        const val = flagOk ? (isGu ? step.timeGu : step.timeEn) : null;
+        return `
+          <li class="ro-item">
+            <span class="ro-label">${isGu ? step.labelGu : step.labelEn}</span>
+            <span class="ro-time${val ? '' : ' pending'}">${val || pendingText}</span>
+          </li>
+        `;
+      }).join('');
+      el.innerHTML = `
+        <div class="running-order-head">${isGu ? '૦૨ ફેબ્રુઆરી ૨૦૨૭ — કાર્યક્રમ ક્રમ' : '02 February 2027 — Running Order'}</div>
+        <ul class="ro-list">${rows}</ul>
+      `;
+    }
+
+    function renderGuestEssentials() {
+      const el = document.getElementById('essentialsGrid');
+      if (!el) return;
+      const isGu = currentLang === 'gu';
+      const ge = WEDDING_CONFIG.guestEssentials;
+      const pending = isGu ? 'નિશ્ચિત થવાનું બાકી' : 'To be confirmed';
+      const cards = [
+        {
+          label: isGu ? '૩૧ જાન્યુ. અને ૦૧ ફેબ્રુ. સમાપ્તિ સમય' : '31 Jan & 01 Feb End Times',
+          value: isGu ? ge.preWeddingEndTimesGu : ge.preWeddingEndTimesEn
+        },
+        {
+          label: isGu ? 'પહેરવેશ (ડ્રેસ કોડ)' : 'Dress Code',
+          value: isGu ? ge.dressCodeGu : ge.dressCodeEn
+        },
+        {
+          label: isGu ? 'પાર્કિંગ માહિતી' : 'Parking Instructions',
+          value: isGu ? ge.parkingGu : ge.parkingEn
+        },
+        {
+          label: isGu ? 'પ્રતિભાવ (RSVP) છેલ્લી તારીખ' : 'RSVP Deadline',
+          value: isGu ? (ge.rsvpDeadlineGu || WEDDING_CONFIG.rsvp.deadlineGu) : (ge.rsvpDeadlineEn || WEDDING_CONFIG.rsvp.deadlineEn)
+        }
+      ];
+      const weatherVal = isGu ? ge.weatherNoteGu : ge.weatherNoteEn;
+      if (weatherVal) {
+        cards.push({ label: isGu ? 'હવામાન નોંધ' : 'Weather Note', value: weatherVal });
+      }
+      el.innerHTML = cards.map(c => `
+        <div class="ess-item">
+          <div class="ess-label">${c.label}</div>
+          <div class="ess-value${c.value ? '' : ' pending'}">${c.value || pending}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderTuhuko() {
+      const el = document.getElementById('tuhukoKids');
+      if (!el) return;
+      const isGu = currentLang === 'gu';
+      const names = WEDDING_CONFIG.family.tuhukoKids.map(k => isGu ? k.gu : k.en);
+      el.textContent = names.slice(0, -1).join(', ') + (isGu ? ' અને ' : ' & ') + names[names.length - 1];
+    }
+
+    // Always-visible event cards (no hiding dates, hosts, or action buttons inside accordions)
+    function renderEventCard(ev, i) {
+      const isGu = currentLang === 'gu';
+      const dirBtn = (ev.venueConfirmed && ev.googleMapsPinUrl)
+        ? `<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${ev.googleMapsPinUrl}">${ICON_MAP} ${isGu ? 'નકશો' : 'Directions'}</a>`
+        : (ev.venueConfirmed
+            ? `<a class="btn btn-outline btn-sm" href="#venue">${ICON_MAP} ${isGu ? 'સ્થળ વિગતો' : 'Venue Details'}</a>`
+            : `<span class="event-pending-pill">${isGu ? 'સ્થળ નિશ્ચિત થવાનું બાકી' : 'Venue to be confirmed'}</span>`);
+      return `
+        <article class="event-card ${ev.accent} active">
+          <div class="event-static-head">
+            <div class="event-date-row">
+              <span class="event-date-pill">${isGu ? ev.dateGu : ev.dateEn}</span>
+              ${ev.main ? `<span class="event-badge">${isGu ? 'મુખ્ય પ્રસંગ' : 'Main Ceremony'}</span>` : ''}
+            </div>
+            <div class="event-title">${isGu ? ev.titleGu : ev.titleEn}</div>
+            <div class="event-meta">${isGu ? ev.timeGu : ev.timeEn}</div>
+          </div>
+          <div class="event-static-body">
+            <div class="event-detail-grid">
+              <div><strong>${isGu ? 'સ્થળ:' : 'Venue:'}</strong> ${isGu ? ev.venueLabelGu : ev.venueLabelEn}</div>
+              <div><strong>${isGu ? 'નિમંત્રક:' : 'Hosted by:'}</strong> ${isGu ? ev.hostGu : ev.hostEn}</div>
+            </div>
+            <div class="btn-row left" style="margin-top:12px;">
+              ${dirBtn}
+              <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="${ev.googleCalendarUrl}">
+                ${ICON_CAL} ${isGu ? 'ગૂગલ કેલેન્ડર' : 'Google Calendar'}
+              </a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="downloadICS(${i})">
+                ${ICON_CAL} ${isGu ? '.ics ડાઉનલોડ' : 'Download .ics'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEvents() {
+      ['day1', 'day2', 'day3'].forEach(group => {
+        const el = document.getElementById(`events-${group}`);
+        if (!el) return;
+        el.innerHTML = WEDDING_CONFIG.events
+          .map((ev, i) => ({ ev, i }))
+          .filter(item => item.ev.group === group)
+          .map(({ ev, i }) => renderEventCard(ev, i))
+          .join('');
+      });
+    }
+
+    function renderVenuePanels() {
+      const isGu = currentLang === 'gu';
+      const panels = [
+        { key: 'universalFarm', prefix: 'venueMain', statusId: 'venueMainStatus' },
+        { key: 'residence', prefix: 'venueHome', statusId: 'venueHomeStatus' }
+      ];
+      panels.forEach(({ key, prefix, statusId }) => {
+        const v = WEDDING_CONFIG.venues[key];
+        const nameEl = document.getElementById(`${prefix}Name`);
+        const addrEl = document.getElementById(`${prefix}Addr`);
+        const lmEl = document.getElementById(`${prefix}Landmark`);
+        const actEl = document.getElementById(`${prefix}Actions`);
+        if (!nameEl || !addrEl || !lmEl || !actEl) return;
+
+        nameEl.textContent = isGu ? v.nameGu : v.nameEn;
+        addrEl.textContent = isGu ? v.addressGu : v.addressEn;
+        lmEl.textContent = isGu ? v.landmarkGu : v.landmarkEn;
+
+        const safeName = (isGu ? v.nameGu : v.nameEn).replace(/'/g, "\\'");
+        const safeAddr = (isGu ? v.addressGu : v.addressEn).replace(/'/g, "\\'");
+        const hasPin = Boolean(v.googleMapsPinUrl);
+        const safePin = (v.googleMapsPinUrl || '').replace(/'/g, "\\'");
+
+        let btns = `<div class="btn-row left">`;
+        if (hasPin) {
+          btns += `<a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${v.googleMapsPinUrl}">${ICON_MAP} ${isGu ? 'Google Maps માં ખોલો' : 'Open in Google Maps'}</a>`;
+          if (v.appleMapsUrl) {
+            btns += `<a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="${v.appleMapsUrl}">${ICON_NAV} ${isGu ? 'Apple Maps' : 'Apple Maps'}</a>`;
+          }
+          btns += `<button type="button" class="btn btn-outline btn-sm" onclick="shareVenuePin('${safeName}', '${safeAddr}', '${safePin}', '${statusId}')">${ICON_SHARE} ${isGu ? 'પિન શેર કરો' : 'Share Pin'}</button>`;
+        }
+        btns += `<button type="button" class="btn btn-outline btn-sm" onclick="copyText('${safeAddr}', currentLang === 'en' ? 'Address copied' : 'સરનામું કોપી થયું', '${statusId}')">${ICON_COPY} ${isGu ? 'સરનામું કોપી' : 'Copy Address'}</button>`;
+        btns += `</div>`;
+        if (!hasPin) {
+          btns += `<div class="venue-pin-notice">${isGu ? 'ચોક્કસ Google Maps પિન લિંક ચકાસણી બાદ અહીં શેર કરવામાં આવશે. ત્યાં સુધી આપ સરનામું કોપી કરી શકો છો.' : 'Exact verified Google Maps pin link will be added here once confirmed. You can copy the address above in the meantime.'}</div>`;
+        }
+        actEl.innerHTML = btns;
+      });
+    }
+
+    function renderRsvpMeta() {
+      const box = document.getElementById('rsvpMetaBox');
+      if (!box) return;
+      const isGu = currentLang === 'gu';
+      const deadline = isGu ? WEDDING_CONFIG.rsvp.deadlineGu : WEDDING_CONFIG.rsvp.deadlineEn;
+      const deadlineLine = isGu
+        ? `<strong>પ્રતિભાવ છેલ્લી તારીખ:</strong> ${deadline || 'નિશ્ચિત થવાનું બાકી'}`
+        : `<strong>RSVP Deadline:</strong> ${deadline || 'To be confirmed'}`;
+      const recipientLine = WEDDING_CONFIG.verified.rsvpRecipientConfirmed
+        ? (isGu
+            ? `વોટ્સએપ મેસેજ <strong>${WEDDING_CONFIG.rsvp.recipientNameGu}</strong> (${WEDDING_CONFIG.rsvp.whatsappNumberDisplay}) ને મોકલવામાં આવશે.`
+            : `WhatsApp will be sent to <strong>${WEDDING_CONFIG.rsvp.recipientNameEn}</strong> (${WEDDING_CONFIG.rsvp.whatsappNumberDisplay}).`)
+        : (isGu
+            ? `વોટ્સએપ પ્રાપ્તકર્તા નંબર નિશ્ચિત થવાનો બાકી છે.`
+            : `WhatsApp recipient details are pending confirmation.`);
+      box.innerHTML = `${deadlineLine}<br>${recipientLine}`;
+    }
+
+    function buildIcsEvent(ev, dtStamp) {
+      const block = [
+        "BEGIN:VEVENT",
+        `UID:${ev.id}@surtifamily`,
+        `DTSTAMP:${dtStamp}`,
+        `SUMMARY:${ev.titleEn} - Mahima & Hardik`,
+        `DTSTART:${ev.startUtc}`,
+        `DTEND:${ev.endUtc}`
+      ];
+      if (ev.venueConfirmed && ev.address) {
+        block.push(`LOCATION:${ev.address}`);
+      }
+      block.push(
+        "DESCRIPTION:Heartfelt invitation from the Surti Family for Mahima & Hardik's wedding celebration.",
+        "END:VEVENT"
+      );
+      return block.join("\r\n");
+    }
+
+    function saveIcsFile(eventsList, filename, toastEn, toastGu) {
+      const dtStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Surti Family//Mahima Hardik Wedding//EN",
+        ...eventsList.map(ev => buildIcsEvent(ev, dtStamp)),
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(currentLang === 'en' ? toastEn : toastGu);
+    }
+
+    function downloadICS(index) {
+      const ev = WEDDING_CONFIG.events[index];
+      saveIcsFile([ev], `Mahima-Hardik-${ev.id}.ics`, "Calendar invite downloaded", "કેલેન્ડર ફાઇલ ડાઉનલોડ થઈ");
+    }
+
+    function downloadAllICS() {
+      saveIcsFile(WEDDING_CONFIG.events, "Mahima-Hardik-All-3-Days.ics", "All 3 days downloaded (.ics)", "ત્રણેય દિવસની કેલેન્ડર ફાઇલ ડાઉનલોડ થઈ");
+    }
 
     function renderContactSheet() {
       const titleEl = document.getElementById('callModalTitle');
@@ -3031,14 +3752,14 @@
       const isWa = contactSheetMode === 'whatsapp';
       const isGu = currentLang === 'gu';
       titleEl.textContent = isWa
-        ? (isGu ? 'કોને WhatsApp મેસેજ કરવો છે?' : 'Who would you like to message?')
+        ? (isGu ? 'કોને વોટ્સએપ મેસેજ કરવો છે?' : 'Who would you like to message?')
         : (isGu ? 'કોને કોલ કરવો છે?' : 'Who would you like to call?');
       subEl.textContent = isWa
-        ? (isGu ? 'WhatsApp માટે સુરતી પરિવારનો સંપર્ક પસંદ કરો' : 'Choose a contact to send on WhatsApp')
+        ? (isGu ? 'વોટ્સએપ માટે સુરતી પરિવારનો સંપર્ક પસંદ કરો' : 'Choose a contact to send on WhatsApp')
         : (isGu ? 'નીચેથી સુરતી પરિવારનો સંપર્ક નંબર પસંદ કરો' : 'Choose a Surti Family contact below');
 
-      const encoded = encodeURIComponent(contactSheetWaText || "Jay Mataji, regarding Mahima & Hardik's wedding");
-      listEl.innerHTML = CONTACTS.map(c => {
+      const encoded = encodeURIComponent(contactSheetWaText || (isGu ? "જય માતાજી, મહિમા અને હાર્દિકના લગ્ન સંદર્ભે" : "Jay Mataji, regarding Mahima & Hardik's wedding"));
+      listEl.innerHTML = WEDDING_CONFIG.venues.residence.phones.map(c => {
         const href = isWa ? `https://wa.me/${c.wa}?text=${encoded}` : `tel:${c.tel}`;
         const extraAttrs = isWa ? ' target="_blank" rel="noopener"' : '';
         const name = isGu ? c.nameGu : c.nameEn;
@@ -3072,7 +3793,7 @@
 
     function openWhatsAppSheet(customText) {
       contactSheetMode = 'whatsapp';
-      contactSheetWaText = customText || "Jay Mataji, regarding Mahima & Hardik's wedding";
+      contactSheetWaText = customText || (currentLang === 'gu' ? "જય માતાજી, મહિમા અને હાર્દિકના લગ્ન સંદર્ભે" : "Jay Mataji, regarding Mahima & Hardik's wedding");
       renderContactSheet();
       const modal = document.getElementById('callModal');
       if (!modal) return;
@@ -3125,91 +3846,6 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Render grouped expandable event cards
-    function renderEventCard(ev, i) {
-      const isActive = openEvents.has(i);
-      return `
-        <div class="event-card ${ev.accent}${isActive ? ' active' : ''}">
-          <button class="event-header" onclick="toggleEvent(${i})" aria-expanded="${isActive}">
-            <div>
-              <div class="event-date-row">
-                <span class="event-date-pill">${currentLang === 'en' ? ev.dateEn : ev.dateGu}</span>
-                ${ev.main ? `<span class="event-badge">${currentLang === 'en' ? 'Main Ceremony' : 'મુખ્ય પ્રસંગ'}</span>` : ''}
-              </div>
-              <div class="event-title">${currentLang === 'en' ? ev.titleEn : ev.titleGu}</div>
-              <div class="event-meta">${currentLang === 'en' ? ev.timeEn : ev.timeGu}</div>
-            </div>
-            <span class="event-chevron">${ICON_CHEV}</span>
-          </button>
-          <div class="event-body-wrap">
-            <div class="event-body">
-              <div class="event-body-inner">
-                <div class="event-detail-grid">
-                  <div><strong>${currentLang === 'en' ? 'Venue:' : 'સ્થળ:'}</strong> ${currentLang === 'en' ? ev.venueNameEn : ev.venueNameGu}</div>
-                  <div><strong>${currentLang === 'en' ? 'Hosted by:' : 'નિમંત્રક:'}</strong> ${currentLang === 'gu' && ev.hostGu ? ev.hostGu : ev.host}</div>
-                </div>
-                <div class="btn-row left" style="margin-top:12px;">
-                  <a class="btn btn-primary btn-sm" target="_blank" rel="noopener" href="${ev.mapUrl}">
-                    ${ICON_MAP} ${currentLang === 'en' ? 'Directions' : 'નકશો'}
-                  </a>
-                  <button class="btn btn-outline btn-sm" onclick="downloadICS(${i})">
-                    ${ICON_CAL} ${currentLang === 'en' ? 'Add to Calendar' : 'કેલેન્ડરમાં ઉમેરો'}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderEvents() {
-      ['day1', 'day2', 'day3'].forEach(group => {
-        const el = document.getElementById(`events-${group}`);
-        if (!el) return;
-        el.innerHTML = EVENTS
-          .map((ev, i) => ({ ev, i }))
-          .filter(item => item.ev.group === group)
-          .map(({ ev, i }) => renderEventCard(ev, i))
-          .join('');
-      });
-    }
-
-    function toggleEvent(i) {
-      if (openEvents.has(i)) openEvents.delete(i);
-      else openEvents.add(i);
-      renderEvents();
-    }
-
-    function downloadICS(index) {
-      const ev = EVENTS[index];
-      const dtStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Surti Family//Mahima Hardik Wedding//EN",
-        "BEGIN:VEVENT",
-        `UID:mahima-hardik-${index + 1}@surtifamily`,
-        `DTSTAMP:${dtStamp}`,
-        `SUMMARY:${ev.titleEn} - Mahima & Hardik`,
-        `DTSTART:${ev.startUtc}`,
-        `DTEND:${ev.endUtc}`,
-        `LOCATION:${ev.location}`,
-        "DESCRIPTION:Heartfelt invitation from the Surti Family for Mahima & Hardik's wedding celebration.",
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-
-      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Mahima-Hardik-${index + 1}.ics`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast(currentLang === 'en' ? "Calendar invite downloaded" : "કેલેન્ડર ફાઇલ ડાઉનલોડ થઈ");
-    }
-
     function switchVenue(which, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => {
         b.classList.remove('active');
@@ -3223,20 +3859,28 @@
 
     function setAttendance(mode) {
       attendance = mode;
-      document.getElementById('att-yes').classList.toggle('active', mode === 'attending');
-      document.getElementById('att-blessing').classList.toggle('active', mode === 'blessings');
-      document.getElementById('guestsField').style.opacity = mode === 'attending' ? '1' : '0.45';
-      document.getElementById('rsvpGuests').disabled = mode !== 'attending';
-      if (mode !== 'attending') document.getElementById('rsvpGuests').value = '';
+      const isAtt = mode === 'attending';
+      document.getElementById('att-yes').classList.toggle('active', isAtt);
+      document.getElementById('att-blessing').classList.toggle('active', !isAtt);
+      document.getElementById('guestsField').style.display = isAtt ? '' : 'none';
+      document.getElementById('rsvpEventsGroup').style.display = isAtt ? '' : 'none';
+      if (!isAtt) document.getElementById('rsvpGuests').value = '';
     }
 
     function updateCoupleHeading() {
       const h1 = document.getElementById('coupleHeading');
+      const curtainTitle = document.getElementById('curtainCouple');
+      const c = WEDDING_CONFIG.couple;
+      let html;
       if (currentLang === 'gu') {
-        h1.innerHTML = 'ચિ. મહિમા <span class="couple-amp">સંગ</span> ચિ. હાર્દિક';
+        html = `${c.gu.bridePrefix} ${c.gu.bride} <span class="couple-amp">${c.gu.conj}</span> ${c.gu.groomPrefix} ${c.gu.groom}`;
+      } else if (c.invitationStyle === 'traditional') {
+        html = `<span class="couple-prefix">${c.en.bridePrefix}</span> ${c.en.bride} <span class="couple-amp">&amp;</span> <span class="couple-prefix">${c.en.groomPrefix}</span> ${c.en.groom}`;
       } else {
-        h1.innerHTML = '<span class="couple-prefix">Ms.</span> Mahima <span class="couple-amp">&amp;</span> <span class="couple-prefix">Mr.</span> Hardik';
+        html = `${c.en.bride} <span class="couple-amp">&amp;</span> ${c.en.groom}`;
       }
+      if (h1) h1.innerHTML = html;
+      if (curtainTitle) curtainTitle.innerHTML = html;
     }
 
     function updateGuestBanner() {
@@ -3246,6 +3890,29 @@
       banner.textContent = currentLang === 'en'
         ? `Dear ${guestTo}, you are cordially invited`
         : `સ્નેહી શ્રી ${guestTo}, આપને ભાવભર્યું નિમંત્રણ છે`;
+    }
+
+    function renderVerificationGatedBlocks() {
+      const isGu = currentLang === 'gu';
+      const tithiEl = document.getElementById('tithiLine');
+      if (tithiEl) {
+        tithiEl.hidden = !WEDDING_CONFIG.verified.tithiVerified;
+        if (WEDDING_CONFIG.verified.tithiVerified) {
+          tithiEl.textContent = isGu ? WEDDING_CONFIG.dates.tithiGu : WEDDING_CONFIG.dates.tithiEn;
+        }
+      }
+      const cdWrap = document.getElementById('countdownWrap');
+      const saveBanner = document.getElementById('saveDateBanner');
+      if (cdWrap && saveBanner) {
+        const showCd = Boolean(WEDDING_CONFIG.verified.countdownVerified);
+        cdWrap.hidden = !showCd;
+        saveBanner.hidden = showCd;
+        if (!showCd) {
+          saveBanner.textContent = isGu
+            ? 'તારીખ નોંધી લો • મંગળવાર, ૦૨ ફેબ્રુઆરી ૨૦૨૭ • સુરત'
+            : 'Save the Date • Tuesday, 02 February 2027 • Surat';
+        }
+      }
     }
 
     function setLang(lang) {
@@ -3267,29 +3934,47 @@
 
       updateCoupleHeading();
       updateGuestBanner();
+      renderVerificationGatedBlocks();
+      renderScheduleStrip();
       renderEvents();
+      renderRunningOrder();
+      renderGuestEssentials();
+      renderTuhuko();
+      renderVenuePanels();
+      renderRsvpMeta();
       renderContactSheet();
     }
 
     let toastTimer;
-    function showToast(msg) {
+    function showToast(msg, inlineId) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-    }
-
-    function copyText(text, successMsg) {
-      const msg = successMsg || (currentLang === 'en' ? "Address copied" : "સરનામું કોપી થયું");
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
-      } else {
-        fallbackCopy(text, msg);
+      if (t) {
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      }
+      if (inlineId) {
+        const el = document.getElementById(inlineId);
+        if (el) {
+          el.textContent = msg;
+          setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 3600);
+        }
       }
     }
 
-    function fallbackCopy(text, msg) {
+    function copyText(text, successMsg, inlineId) {
+      const msg = successMsg || (currentLang === 'en' ? "Address copied" : "સરનામું કોપી થયું");
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(msg, inlineId))
+          .catch(() => fallbackCopy(text, msg, inlineId));
+      } else {
+        fallbackCopy(text, msg, inlineId);
+      }
+    }
+
+    function fallbackCopy(text, msg, inlineId) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -3298,32 +3983,38 @@
       ta.select();
       try {
         document.execCommand('copy');
-        showToast(msg);
+        showToast(msg, inlineId);
       } catch {
-        showToast(currentLang === 'en' ? "Unable to copy" : "કોપી થઈ શક્યું નથી");
+        showToast(currentLang === 'en' ? "Unable to copy" : "કોપી થઈ શક્યું નથી", inlineId);
       }
       ta.remove();
     }
 
     function shareInvite() {
+      const msgCopied = currentLang === 'en' ? "Link copied" : "લિંક કોપી થઈ";
       const shareData = {
         title: "Mahima & Hardik — Shubh Vivah",
         text: "Heartfelt invitation from the Surti Parivar for Mahima & Hardik's wedding on Tuesday, 02 Feb 2027 in Surat.",
         url: window.location.href
       };
       if (navigator.share) {
-        navigator.share(shareData).catch(() => {});
+        navigator.share(shareData)
+          .then(() => showToast(currentLang === 'en' ? "Invite shared" : "નિમંત્રણ શેર થયું", "shareInlineStatus"))
+          .catch(() => copyText(window.location.href, msgCopied, "shareInlineStatus"));
       } else {
-        copyText(window.location.href, currentLang === 'en' ? "Invite link copied" : "નિમંત્રણ લિંક કોપી થઈ");
+        copyText(window.location.href, msgCopied, "shareInlineStatus");
       }
     }
 
-    function shareVenuePin(name, address, mapUrl) {
+    function shareVenuePin(name, address, mapUrl, statusId) {
+      const msgCopied = currentLang === 'en' ? "Pin link copied" : "પિન લિંક કોપી થઈ";
       const shareText = `${name}\n${address}\n${mapUrl}`;
       if (navigator.share) {
-        navigator.share({ title: `${name} — Mahima & Hardik`, text: `${name}: ${address}`, url: mapUrl }).catch(() => {});
+        navigator.share({ title: `${name} — Mahima & Hardik`, text: `${name}: ${address}`, url: mapUrl })
+          .then(() => showToast(currentLang === 'en' ? "Pin shared" : "પિન શેર થઈ", statusId))
+          .catch(() => copyText(shareText, msgCopied, statusId));
       } else {
-        copyText(shareText, currentLang === 'en' ? "Location pin copied" : "સ્થળની લિંક કોપી થઈ");
+        copyText(shareText, msgCopied, statusId);
       }
     }
 
@@ -3374,11 +4065,27 @@
     }
 
     function sendWhatsAppRSVP() {
-      const name = document.getElementById('rsvpName').value.trim() || "Guest";
-      const guests = attendance === 'attending' ? document.getElementById('rsvpGuests').value.trim() : "";
+      const isGu = currentLang === 'gu';
+      const name = document.getElementById('rsvpName').value.trim() || (isGu ? "મહેમાન" : "Guest");
+      const phone = document.getElementById('rsvpPhone').value.trim();
       const msg = document.getElementById('rsvpMsg').value.trim();
-      const status = attendance === 'attending' ? "Joyfully Attending" : "Sending Blessings";
-      const text = `Jay Mataji Surti Family!\nFrom: ${name}\nRSVP: ${status}${guests ? `\nGuests: ${guests}` : ''}${msg ? `\nWishes: ${msg}` : '\nWarmest wishes to Mahima & Hardik!'}`;
+
+      let text;
+      if (attendance === 'attending') {
+        const guests = document.getElementById('rsvpGuests').value.trim();
+        const selectedDays = ['chk-day1', 'chk-day2', 'chk-day3']
+          .map(id => document.getElementById(id))
+          .filter(el => el && el.checked)
+          .map(el => el.value);
+        const daysStr = selectedDays.length ? selectedDays.join(', ') : (isGu ? 'નિશ્ચિત નથી' : 'Not selected');
+        text = isGu
+          ? `જય માતાજી સુરતી પરિવાર!\nનામ: ${name}${phone ? `\nફોન: ${phone}` : ''}\nપ્રતિભાવ: અમે ઉપસ્થિત રહીશું\nદિવસો: ${daysStr}${guests ? `\nમહેમાનો: ${guests}` : ''}${msg ? `\nશુભેચ્છા: ${msg}` : '\nમહિમા અને હાર્દિકને અઢળક શુભેચ્છાઓ!'}`
+          : `Jay Mataji Surti Family!\nFrom: ${name}${phone ? `\nPhone: ${phone}` : ''}\nRSVP: Joyfully Attending\nDays: ${daysStr}${guests ? `\nGuests: ${guests}` : ''}${msg ? `\nWishes: ${msg}` : '\nWarmest wishes to Mahima & Hardik!'}`;
+      } else {
+        text = isGu
+          ? `જય માતાજી સુરતી પરિવાર!\nનામ: ${name}${phone ? `\nફોન: ${phone}` : ''}\nપ્રતિભાવ: શુભેચ્છા પાઠવીએ છીએ${msg ? `\nઆશીર્વાદ: ${msg}` : '\nમહિમા અને હાર્દિકને અંતરના આશીર્વાદ અને શુભેચ્છાઓ!'}`
+          : `Jay Mataji Surti Family!\nFrom: ${name}${phone ? `\nPhone: ${phone}` : ''}\nRSVP: Sending Blessings${msg ? `\nBlessings: ${msg}` : '\nHeartfelt blessings and warm wishes to Mahima & Hardik!'}`;
+      }
       openWhatsAppSheet(text);
     }
 
@@ -3387,9 +4094,10 @@
     const guestTo = params.get('to');
     updateGuestBanner();
 
-    // Countdown to 02 Feb 2027, 6:00 PM IST
-    const target = new Date("2027-02-02T18:00:00+05:30").getTime();
+    // Countdown (only runs when verified.countdownVerified is true)
+    const target = new Date(WEDDING_CONFIG.dates.countdownIso).getTime();
     function updateCountdown() {
+      if (!WEDDING_CONFIG.verified.countdownVerified) return;
       const diff = target - Date.now();
       if (diff <= 0) {
         ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = "0");
@@ -3409,11 +4117,13 @@
           observer.unobserve(e.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    renderEvents();
+    // Initial render
+    setLang('en');
     initOptionalMapEmbeds();
+    checkPersistedSeal();
     updateCountdown();
     onScroll();
     setInterval(updateCountdown, 1000);
