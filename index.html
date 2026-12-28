@@ -2669,33 +2669,35 @@
     }
     .rsvp-event-checks {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 8px;
     }
     .event-check-pill {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 10px;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
       border-radius: 12px;
       border: 1px solid rgba(200, 162, 90, 0.52);
       background: rgba(255, 252, 244, 0.86);
       color: var(--ink-body);
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
+      text-align: left;
       cursor: pointer;
       user-select: none;
     }
-    .event-check-pill input { accent-color: var(--ink-primary); width: 15px; height: 15px; }
+    .event-check-pill input { accent-color: var(--ink-primary); width: 17px; height: 17px; margin-top: 2px; flex-shrink: 0; }
+    .event-check-copy { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
+    .event-check-day { color: var(--ink-primary); font-weight: 700; }
+    .event-check-sub { font-size: 0.8rem; font-weight: 500; color: var(--ink-muted); }
     .event-check-pill:has(input:checked) {
       border-color: var(--ink-primary);
       background: rgba(93, 20, 29, 0.08);
       color: var(--ink-primary);
     }
-    @media (max-width: 520px) {
-      .rsvp-event-checks { grid-template-columns: 1fr; }
-    }
+    .event-check-pill:has(input:checked) .event-check-sub { color: var(--ink-body); }
     .rsvp-meta-box {
       margin-top: 10px;
       padding: 10px 13px;
@@ -3122,7 +3124,7 @@
       </div>
     </section>
 
-    <!-- ================= SPREAD 3: HALDI / DANA PITHI (Image Left, Card Right) ================= -->
+    <!-- ================= SPREAD 3: GANESH POOJA (Image Left, Card Right) ================= -->
     <section id="events" class="spread-section reveal">
       <div class="spread">
         <div class="art-col">
@@ -3130,7 +3132,7 @@
             <div class="art-inner">
               <div class="art-fallback haldi">
                 <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="32" cy="22" r="10"/><path d="M12 52c4-12 36-12 40 0M16 14c6 6 26 6 32 0"/></svg>
-                <span data-en="Ganesh Sthapana &amp; Dana Pithi" data-gu="ગણેશ સ્થાપના અને દાણા પીઠી">Ganesh Sthapana &amp; Dana Pithi</span>
+                <span data-en="Ganesh Pooja" data-gu="ગણેશ પૂજા">Ganesh Pooja</span>
               </div>
               <img class="art-img" data-img="haldiPithi" loading="eager" alt="Festive yellow marigold floral canopy and smiling Haldi bride with brass temple bells" />
               <div class="art-caption" data-en="Day One • 31 Jan 2027" data-gu="પ્રથમ દિવસ • ૩૧-૦૧-૨૦૨૭">Day One • 31 Jan 2027</div>
@@ -3146,8 +3148,8 @@
             <div class="panel-body">
               <div class="eyebrow" data-en="Manglik Avsaro • Chapter I" data-gu="માંગલિક અવસરો • અધ્યાય ૧">Manglik Avsaro • Chapter I</div>
               <h2 class="sec-title serif" data-en="Auspicious Beginnings" data-gu="શુભ પ્રારંભ">Auspicious Beginnings</h2>
-              <p class="sec-lead" data-en="Golden turmeric, marigold canopies, and heartfelt prayers open three joyful days of celebration." data-gu="હળદરની સુગંધ, ગલગોટાના તોરણ અને મંગળ પ્રાર્થનાઓ સાથે ત્રણ દિવસના આનંદમય ઉત્સવની શરૂઆત.">
-                Golden turmeric, marigold canopies, and heartfelt prayers open three joyful days of celebration.
+              <p class="sec-lead" data-en="Sacred Vedic prayers and Ganesh Pooja open three joyful days of celebration." data-gu="મંગળ વૈદિક પ્રાર્થનાઓ અને ગણેશ પૂજા સાથે ત્રણ દિવસના આનંદમય ઉત્સવની શુભ શરૂઆત.">
+                Sacred Vedic prayers and Ganesh Pooja open three joyful days of celebration.
               </p>
               <div id="events-day1" class="events-group"></div>
             </div>
@@ -3156,7 +3158,7 @@
       </div>
     </section>
 
-    <!-- ================= SPREAD 4: MANDAP MUHURAT & GRAH SHANTI (Card Left, Image Right) ================= -->
+    <!-- ================= SPREAD 4: PITHI / HALDI, MANDAP MUHURAT, SAATAK & RAAS GARBA (Card Left, Image Right) ================= -->
     <section id="events-day2-sec" class="spread-section reveal">
       <div class="spread reverse">
         <div class="art-col">
@@ -3164,7 +3166,7 @@
             <div class="art-inner">
               <div class="art-fallback sage">
                 <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 56V26C10 14 32 6 32 6s22 8 22 20v30"/><circle cx="32" cy="28" r="9"/><path d="M22 48h20"/></svg>
-                <span data-en="Mandap Muhurat &amp; Grah Shanti" data-gu="મંડપ મુહૂર્ત અને ગ્રહશાંતિ">Mandap Muhurat &amp; Grah Shanti</span>
+                <span data-en="Pithi / Haldi, Saatak &amp; Raas Garba" data-gu="પીઠી / હલ્દી, સાતક અને રાસ ગરબા">Pithi / Haldi, Saatak &amp; Raas Garba</span>
               </div>
               <img class="art-img" data-img="mandapGrah" loading="eager" alt="Scalloped pastel palace arch with faint mandala, brass diyas, peacocks, and banana leaves" />
               <div class="art-caption" data-en="Day Two • 01 Feb 2027" data-gu="બીજો દિવસ • ૦૧-૦૨-૨૦૨૭">Day Two • 01 Feb 2027</div>
@@ -3179,9 +3181,9 @@
             </svg>
             <div class="panel-body">
               <div class="eyebrow sage" data-en="Manglik Avsaro • Chapter II" data-gu="માંગલિક અવસરો • અધ્યાય ૨">Manglik Avsaro • Chapter II</div>
-              <h2 class="sec-title serif" data-en="Sacred Rituals" data-gu="પવિત્ર વિધિઓ">Sacred Rituals</h2>
-              <p class="sec-lead" data-en="Seeking peace, harmony, and ancestral blessings under the ceremonial mandap with brass diyas and Vedic chants." data-gu="મંડપ મુહૂર્ત અને ગ્રહશાંતિના મંગળ અવસરે શાંતિ, સમૃદ્ધિ અને વડીલોના આશીર્વાદ.">
-                Seeking peace, harmony, and ancestral blessings under the ceremonial mandap with brass diyas and Vedic chants.
+              <h2 class="sec-title serif" data-en="Rituals &amp; Festivities" data-gu="પવિત્ર વિધિઓ અને ઉત્સવ">Rituals &amp; Festivities</h2>
+              <p class="sec-lead" data-en="Morning Pithi / Haldi &amp; Mandap Muhurat, afternoon Saatak blessings, and a joyful evening of Raas Garba." data-gu="સવારે પીઠી / હલ્દી અને મંડપ મુહૂર્ત, બપોરે પવિત્ર સાતક અને રાત્રે આનંદમય રાસ ગરબાની રમઝટ.">
+                Morning Pithi / Haldi &amp; Mandap Muhurat, afternoon Saatak blessings, and a joyful evening of Raas Garba.
               </p>
               <div id="events-day2" class="events-group"></div>
             </div>
@@ -3352,7 +3354,7 @@
               <!-- Host Residence: B-404, Jivandeep Complex -->
               <div id="venue-home" class="venue-panel" role="tabpanel">
                 <h3 class="venue-name serif" id="venueHomeName">B-404, Jivandeep Complex</h3>
-                <div class="prewedding-callout" data-en="All 31 Jan &amp; 01 Feb pre-wedding functions (Ganesh Sthapana &amp; Dana Pithi, Mandap Muhurat, and Grah Shanti) take place at this address." data-gu="૩૧ જાન્યુઆરી અને ૦૧ ફેબ્રુઆરીના તમામ પૂર્વ-લગ્ન પ્રસંગો (ગણેશ સ્થાપના અને દાણા પીઠી, મંડપ મુહૂર્ત, અને ગ્રહશાંતિ) આ સરનામે યોજાશે.">All 31 Jan &amp; 01 Feb pre-wedding functions (Ganesh Sthapana &amp; Dana Pithi, Mandap Muhurat, and Grah Shanti) take place at this address.</div>
+                <div class="prewedding-callout" data-en="All 31 Jan &amp; 01 Feb pre-wedding functions (Ganesh Pooja, Pithi / Haldi &amp; Mandap Muhurat, Saatak, and Raas Garba) take place at this address." data-gu="૩૧ જાન્યુઆરી અને ૦૧ ફેબ્રુઆરીના તમામ પૂર્વ-લગ્ન પ્રસંગો (ગણેશ પૂજા, પીઠી / હલ્દી અને મંડપ મુહૂર્ત, સાતક, અને રાસ ગરબા) આ સરનામે યોજાશે.">All 31 Jan &amp; 01 Feb pre-wedding functions (Ganesh Pooja, Pithi / Haldi &amp; Mandap Muhurat, Saatak, and Raas Garba) take place at this address.</div>
                 <p class="venue-addr" id="venueHomeAddr"></p>
 
                 <div class="map-slot" data-embed-url="" data-map-title="B-404, Jivandeep Complex, Adajan, Surat">
@@ -3527,10 +3529,10 @@
 
               <div id="rsvpEventsGroup" class="rsvp-events-group">
                 <span class="rsvp-events-label" data-en="Which days will you attend?" data-gu="આપ કયા દિવસે ઉપસ્થિત રહેશો?">Which days will you attend?</span>
-                <div class="rsvp-event-checks">
-                  <label class="event-check-pill"><input type="checkbox" id="chk-day1" value="31 Jan" checked /><span data-en="31 Jan" data-gu="૩૧ જાન્યુ.">31 Jan</span></label>
-                  <label class="event-check-pill"><input type="checkbox" id="chk-day2" value="01 Feb" checked /><span data-en="01 Feb" data-gu="૦૧ ફેબ્રુ.">01 Feb</span></label>
-                  <label class="event-check-pill"><input type="checkbox" id="chk-day3" value="02 Feb" checked /><span data-en="02 Feb" data-gu="૦૨ ફેબ્રુ.">02 Feb</span></label>
+                <div class="rsvp-event-checks" id="rsvpEventChecks">
+                  <label class="event-check-pill"><input type="checkbox" id="chk-day1" value="31 Jan – Ganesh Pooja" checked /><span class="event-check-copy"><span class="event-check-day">Sun, 31 Jan</span><span class="event-check-sub">Ganesh Pooja (10:00 AM – 12:00 PM)</span></span></label>
+                  <label class="event-check-pill"><input type="checkbox" id="chk-day2" value="01 Feb – Pithi / Haldi & Mandap Muhurat, Saatak, Raas Garba" checked /><span class="event-check-copy"><span class="event-check-day">Mon, 01 Feb</span><span class="event-check-sub">Pithi / Haldi &amp; Mandap Muhurat • Saatak • Raas Garba</span></span></label>
+                  <label class="event-check-pill"><input type="checkbox" id="chk-day3" value="02 Feb – Hast Melap & Swaruchi Bhojan" checked /><span class="event-check-copy"><span class="event-check-day">Tue, 02 Feb</span><span class="event-check-sub">Hast Melap &amp; Swaruchi Bhojan</span></span></label>
                 </div>
               </div>
 
@@ -3746,58 +3748,83 @@
       events: []
     };
 
-    // Hydrate events from canonical venue & verified flags
+    // Hydrate events from canonical venue & verified flags (explicit Asia/Kolkata local times)
     WEDDING_CONFIG.events = [
       {
-        id: "ganesh-pithi",
+        id: "ganesh-pooja",
         group: "day1",
         accent: "haldi-accent",
-        titleEn: "Ganesh Sthapana & Dana Pithi",
-        titleGu: "ગણેશ સ્થાપના અને દાણા પીઠી",
+        titleEn: "Ganesh Pooja",
+        titleGu: "ગણેશ પૂજા",
         dateEn: "Sun, 31 Jan 2027",
         dateGu: "રવિવાર, ૩૧-૦૧-૨૦૨૭",
-        timeEn: "10:00 AM",
-        timeGu: "સવારે ૧૦:૦૦ કલાકે",
+        timeEn: "10:00 AM – 12:00 PM",
+        timeGu: "સવારે ૧૦:૦૦ થી બપોરે ૧૨:૦૦ કલાકે",
         hostEn: `${WEDDING_CONFIG.family.dhwaniEn} Kanthariya`,
         hostGu: `${WEDDING_CONFIG.family.dhwaniGu} કંથારીયા`,
         venueKey: "residence",
         venueConfirmed: WEDDING_CONFIG.verified.preWeddingVenueConfirmed,
+        startLocal: "20270131T100000",
+        endLocal: "20270131T120000",
         startUtc: "20270131T043000Z",
         endUtc: "20270131T063000Z"
       },
       {
-        id: "mandap-muhurat",
+        id: "pithi-haldi-mandap",
         group: "day2",
         accent: "sage-accent",
-        titleEn: "Mandap Muhurat",
-        titleGu: "મંડપ મુહૂર્ત",
+        titleEn: "Pithi / Haldi & Mandap Muhurat",
+        titleGu: "પીઠી / હલ્દી અને મંડપ મુહૂર્ત",
         dateEn: "Mon, 01 Feb 2027",
         dateGu: "સોમવાર, ૦૧-૦૨-૨૦૨૭",
-        timeEn: "10:00 AM",
-        timeGu: "સવારે ૧૦:૦૦ કલાકે",
+        timeEn: "09:00 AM – 10:30 AM",
+        timeGu: "સવારે ૦૯:૦૦ થી ૧૦:૩૦ કલાકે",
         hostEn: "Vineet Surti",
         hostGu: "વિનીત સુરતી",
         venueKey: "residence",
         venueConfirmed: WEDDING_CONFIG.verified.preWeddingVenueConfirmed,
-        startUtc: "20270201T043000Z",
-        endUtc: "20270201T063000Z"
+        startLocal: "20270201T090000",
+        endLocal: "20270201T103000",
+        startUtc: "20270201T033000Z",
+        endUtc: "20270201T050000Z"
       },
       {
-        id: "grah-shanti",
+        id: "saatak",
         group: "day2",
         accent: "sage-accent",
-        titleEn: "Grah Shanti",
-        titleGu: "ગ્રહશાંતિ",
+        titleEn: "Saatak",
+        titleGu: "સાતક",
         dateEn: "Mon, 01 Feb 2027",
         dateGu: "સોમવાર, ૦૧-૦૨-૨૦૨૭",
-        timeEn: "4:00 PM – 6:30 PM",
-        timeGu: "સાંજે ૪:૦૦ થી ૬:૩૦ કલાકે",
+        timeEn: "04:00 PM – 06:00 PM",
+        timeGu: "સાંજે ૦૪:૦૦ થી ૦૬:૦૦ કલાકે",
         hostEn: "Dhyana Anish Surti",
         hostGu: "ધ્યાના અનિશ સુરતી",
         venueKey: "residence",
         venueConfirmed: WEDDING_CONFIG.verified.preWeddingVenueConfirmed,
+        startLocal: "20270201T160000",
+        endLocal: "20270201T180000",
         startUtc: "20270201T103000Z",
-        endUtc: "20270201T130000Z"
+        endUtc: "20270201T123000Z"
+      },
+      {
+        id: "raas-garba",
+        group: "day2",
+        accent: "sage-accent",
+        titleEn: "Raas Garba",
+        titleGu: "રાસ ગરબા",
+        dateEn: "Mon, 01 Feb 2027",
+        dateGu: "સોમવાર, ૦૧-૦૨-૨૦૨૭",
+        timeEn: "08:00 PM – 11:00 PM",
+        timeGu: "રાત્રે ૦૮:૦૦ થી ૧૧:૦૦ કલાકે",
+        hostEn: "Surti Family",
+        hostGu: "સુરતી પરિવાર",
+        venueKey: "residence",
+        venueConfirmed: WEDDING_CONFIG.verified.preWeddingVenueConfirmed,
+        startLocal: "20270201T200000",
+        endLocal: "20270201T230000",
+        startUtc: "20270201T143000Z",
+        endUtc: "20270201T173000Z"
       },
       {
         id: "hast-melap",
@@ -3813,6 +3840,8 @@
         hostGu: "સુરતી પરિવાર",
         venueKey: "universalFarm",
         venueConfirmed: true,
+        startLocal: "20270202T180000",
+        endLocal: "20270202T210000",
         startUtc: "20270202T123000Z",
         endUtc: "20270202T153000Z",
         main: true
@@ -3831,6 +3860,8 @@
         hostGu: "પ્રણિથ અંકુર સુરતી",
         venueKey: "universalFarm",
         venueConfirmed: true,
+        startLocal: "20270202T183000",
+        endLocal: "20270202T220000",
         startUtc: "20270202T130000Z",
         endUtc: "20270202T163000Z"
       }
@@ -3853,7 +3884,8 @@
       const params = new URLSearchParams({
         action: "TEMPLATE",
         text: `${ev.titleEn} — Mahima & Hardik`,
-        dates: `${ev.startUtc}/${ev.endUtc}`,
+        dates: `${ev.startLocal}/${ev.endLocal}`,
+        ctz: "Asia/Kolkata",
         details: "Heartfelt invitation from the Surti Family for Mahima & Hardik's wedding celebration."
       });
       if (locationStr) params.set("location", locationStr);
@@ -4253,14 +4285,14 @@
         {
           href: '#events',
           date: isGu ? 'રવિ, ૩૧ જાન્યુ.' : 'Sun, 31 Jan',
-          title: isGu ? 'ગણેશ સ્થાપના અને દાણા પીઠી' : 'Ganesh Sthapana & Dana Pithi',
-          meta: isGu ? `સવારે ૧૦:૦૦ • ${preVenue}` : `10:00 AM • ${preVenue}`
+          title: isGu ? 'ગણેશ પૂજા' : 'Ganesh Pooja',
+          meta: isGu ? `સવારે ૧૦:૦૦ – ૧૨:૦૦ • ${preVenue}` : `10:00 AM – 12:00 PM • ${preVenue}`
         },
         {
           href: '#events-day2-sec',
           date: isGu ? 'સોમ, ૦૧ ફેબ્રુ.' : 'Mon, 01 Feb',
-          title: isGu ? 'મંડપ મુહૂર્ત અને ગ્રહશાંતિ' : 'Mandap Muhurat & Grah Shanti',
-          meta: isGu ? `સવારે ૧૦:૦૦ • સાંજે ૪:૦૦ • ${preVenue}` : `10:00 AM • 4:00 PM • ${preVenue}`
+          title: isGu ? 'પીઠી / હલ્દી અને મંડપ મુહૂર્ત, સાતક અને રાસ ગરબા' : 'Pithi / Haldi & Mandap Muhurat, Saatak & Raas Garba',
+          meta: isGu ? `સવારે ૦૯:૦૦ • સાંજે ૦૪:૦૦ • રાત્રે ૦૮:૦૦ • ${preVenue}` : `09:00 AM • 04:00 PM • 08:00 PM • ${preVenue}`
         },
         {
           href: '#events-day3-sec',
@@ -4309,8 +4341,8 @@
         {
           label: isGu ? '૩૧ જાન્યુ. અને ૦૧ ફેબ્રુ. સમય' : '31 Jan & 01 Feb Schedule',
           value: isGu
-            ? '૩૧ જાન્યુ.: સવારે ૧૦:૦૦ • ૦૧ ફેબ્રુ.: સવારે ૧૦:૦૦ અને સાંજે ૪:૦૦ – ૬:૩૦'
-            : '31 Jan: 10:00 AM • 01 Feb: 10:00 AM & 4:00 PM – 6:30 PM'
+            ? '૩૧ જાન્યુ.: ગણેશ પૂજા (સવારે ૧૦:૦૦ – ૧૨:૦૦) • ૦૧ ફેબ્રુ.: પીઠી / હલ્દી અને મંડપ મુહૂર્ત (૦૯:૦૦ – ૧૦:૩૦), સાતક (૦૪:૦૦ – ૦૬:૦૦) અને રાસ ગરબા (૦૮:૦૦ – ૧૧:૦૦)'
+            : '31 Jan: Ganesh Pooja (10:00 AM – 12:00 PM) • 01 Feb: Pithi / Haldi & Mandap Muhurat (09:00 AM – 10:30 AM), Saatak (04:00 PM – 06:00 PM) & Raas Garba (08:00 PM – 11:00 PM)'
         },
         {
           label: isGu ? '૦૨ ફેબ્રુ. લગ્ન સમય' : '02 Feb Wedding Schedule',
@@ -4448,14 +4480,38 @@
       box.innerHTML = parts.join('<br>');
     }
 
+    function renderRsvpEventChecks() {
+      const container = document.getElementById('rsvpEventChecks');
+      if (!container) return;
+      const isGu = currentLang === 'gu';
+      const prevChecked = {};
+      ['chk-day1', 'chk-day2', 'chk-day3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) prevChecked[id] = el.checked;
+      });
+      const dayDefs = [
+        { id: 'chk-day1', group: 'day1', dayEn: 'Sun, 31 Jan', dayGu: 'રવિ, ૩૧ જાન્યુ.' },
+        { id: 'chk-day2', group: 'day2', dayEn: 'Mon, 01 Feb', dayGu: 'સોમ, ૦૧ ફેબ્રુ.' },
+        { id: 'chk-day3', group: 'day3', dayEn: 'Tue, 02 Feb', dayGu: 'મંગળ, ૦૨ ફેબ્રુ.' }
+      ];
+      container.innerHTML = dayDefs.map(d => {
+        const dayEvs = WEDDING_CONFIG.events.filter(ev => ev.group === d.group);
+        const dayLabel = isGu ? d.dayGu : d.dayEn;
+        const summary = dayEvs.map(ev => isGu ? `${ev.titleGu} (${ev.timeGu})` : `${ev.titleEn} (${ev.timeEn})`).join(' • ');
+        const waVal = `${dayLabel} — ${dayEvs.map(ev => isGu ? ev.titleGu : ev.titleEn).join(', ')}`;
+        const isChecked = Object.prototype.hasOwnProperty.call(prevChecked, d.id) ? prevChecked[d.id] : true;
+        return `<label class="event-check-pill"><input type="checkbox" id="${d.id}" value="${waVal.replace(/"/g, '&quot;')}"${isChecked ? ' checked' : ''} /><span class="event-check-copy"><span class="event-check-day">${dayLabel}</span><span class="event-check-sub">${summary}</span></span></label>`;
+      }).join('');
+    }
+
     function buildIcsEvent(ev, dtStamp) {
       const block = [
         "BEGIN:VEVENT",
         `UID:${ev.id}@surtifamily`,
         `DTSTAMP:${dtStamp}`,
         `SUMMARY:${ev.titleEn} - Mahima & Hardik`,
-        `DTSTART:${ev.startUtc}`,
-        `DTEND:${ev.endUtc}`
+        `DTSTART;TZID=Asia/Kolkata:${ev.startLocal}`,
+        `DTEND;TZID=Asia/Kolkata:${ev.endLocal}`
       ];
       if (ev.venueConfirmed && ev.address) {
         block.push(`LOCATION:${ev.address}`);
@@ -4473,6 +4529,17 @@
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
         "PRODID:-//Surti Family//Mahima Hardik Wedding//EN",
+        "CALSCALE:GREGORIAN",
+        "X-WR-TIMEZONE:Asia/Kolkata",
+        "BEGIN:VTIMEZONE",
+        "TZID:Asia/Kolkata",
+        "BEGIN:STANDARD",
+        "TZOFFSETFROM:+0530",
+        "TZOFFSETTO:+0530",
+        "TZNAME:IST",
+        "DTSTART:19700101T000000",
+        "END:STANDARD",
+        "END:VTIMEZONE",
         ...eventsList.map(ev => buildIcsEvent(ev, dtStamp)),
         "END:VCALENDAR"
       ].join("\r\n");
@@ -4695,6 +4762,7 @@
       renderGuestEssentials();
       renderTuhuko();
       renderVenuePanels();
+      renderRsvpEventChecks();
       renderRsvpMeta();
       renderContactSheet();
     }
